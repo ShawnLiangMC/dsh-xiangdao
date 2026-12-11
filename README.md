@@ -44,7 +44,7 @@ DeepSeek Harness（DSH）插件：把 **司香 · 香道历法用香方案智能
 dsh plugin --profile <profile> add github:ShawnLiangMC/dsh-xiangdao#<commit>
 
 # tarball（不需要构建授权）
-dsh plugin --profile <profile> add ./dsh-xiangdao-0.2.0.tgz
+dsh plugin --profile <profile> add ./dsh-xiangdao-0.2.1.tgz
 
 # 本地目录（本机开发）
 dsh plugin --profile <profile> add /绝对路径/dsh-xiangdao
