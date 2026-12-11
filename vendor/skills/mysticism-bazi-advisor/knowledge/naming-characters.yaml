@@ -1,0 +1,25 @@
+version: 1.0.0
+source_note: 人工整理的常用命名字小型示范集；不是全国姓名库，不提供重名率。
+characters:
+  - {char: 安, pinyin: an, tone: 1, element_hint: 土, meaning: 安定平和, style: [中性, 稳重]}
+  - {char: 宇, pinyin: yu, tone: 3, element_hint: 土, meaning: 气度与空间感, style: [开阔, 中性]}
+  - {char: 辰, pinyin: chen, tone: 2, element_hint: 土, meaning: 时序与星辰意象, style: [现代, 中性]}
+  - {char: 坤, pinyin: kun, tone: 1, element_hint: 土, meaning: 厚重包容, style: [传统, 稳重]}
+  - {char: 钧, pinyin: jun, tone: 1, element_hint: 金, meaning: 均衡与分量, style: [稳重, 男性化]}
+  - {char: 锦, pinyin: jin, tone: 3, element_hint: 金, meaning: 美好纹理与前程意象, style: [雅致, 中性]}
+  - {char: 铭, pinyin: ming, tone: 2, element_hint: 金, meaning: 记取与自我提醒, style: [稳重, 中性]}
+  - {char: 清, pinyin: qing, tone: 1, element_hint: 水, meaning: 清澈清明, style: [清雅, 中性]}
+  - {char: 沐, pinyin: mu, tone: 4, element_hint: 水, meaning: 润泽与洗礼意象, style: [现代, 中性]}
+  - {char: 涵, pinyin: han, tone: 2, element_hint: 水, meaning: 包容涵养, style: [雅致, 中性]}
+  - {char: 泽, pinyin: ze, tone: 2, element_hint: 水, meaning: 润泽恩惠意象, style: [稳重, 中性]}
+  - {char: 林, pinyin: lin, tone: 2, element_hint: 木, meaning: 生长与群木意象, style: [自然, 中性]}
+  - {char: 桐, pinyin: tong, tone: 2, element_hint: 木, meaning: 梧桐意象, style: [雅致, 中性]}
+  - {char: 芷, pinyin: zhi, tone: 3, element_hint: 木, meaning: 香草意象, style: [古典, 女性化]}
+  - {char: 若, pinyin: ruo, tone: 4, element_hint: 木, meaning: 柔和与假设语感, style: [清雅, 中性]}
+  - {char: 昕, pinyin: xin, tone: 1, element_hint: 火, meaning: 黎明光亮, style: [明朗, 中性]}
+  - {char: 晨, pinyin: chen, tone: 2, element_hint: 火, meaning: 清晨与新开始, style: [现代, 中性]}
+  - {char: 煜, pinyin: yu, tone: 4, element_hint: 火, meaning: 光耀照明, style: [明朗, 中性]}
+  - {char: 宁, pinyin: ning, tone: 2, element_hint: 火, meaning: 安宁从容, style: [温和, 中性]}
+  - {char: 嘉, pinyin: jia, tone: 1, element_hint: 木, meaning: 美好赞许, style: [雅致, 中性]}
+  - {char: 瑞, pinyin: rui, tone: 4, element_hint: 金, meaning: 吉祥征兆的传统意象, style: [传统, 中性]}
+  - {char: 远, pinyin: yuan, tone: 3, element_hint: 土, meaning: 视野与长远, style: [开阔, 中性]}

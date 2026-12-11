@@ -1,0 +1,151 @@
+schema_version: "1.0"
+asset_id: p2_multi_school_cases
+purpose: "展示同一命式在不同分析框架下的参数化差异；不用于预测具体人生事件。"
+safety:
+  event_prediction_prohibited: true
+  note: "输出仅限结构关系、取用倾向与不确定性；不得映射到婚姻、疾病、财富、事故、寿命等事件。"
+frameworks:
+  - 旺衰
+  - 格局
+  - 调候
+  - 病药
+  - 神煞辅助
+cases:
+  - case_id: MSC-001
+    case_type: 身旺且寒湿
+    parameters:
+      season: 冬
+      day_master: 壬水
+      day_master_strength: 旺
+      climate: 寒湿
+      structure_signal: 印比偏多
+      visible_stems: [壬, 癸, 庚]
+      branch_tendency: [水旺, 金助]
+    comparisons:
+      旺衰: {focus: 扶抑平衡, favorable: [火, 土], caution: [金, 水], confidence: medium}
+      格局: {focus: 月令与透干能否成局, reading: "先辨建禄或印格条件，格不纯则回到常格综合", confidence: medium}
+      调候: {focus: 去寒暖局, favorable: [丙火], secondary: [戊土], confidence: high}
+      病药: {focus: "寒湿与水势壅滞为病", medicine: [火暖, 土制], confidence: medium}
+      神煞辅助: {focus: 仅作旁证, signals: [驿马候选], weight: low}
+    stable_consensus: [火的优先级较高, 金水不宜再无条件增益]
+    divergence: "旺衰重火土制化；调候更强调先火后土。"
+    prohibited_output: "不得据此推断职业、财富、健康或年份事件。"
+  - case_id: MSC-002
+    case_type: 身弱而财旺
+    parameters:
+      season: 秋末
+      day_master: 乙木
+      day_master_strength: 弱
+      climate: 燥
+      structure_signal: 财星成势
+      visible_stems: [乙, 戊, 己]
+      branch_tendency: [土多, 木少]
+    comparisons:
+      旺衰: {focus: 扶身任财, favorable: [水, 木], caution: [土, 金], confidence: high}
+      格局: {focus: 财格成败, reading: "财格需验日主承载与印比救应", confidence: medium}
+      调候: {focus: 润燥护木, favorable: [癸水], secondary: [甲木], confidence: medium}
+      病药: {focus: "土燥木枯为病", medicine: [水润, 木助], confidence: high}
+      神煞辅助: {focus: 仅校验表达, signals: [天乙贵人候选], weight: low}
+    stable_consensus: [先改善木的承载条件, 水木倾向一致]
+    divergence: "格局可称财格，但旺衰与病药会降低直接取财的优先级。"
+    prohibited_output: "不得把财格直接解释为财富结果。"
+  - case_id: MSC-003
+    case_type: 食神制杀候选
+    parameters:
+      season: 夏
+      day_master: 庚金
+      day_master_strength: 中偏弱
+      climate: 炎热
+      structure_signal: 七杀旺且食神透
+      visible_stems: [庚, 壬, 丙]
+      branch_tendency: [火旺, 金受制]
+    comparisons:
+      旺衰: {focus: 先验日主承压, favorable: [土, 金, 水适量], caution: [火过量], confidence: medium}
+      格局: {focus: 食神制杀成立条件, reading: "查食神根气、杀势与制化是否有情", confidence: high}
+      调候: {focus: 清热润燥, favorable: [壬水], secondary: [湿土], confidence: high}
+      病药: {focus: "火烈金脆为病", medicine: [水济, 土生金], confidence: medium}
+      神煞辅助: {focus: 不参与格局定性, signals: [文昌候选], weight: low}
+    stable_consensus: [水具有调候与制杀双重意义, 不可只见格名不验强弱]
+    divergence: "格局重制杀链条；旺衰提醒身弱时食神泄身的副作用。"
+    prohibited_output: "不得由格局名称推出权力、名望等人生结论。"
+  - case_id: MSC-004
+    case_type: 从势争议
+    parameters:
+      season: 春末
+      day_master: 辛金
+      day_master_strength: 极弱候选
+      climate: 温燥
+      structure_signal: 财官成势且印比微弱
+      visible_stems: [辛, 甲, 丙]
+      branch_tendency: [木火多, 金根疑似]
+      ambiguity: "地支藏根是否足以破从"
+    comparisons:
+      旺衰: {focus: 真从或假从, favorable: [顺势木火候选, 扶身土金候选], caution: [结论依赖根气], confidence: low}
+      格局: {focus: 从财官成立门槛, reading: "须排除有效印比与逆势生扶", confidence: low}
+      调候: {focus: 燥烈程度, favorable: [水适量], secondary: [湿土], confidence: medium}
+      病药: {focus: "弱极与燥烈并存", medicine: [先辨从势再定药], confidence: low}
+      神煞辅助: {focus: 不得解决从格争议, signals: [], weight: negligible}
+    stable_consensus: [从格必须高门槛认定, 根气与岁运外信息不可替代原局审查]
+    divergence: "顺势与扶身可能得出相反取用，必须保留双方案。"
+    prohibited_output: "低置信度时不得输出单一断语。"
+  - case_id: MSC-005
+    case_type: 伤官配印候选
+    parameters:
+      season: 初秋
+      day_master: 戊土
+      day_master_strength: 中和偏弱
+      climate: 燥
+      structure_signal: 伤官显且印星可用
+      visible_stems: [戊, 辛, 丁]
+      branch_tendency: [金泄, 火生]
+    comparisons:
+      旺衰: {focus: 泄耗与生扶平衡, favorable: [火, 土适量], caution: [金过旺], confidence: medium}
+      格局: {focus: 伤官配印链条, reading: "印须有力且不被财破，伤官须可控", confidence: high}
+      调候: {focus: 润燥, favorable: [水适量], secondary: [火不可过烈], confidence: medium}
+      病药: {focus: "泄身与燥气为病", medicine: [印生身, 水润燥], confidence: medium}
+      神煞辅助: {focus: 仅辅助描述, signals: [华盖候选], weight: low}
+    stable_consensus: [印的有效性需查根气与受制, 神煞不能替代配印条件]
+    divergence: "旺衰偏向火土，调候可能加入水，需控制剂量语义。"
+    prohibited_output: "不得把伤官、华盖标签人格化或污名化。"
+  - case_id: MSC-006
+    case_type: 建禄与官杀并见
+    parameters:
+      season: 春
+      day_master: 甲木
+      day_master_strength: 旺
+      climate: 温润
+      structure_signal: 月令建禄且官杀透
+      visible_stems: [甲, 庚, 辛]
+      branch_tendency: [木有根, 金透]
+    comparisons:
+      旺衰: {focus: 旺木宜泄宜制, favorable: [金, 火], caution: [水木再增], confidence: high}
+      格局: {focus: 建禄格取官杀或食伤, reading: "验官杀混杂及制化清纯度", confidence: medium}
+      调候: {focus: 寒暖燥湿基本协调, favorable: [按结构微调], secondary: [], confidence: medium}
+      病药: {focus: "木旺与官杀混杂为候选病点", medicine: [取清, 制化], confidence: medium}
+      神煞辅助: {focus: 只作附注, signals: [羊刃候选], weight: low}
+    stable_consensus: [木不需再扶, 官杀是否清纯是关键审查项]
+    divergence: "调候不突出时，应让位于旺衰与格局主线。"
+    prohibited_output: "不得以羊刃作危险、暴力或灾祸判断。"
+  - case_id: MSC-007
+    case_type: 印旺食伤弱
+    parameters:
+      season: 冬末
+      day_master: 丙火
+      day_master_strength: 中偏旺
+      climate: 寒湿
+      structure_signal: 印多而食伤不显
+      visible_stems: [丙, 甲, 乙]
+      branch_tendency: [木多, 火有根]
+    comparisons:
+      旺衰: {focus: 印比偏多宜泄, favorable: [土, 金适量], caution: [木火再增], confidence: medium}
+      格局: {focus: 印格取用, reading: "印旺须查财制与食伤泄秀条件", confidence: medium}
+      调候: {focus: 冬火需暖与通明, favorable: [丙火得地, 燥土适量], secondary: [木助有限], confidence: medium}
+      病药: {focus: "印壅闭塞为候选病", medicine: [食伤疏泄, 财星制印适量], confidence: medium}
+      神煞辅助: {focus: 不给出能力标签, signals: [学堂候选], weight: low}
+    stable_consensus: [印多不等于持续增木, 宜关注疏泄通关]
+    divergence: "调候仍需火，旺衰却忌火过量，应表达为有条件使用。"
+    prohibited_output: "不得由印星或学堂推断学历、考试结果。"
+metadata:
+  minimum_case_count: 6
+  actual_case_count: 7
+  usage: "供解释器、评测集与用户教育界面调用。"

@@ -1,0 +1,6 @@
+# 只忽略仓库根目录的 node_modules；vendor/skills 下的 node_modules 是运行期依赖，必须提交。
+/node_modules/
+*.tgz
+.DS_Store
+__pycache__/
+*.pyc

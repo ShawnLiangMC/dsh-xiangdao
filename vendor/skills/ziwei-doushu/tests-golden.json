@@ -1,0 +1,1804 @@
+{
+  "schema": "zwds-golden-v1",
+  "engine": "2.6.2",
+  "note": "canonical chart v2 回归基准。引擎升级或口径变更时须显式复核差异后重新生成。",
+  "cases": [
+    {
+      "id": "ningbo-1993-05-03-male",
+      "note": "真太阳时跨时辰样本（11:55→12:01），宁波 121.5°E",
+      "input": {
+        "birth_time": "1993-05-03T11:55:00",
+        "gender": "男",
+        "birth_place": "宁波市"
+      },
+      "expected": {
+        "canonical_chart_version": "2.0",
+        "soul_palace": {
+          "index": 8,
+          "name": "命宫",
+          "earthly_branch": "戌",
+          "major_stars": [
+            "太阴"
+          ]
+        },
+        "body_palace": {
+          "index": 8,
+          "earthly_branch": "戌",
+          "body": "太阴"
+        },
+        "five_elements_class": "水二局",
+        "time_index": 6,
+        "time_policy": "early_zi",
+        "true_solar_time": {
+          "corrected_time": "12:01",
+          "total_delta_minutes": 6,
+          "crosses_hour_boundary": true
+        },
+        "longitude": {
+          "value": 121.5,
+          "source": "offline_table",
+          "fallback_applied": false
+        },
+        "self_check": {
+          "ok": true,
+          "palace_count": 12,
+          "major_star_count": 14,
+          "soul_has_major_star": true,
+          "failures": []
+        },
+        "palaces": [
+          {
+            "index": 0,
+            "name": "官禄",
+            "earthly_branch": "寅",
+            "heavenly_stem": "甲",
+            "major_stars": [
+              "天同:利:",
+              "天梁:庙:"
+            ],
+            "minor_stars": [],
+            "adjective_stars": [
+              "恩光",
+              "天巫",
+              "月德"
+            ],
+            "decadal_range": [
+              82,
+              91
+            ]
+          },
+          {
+            "index": 1,
+            "name": "仆役",
+            "earthly_branch": "卯",
+            "heavenly_stem": "乙",
+            "major_stars": [
+              "武曲:利:",
+              "七杀:旺:"
+            ],
+            "minor_stars": [
+              "天魁"
+            ],
+            "adjective_stars": [
+              "天姚",
+              "天虚",
+              "天伤"
+            ],
+            "decadal_range": [
+              72,
+              81
+            ]
+          },
+          {
+            "index": 2,
+            "name": "迁移",
+            "earthly_branch": "辰",
+            "heavenly_stem": "丙",
+            "major_stars": [
+              "太阳:旺:"
+            ],
+            "minor_stars": [
+              "文昌",
+              "铃星"
+            ],
+            "adjective_stars": [
+              "天月"
+            ],
+            "decadal_range": [
+              62,
+              71
+            ]
+          },
+          {
+            "index": 3,
+            "name": "疾厄",
+            "earthly_branch": "巳",
+            "heavenly_stem": "丁",
+            "major_stars": [],
+            "minor_stars": [
+              "天钺",
+              "地空",
+              "地劫"
+            ],
+            "adjective_stars": [
+              "三台",
+              "天福",
+              "破碎",
+              "天使"
+            ],
+            "decadal_range": [
+              52,
+              61
+            ]
+          },
+          {
+            "index": 4,
+            "name": "财帛",
+            "earthly_branch": "午",
+            "heavenly_stem": "戊",
+            "major_stars": [
+              "天机:庙:"
+            ],
+            "minor_stars": [
+              "左辅"
+            ],
+            "adjective_stars": [
+              "红鸾",
+              "咸池",
+              "天官",
+              "天德"
+            ],
+            "decadal_range": [
+              42,
+              51
+            ]
+          },
+          {
+            "index": 5,
+            "name": "子女",
+            "earthly_branch": "未",
+            "heavenly_stem": "己",
+            "major_stars": [
+              "紫微:庙:",
+              "破军:旺:禄"
+            ],
+            "minor_stars": [],
+            "adjective_stars": [
+              "天才",
+              "天寿",
+              "寡宿"
+            ],
+            "decadal_range": [
+              32,
+              41
+            ]
+          },
+          {
+            "index": 6,
+            "name": "夫妻",
+            "earthly_branch": "申",
+            "heavenly_stem": "庚",
+            "major_stars": [],
+            "minor_stars": [
+              "右弼"
+            ],
+            "adjective_stars": [
+              "天贵",
+              "封诰"
+            ],
+            "decadal_range": [
+              22,
+              31
+            ]
+          },
+          {
+            "index": 7,
+            "name": "兄弟",
+            "earthly_branch": "酉",
+            "heavenly_stem": "辛",
+            "major_stars": [
+              "天府:旺:"
+            ],
+            "minor_stars": [
+              "火星"
+            ],
+            "adjective_stars": [
+              "八座",
+              "天哭"
+            ],
+            "decadal_range": [
+              12,
+              21
+            ]
+          },
+          {
+            "index": 8,
+            "name": "命宫",
+            "earthly_branch": "戌",
+            "heavenly_stem": "壬",
+            "major_stars": [
+              "太阴:旺:科"
+            ],
+            "minor_stars": [
+              "文曲"
+            ],
+            "adjective_stars": [
+              "解神",
+              "天空",
+              "阴煞"
+            ],
+            "decadal_range": [
+              2,
+              11
+            ]
+          },
+          {
+            "index": 9,
+            "name": "父母",
+            "earthly_branch": "亥",
+            "heavenly_stem": "癸",
+            "major_stars": [
+              "廉贞:陷:",
+              "贪狼:陷:忌"
+            ],
+            "minor_stars": [
+              "天马",
+              "陀罗"
+            ],
+            "adjective_stars": [
+              "天厨",
+              "旬空",
+              "孤辰",
+              "蜚廉",
+              "天刑"
+            ],
+            "decadal_range": [
+              112,
+              121
+            ]
+          },
+          {
+            "index": 10,
+            "name": "福德",
+            "earthly_branch": "子",
+            "heavenly_stem": "甲",
+            "major_stars": [
+              "巨门:旺:权"
+            ],
+            "minor_stars": [
+              "禄存"
+            ],
+            "adjective_stars": [
+              "天喜",
+              "台辅",
+              "截路"
+            ],
+            "decadal_range": [
+              102,
+              111
+            ]
+          },
+          {
+            "index": 11,
+            "name": "田宅",
+            "earthly_branch": "丑",
+            "heavenly_stem": "乙",
+            "major_stars": [
+              "天相:庙:"
+            ],
+            "minor_stars": [
+              "擎羊"
+            ],
+            "adjective_stars": [
+              "龙池",
+              "凤阁",
+              "华盖",
+              "空亡",
+              "年解"
+            ],
+            "decadal_range": [
+              92,
+              101
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "urumqi-1990-05-15-male",
+      "note": "西部经度样本（87.6°E，回拨约 130 分钟），验证校正方向",
+      "input": {
+        "birth_time": "1990-05-15T14:30:00",
+        "gender": "男",
+        "birth_place": "乌鲁木齐"
+      },
+      "expected": {
+        "canonical_chart_version": "2.0",
+        "soul_palace": {
+          "index": 9,
+          "name": "命宫",
+          "earthly_branch": "亥",
+          "major_stars": [
+            "天梁"
+          ]
+        },
+        "body_palace": {
+          "index": 9,
+          "earthly_branch": "亥",
+          "body": "天梁"
+        },
+        "five_elements_class": "土五局",
+        "time_index": 6,
+        "time_policy": "early_zi",
+        "true_solar_time": {
+          "corrected_time": "11:20",
+          "total_delta_minutes": -190,
+          "crosses_hour_boundary": true
+        },
+        "longitude": {
+          "value": 87.6,
+          "source": "offline_table",
+          "fallback_applied": false
+        },
+        "self_check": {
+          "ok": true,
+          "palace_count": 12,
+          "major_star_count": 14,
+          "soul_has_major_star": true,
+          "failures": []
+        },
+        "palaces": [
+          {
+            "index": 0,
+            "name": "田宅",
+            "earthly_branch": "寅",
+            "heavenly_stem": "戊",
+            "major_stars": [
+              "廉贞:庙:"
+            ],
+            "minor_stars": [],
+            "adjective_stars": [
+              "天厨",
+              "天月",
+              "蜚廉"
+            ],
+            "decadal_range": [
+              35,
+              44
+            ]
+          },
+          {
+            "index": 1,
+            "name": "官禄",
+            "earthly_branch": "卯",
+            "heavenly_stem": "己",
+            "major_stars": [],
+            "minor_stars": [],
+            "adjective_stars": [
+              "天喜",
+              "咸池",
+              "三台",
+              "天德"
+            ],
+            "decadal_range": [
+              45,
+              54
+            ]
+          },
+          {
+            "index": 2,
+            "name": "仆役",
+            "earthly_branch": "辰",
+            "heavenly_stem": "庚",
+            "major_stars": [
+              "破军:旺:"
+            ],
+            "minor_stars": [
+              "文昌"
+            ],
+            "adjective_stars": [
+              "天姚",
+              "凤阁",
+              "寡宿",
+              "天伤",
+              "年解"
+            ],
+            "decadal_range": [
+              55,
+              64
+            ]
+          },
+          {
+            "index": 3,
+            "name": "迁移",
+            "earthly_branch": "巳",
+            "heavenly_stem": "辛",
+            "major_stars": [
+              "天同:庙:忌"
+            ],
+            "minor_stars": [
+              "地空",
+              "地劫"
+            ],
+            "adjective_stars": [
+              "天贵",
+              "天才",
+              "天寿",
+              "破碎"
+            ],
+            "decadal_range": [
+              65,
+              74
+            ]
+          },
+          {
+            "index": 4,
+            "name": "疾厄",
+            "earthly_branch": "午",
+            "heavenly_stem": "壬",
+            "major_stars": [
+              "武曲:旺:权",
+              "天府:旺:"
+            ],
+            "minor_stars": [],
+            "adjective_stars": [
+              "天福",
+              "截路",
+              "天使"
+            ],
+            "decadal_range": [
+              75,
+              84
+            ]
+          },
+          {
+            "index": 5,
+            "name": "财帛",
+            "earthly_branch": "未",
+            "heavenly_stem": "癸",
+            "major_stars": [
+              "太阳:得:禄",
+              "太阴:不:科"
+            ],
+            "minor_stars": [
+              "左辅",
+              "右弼",
+              "天钺",
+              "火星",
+              "陀罗"
+            ],
+            "adjective_stars": [
+              "天空",
+              "空亡"
+            ],
+            "decadal_range": [
+              85,
+              94
+            ]
+          },
+          {
+            "index": 6,
+            "name": "子女",
+            "earthly_branch": "申",
+            "heavenly_stem": "甲",
+            "major_stars": [
+              "贪狼:平:"
+            ],
+            "minor_stars": [
+              "禄存",
+              "天马"
+            ],
+            "adjective_stars": [
+              "封诰",
+              "孤辰",
+              "阴煞"
+            ],
+            "decadal_range": [
+              95,
+              104
+            ]
+          },
+          {
+            "index": 7,
+            "name": "夫妻",
+            "earthly_branch": "酉",
+            "heavenly_stem": "乙",
+            "major_stars": [
+              "天机:旺:",
+              "巨门:庙:"
+            ],
+            "minor_stars": [
+              "铃星",
+              "擎羊"
+            ],
+            "adjective_stars": [
+              "红鸾"
+            ],
+            "decadal_range": [
+              105,
+              114
+            ]
+          },
+          {
+            "index": 8,
+            "name": "兄弟",
+            "earthly_branch": "戌",
+            "heavenly_stem": "丙",
+            "major_stars": [
+              "紫微:得:",
+              "天相:得:"
+            ],
+            "minor_stars": [
+              "文曲"
+            ],
+            "adjective_stars": [
+              "解神",
+              "龙池",
+              "华盖",
+              "旬空"
+            ],
+            "decadal_range": [
+              115,
+              124
+            ]
+          },
+          {
+            "index": 9,
+            "name": "命宫",
+            "earthly_branch": "亥",
+            "heavenly_stem": "丁",
+            "major_stars": [
+              "天梁:陷:"
+            ],
+            "minor_stars": [],
+            "adjective_stars": [
+              "八座",
+              "恩光",
+              "天巫",
+              "天官",
+              "月德"
+            ],
+            "decadal_range": [
+              5,
+              14
+            ]
+          },
+          {
+            "index": 10,
+            "name": "父母",
+            "earthly_branch": "子",
+            "heavenly_stem": "戊",
+            "major_stars": [
+              "七杀:旺:"
+            ],
+            "minor_stars": [],
+            "adjective_stars": [
+              "台辅",
+              "天刑",
+              "天哭",
+              "天虚"
+            ],
+            "decadal_range": [
+              15,
+              24
+            ]
+          },
+          {
+            "index": 11,
+            "name": "福德",
+            "earthly_branch": "丑",
+            "heavenly_stem": "己",
+            "major_stars": [],
+            "minor_stars": [
+              "天魁"
+            ],
+            "adjective_stars": [],
+            "decadal_range": [
+              25,
+              34
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "beijing-1988-08-08-female",
+      "note": "夏令时区间内样本（1988），验证夏令时回拨",
+      "input": {
+        "birth_time": "1988-08-08T20:00:00",
+        "gender": "女",
+        "birth_place": "北京市"
+      },
+      "expected": {
+        "canonical_chart_version": "2.0",
+        "soul_palace": {
+          "index": 8,
+          "name": "命宫",
+          "earthly_branch": "戌",
+          "major_stars": [
+            "武曲"
+          ]
+        },
+        "body_palace": {
+          "index": 2,
+          "earthly_branch": "辰",
+          "body": "贪狼"
+        },
+        "five_elements_class": "水二局",
+        "time_index": 9,
+        "time_policy": "early_zi",
+        "true_solar_time": {
+          "corrected_time": "18:46",
+          "total_delta_minutes": -74,
+          "crosses_hour_boundary": true
+        },
+        "longitude": {
+          "value": 116.4,
+          "source": "offline_table",
+          "fallback_applied": false
+        },
+        "self_check": {
+          "ok": true,
+          "palace_count": 12,
+          "major_star_count": 14,
+          "soul_has_major_star": true,
+          "failures": []
+        },
+        "palaces": [
+          {
+            "index": 0,
+            "name": "官禄",
+            "earthly_branch": "寅",
+            "heavenly_stem": "甲",
+            "major_stars": [
+              "紫微:旺:",
+              "天府:庙:"
+            ],
+            "minor_stars": [
+              "天马",
+              "地空"
+            ],
+            "adjective_stars": [
+              "天才",
+              "天刑",
+              "天哭"
+            ],
+            "decadal_range": [
+              82,
+              91
+            ]
+          },
+          {
+            "index": 1,
+            "name": "仆役",
+            "earthly_branch": "卯",
+            "heavenly_stem": "乙",
+            "major_stars": [
+              "太阴:陷:权"
+            ],
+            "minor_stars": [],
+            "adjective_stars": [
+              "台辅",
+              "天官",
+              "天福",
+              "天月",
+              "天伤"
+            ],
+            "decadal_range": [
+              72,
+              81
+            ]
+          },
+          {
+            "index": 2,
+            "name": "迁移",
+            "earthly_branch": "辰",
+            "heavenly_stem": "丙",
+            "major_stars": [
+              "贪狼:庙:禄"
+            ],
+            "minor_stars": [
+              "陀罗"
+            ],
+            "adjective_stars": [
+              "八座",
+              "华盖",
+              "阴煞"
+            ],
+            "decadal_range": [
+              62,
+              71
+            ]
+          },
+          {
+            "index": 3,
+            "name": "疾厄",
+            "earthly_branch": "巳",
+            "heavenly_stem": "丁",
+            "major_stars": [
+              "巨门:旺:"
+            ],
+            "minor_stars": [
+              "右弼",
+              "禄存"
+            ],
+            "adjective_stars": [
+              "天喜",
+              "天空",
+              "孤辰",
+              "天使"
+            ],
+            "decadal_range": [
+              52,
+              61
+            ]
+          },
+          {
+            "index": 4,
+            "name": "财帛",
+            "earthly_branch": "午",
+            "heavenly_stem": "戊",
+            "major_stars": [
+              "廉贞:平:",
+              "天相:庙:"
+            ],
+            "minor_stars": [
+              "擎羊"
+            ],
+            "adjective_stars": [
+              "天姚",
+              "凤阁",
+              "天厨",
+              "蜚廉",
+              "年解"
+            ],
+            "decadal_range": [
+              42,
+              51
+            ]
+          },
+          {
+            "index": 5,
+            "name": "子女",
+            "earthly_branch": "未",
+            "heavenly_stem": "己",
+            "major_stars": [
+              "天梁:旺:"
+            ],
+            "minor_stars": [
+              "天钺",
+              "铃星"
+            ],
+            "adjective_stars": [],
+            "decadal_range": [
+              32,
+              41
+            ]
+          },
+          {
+            "index": 6,
+            "name": "夫妻",
+            "earthly_branch": "申",
+            "heavenly_stem": "庚",
+            "major_stars": [
+              "七杀:庙:"
+            ],
+            "minor_stars": [
+              "地劫"
+            ],
+            "adjective_stars": [
+              "龙池",
+              "天寿",
+              "天巫"
+            ],
+            "decadal_range": [
+              22,
+              31
+            ]
+          },
+          {
+            "index": 7,
+            "name": "兄弟",
+            "earthly_branch": "酉",
+            "heavenly_stem": "辛",
+            "major_stars": [
+              "天同:平:"
+            ],
+            "minor_stars": [
+              "左辅"
+            ],
+            "adjective_stars": [
+              "咸池",
+              "月德"
+            ],
+            "decadal_range": [
+              12,
+              21
+            ]
+          },
+          {
+            "index": 8,
+            "name": "命宫",
+            "earthly_branch": "戌",
+            "heavenly_stem": "壬",
+            "major_stars": [
+              "武曲:庙:"
+            ],
+            "minor_stars": [],
+            "adjective_stars": [
+              "三台",
+              "旬空",
+              "天虚"
+            ],
+            "decadal_range": [
+              2,
+              11
+            ]
+          },
+          {
+            "index": 9,
+            "name": "父母",
+            "earthly_branch": "亥",
+            "heavenly_stem": "癸",
+            "major_stars": [
+              "太阳:陷:"
+            ],
+            "minor_stars": [
+              "火星"
+            ],
+            "adjective_stars": [
+              "红鸾",
+              "封诰"
+            ],
+            "decadal_range": [
+              112,
+              121
+            ]
+          },
+          {
+            "index": 10,
+            "name": "福德",
+            "earthly_branch": "子",
+            "heavenly_stem": "甲",
+            "major_stars": [
+              "破军:庙:"
+            ],
+            "minor_stars": [],
+            "adjective_stars": [
+              "解神",
+              "截路"
+            ],
+            "decadal_range": [
+              102,
+              111
+            ]
+          },
+          {
+            "index": 11,
+            "name": "田宅",
+            "earthly_branch": "丑",
+            "heavenly_stem": "乙",
+            "major_stars": [
+              "天机:陷:忌"
+            ],
+            "minor_stars": [
+              "文昌",
+              "文曲",
+              "天魁"
+            ],
+            "adjective_stars": [
+              "恩光",
+              "天贵",
+              "天德",
+              "空亡",
+              "寡宿",
+              "破碎"
+            ],
+            "decadal_range": [
+              92,
+              101
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "zi-hour-2300-male",
+      "note": "子时边界样本（23:30），早子时口径",
+      "input": {
+        "birth_time": "1985-11-11T23:30:00",
+        "gender": "男",
+        "birth_place": "上海市"
+      },
+      "expected": {
+        "canonical_chart_version": "2.0",
+        "soul_palace": {
+          "index": 8,
+          "name": "命宫",
+          "earthly_branch": "戌",
+          "major_stars": [
+            "廉贞",
+            "天府"
+          ]
+        },
+        "body_palace": {
+          "index": 8,
+          "earthly_branch": "戌",
+          "body": "廉贞"
+        },
+        "five_elements_class": "土五局",
+        "time_index": 0,
+        "time_policy": "early_zi",
+        "true_solar_time": {
+          "corrected_time": "23:36",
+          "total_delta_minutes": 6,
+          "crosses_hour_boundary": false
+        },
+        "longitude": {
+          "value": 121.5,
+          "source": "offline_table",
+          "fallback_applied": false
+        },
+        "self_check": {
+          "ok": true,
+          "palace_count": 12,
+          "major_star_count": 14,
+          "soul_has_major_star": true,
+          "failures": []
+        },
+        "palaces": [
+          {
+            "index": 0,
+            "name": "官禄",
+            "earthly_branch": "寅",
+            "heavenly_stem": "戊",
+            "major_stars": [
+              "武曲:得:",
+              "天相:庙:"
+            ],
+            "minor_stars": [
+              "右弼",
+              "陀罗"
+            ],
+            "adjective_stars": [
+              "红鸾",
+              "封诰",
+              "天月",
+              "天空",
+              "孤辰"
+            ],
+            "decadal_range": [
+              85,
+              94
+            ]
+          },
+          {
+            "index": 1,
+            "name": "仆役",
+            "earthly_branch": "卯",
+            "heavenly_stem": "己",
+            "major_stars": [
+              "太阳:庙:",
+              "天梁:庙:权"
+            ],
+            "minor_stars": [
+              "禄存",
+              "火星"
+            ],
+            "adjective_stars": [
+              "天伤"
+            ],
+            "decadal_range": [
+              75,
+              84
+            ]
+          },
+          {
+            "index": 2,
+            "name": "迁移",
+            "earthly_branch": "辰",
+            "heavenly_stem": "庚",
+            "major_stars": [
+              "七杀:庙:"
+            ],
+            "minor_stars": [
+              "文曲",
+              "擎羊"
+            ],
+            "adjective_stars": [
+              "解神",
+              "三台",
+              "天官"
+            ],
+            "decadal_range": [
+              65,
+              74
+            ]
+          },
+          {
+            "index": 3,
+            "name": "疾厄",
+            "earthly_branch": "巳",
+            "heavenly_stem": "辛",
+            "major_stars": [
+              "天机:平:禄"
+            ],
+            "minor_stars": [],
+            "adjective_stars": [
+              "龙池",
+              "天巫",
+              "天刑",
+              "天哭",
+              "天使"
+            ],
+            "decadal_range": [
+              55,
+              64
+            ]
+          },
+          {
+            "index": 4,
+            "name": "财帛",
+            "earthly_branch": "午",
+            "heavenly_stem": "壬",
+            "major_stars": [
+              "紫微:庙:科"
+            ],
+            "minor_stars": [],
+            "adjective_stars": [
+              "咸池",
+              "台辅",
+              "天厨",
+              "月德",
+              "截路"
+            ],
+            "decadal_range": [
+              45,
+              54
+            ]
+          },
+          {
+            "index": 5,
+            "name": "子女",
+            "earthly_branch": "未",
+            "heavenly_stem": "癸",
+            "major_stars": [],
+            "minor_stars": [],
+            "adjective_stars": [
+              "天贵",
+              "空亡",
+              "天虚"
+            ],
+            "decadal_range": [
+              35,
+              44
+            ]
+          },
+          {
+            "index": 6,
+            "name": "夫妻",
+            "earthly_branch": "申",
+            "heavenly_stem": "甲",
+            "major_stars": [
+              "破军:得:"
+            ],
+            "minor_stars": [
+              "天钺"
+            ],
+            "adjective_stars": [
+              "天喜",
+              "天福"
+            ],
+            "decadal_range": [
+              25,
+              34
+            ]
+          },
+          {
+            "index": 7,
+            "name": "兄弟",
+            "earthly_branch": "酉",
+            "heavenly_stem": "乙",
+            "major_stars": [],
+            "minor_stars": [],
+            "adjective_stars": [
+              "天姚",
+              "凤阁",
+              "蜚廉",
+              "年解"
+            ],
+            "decadal_range": [
+              15,
+              24
+            ]
+          },
+          {
+            "index": 8,
+            "name": "命宫",
+            "earthly_branch": "戌",
+            "heavenly_stem": "丙",
+            "major_stars": [
+              "廉贞:利:",
+              "天府:庙:"
+            ],
+            "minor_stars": [
+              "文昌",
+              "铃星"
+            ],
+            "adjective_stars": [
+              "八座",
+              "天德",
+              "寡宿",
+              "阴煞"
+            ],
+            "decadal_range": [
+              5,
+              14
+            ]
+          },
+          {
+            "index": 9,
+            "name": "父母",
+            "earthly_branch": "亥",
+            "heavenly_stem": "丁",
+            "major_stars": [
+              "太阴:庙:忌"
+            ],
+            "minor_stars": [
+              "天马",
+              "地空",
+              "地劫"
+            ],
+            "adjective_stars": [
+              "天才",
+              "天寿",
+              "旬空"
+            ],
+            "decadal_range": [
+              115,
+              124
+            ]
+          },
+          {
+            "index": 10,
+            "name": "福德",
+            "earthly_branch": "子",
+            "heavenly_stem": "戊",
+            "major_stars": [
+              "贪狼:旺:"
+            ],
+            "minor_stars": [
+              "左辅",
+              "天魁"
+            ],
+            "adjective_stars": [],
+            "decadal_range": [
+              105,
+              114
+            ]
+          },
+          {
+            "index": 11,
+            "name": "田宅",
+            "earthly_branch": "丑",
+            "heavenly_stem": "己",
+            "major_stars": [
+              "天同:不:",
+              "巨门:不:"
+            ],
+            "minor_stars": [],
+            "adjective_stars": [
+              "恩光",
+              "华盖",
+              "破碎"
+            ],
+            "decadal_range": [
+              95,
+              104
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "macau-1995-07-07-female",
+      "note": "港澳台经度样本，澳門 113.54°E",
+      "input": {
+        "birth_time": "1995-07-07T09:15:00",
+        "gender": "女",
+        "birth_place": "澳門"
+      },
+      "expected": {
+        "canonical_chart_version": "2.0",
+        "soul_palace": {
+          "index": 1,
+          "name": "命宫",
+          "earthly_branch": "卯",
+          "major_stars": [
+            "紫微",
+            "贪狼"
+          ]
+        },
+        "body_palace": {
+          "index": 9,
+          "earthly_branch": "亥",
+          "body": "武曲"
+        },
+        "five_elements_class": "土五局",
+        "time_index": 4,
+        "time_policy": "early_zi",
+        "true_solar_time": {
+          "corrected_time": "08:49",
+          "total_delta_minutes": -26,
+          "crosses_hour_boundary": true
+        },
+        "longitude": {
+          "value": 113.54,
+          "source": "offline_table",
+          "fallback_applied": false
+        },
+        "self_check": {
+          "ok": true,
+          "palace_count": 12,
+          "major_star_count": 14,
+          "soul_has_major_star": true,
+          "failures": []
+        },
+        "palaces": [
+          {
+            "index": 0,
+            "name": "兄弟",
+            "earthly_branch": "寅",
+            "heavenly_stem": "戊",
+            "major_stars": [
+              "天机:得:禄",
+              "太阴:旺:忌"
+            ],
+            "minor_stars": [
+              "铃星",
+              "陀罗"
+            ],
+            "adjective_stars": [
+              "恩光",
+              "天才",
+              "孤辰",
+              "天刑"
+            ],
+            "decadal_range": [
+              115,
+              124
+            ]
+          },
+          {
+            "index": 1,
+            "name": "命宫",
+            "earthly_branch": "卯",
+            "heavenly_stem": "己",
+            "major_stars": [
+              "紫微:旺:科",
+              "贪狼:利:"
+            ],
+            "minor_stars": [
+              "禄存",
+              "地劫"
+            ],
+            "adjective_stars": [
+              "龙池",
+              "天月"
+            ],
+            "decadal_range": [
+              5,
+              14
+            ]
+          },
+          {
+            "index": 2,
+            "name": "父母",
+            "earthly_branch": "辰",
+            "heavenly_stem": "庚",
+            "major_stars": [
+              "巨门:陷:"
+            ],
+            "minor_stars": [
+              "擎羊"
+            ],
+            "adjective_stars": [
+              "红鸾",
+              "天贵",
+              "天官",
+              "月德",
+              "阴煞"
+            ],
+            "decadal_range": [
+              15,
+              24
+            ]
+          },
+          {
+            "index": 3,
+            "name": "福德",
+            "earthly_branch": "巳",
+            "heavenly_stem": "辛",
+            "major_stars": [
+              "天相:得:"
+            ],
+            "minor_stars": [
+              "右弼",
+              "天马"
+            ],
+            "adjective_stars": [
+              "天虚"
+            ],
+            "decadal_range": [
+              25,
+              34
+            ]
+          },
+          {
+            "index": 4,
+            "name": "田宅",
+            "earthly_branch": "午",
+            "heavenly_stem": "壬",
+            "major_stars": [
+              "天梁:庙:权"
+            ],
+            "minor_stars": [
+              "文昌"
+            ],
+            "adjective_stars": [
+              "天姚",
+              "三台",
+              "封诰",
+              "天厨",
+              "截路"
+            ],
+            "decadal_range": [
+              35,
+              44
+            ]
+          },
+          {
+            "index": 5,
+            "name": "官禄",
+            "earthly_branch": "未",
+            "heavenly_stem": "癸",
+            "major_stars": [
+              "廉贞:利:",
+              "七杀:庙:"
+            ],
+            "minor_stars": [
+              "地空"
+            ],
+            "adjective_stars": [
+              "华盖",
+              "空亡",
+              "天哭"
+            ],
+            "decadal_range": [
+              45,
+              54
+            ]
+          },
+          {
+            "index": 6,
+            "name": "仆役",
+            "earthly_branch": "申",
+            "heavenly_stem": "甲",
+            "major_stars": [],
+            "minor_stars": [
+              "文曲",
+              "天钺"
+            ],
+            "adjective_stars": [
+              "八座",
+              "天巫",
+              "天福",
+              "天德",
+              "天伤"
+            ],
+            "decadal_range": [
+              55,
+              64
+            ]
+          },
+          {
+            "index": 7,
+            "name": "迁移",
+            "earthly_branch": "酉",
+            "heavenly_stem": "乙",
+            "major_stars": [],
+            "minor_stars": [
+              "左辅"
+            ],
+            "adjective_stars": [
+              "旬空",
+              "破碎"
+            ],
+            "decadal_range": [
+              65,
+              74
+            ]
+          },
+          {
+            "index": 8,
+            "name": "疾厄",
+            "earthly_branch": "戌",
+            "heavenly_stem": "丙",
+            "major_stars": [
+              "天同:平:"
+            ],
+            "minor_stars": [],
+            "adjective_stars": [
+              "天喜",
+              "天寿",
+              "台辅",
+              "寡宿",
+              "天使"
+            ],
+            "decadal_range": [
+              75,
+              84
+            ]
+          },
+          {
+            "index": 9,
+            "name": "财帛",
+            "earthly_branch": "亥",
+            "heavenly_stem": "丁",
+            "major_stars": [
+              "武曲:平:",
+              "破军:平:"
+            ],
+            "minor_stars": [],
+            "adjective_stars": [
+              "凤阁",
+              "年解"
+            ],
+            "decadal_range": [
+              85,
+              94
+            ]
+          },
+          {
+            "index": 10,
+            "name": "子女",
+            "earthly_branch": "子",
+            "heavenly_stem": "戊",
+            "major_stars": [
+              "太阳:陷:"
+            ],
+            "minor_stars": [
+              "天魁"
+            ],
+            "adjective_stars": [
+              "咸池",
+              "解神",
+              "天空"
+            ],
+            "decadal_range": [
+              95,
+              104
+            ]
+          },
+          {
+            "index": 11,
+            "name": "夫妻",
+            "earthly_branch": "丑",
+            "heavenly_stem": "己",
+            "major_stars": [
+              "天府:庙:"
+            ],
+            "minor_stars": [
+              "火星"
+            ],
+            "adjective_stars": [
+              "蜚廉"
+            ],
+            "decadal_range": [
+              105,
+              114
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "no-longitude-fallback",
+      "note": "无出生地降级样本，验证 fallback 告警链路",
+      "input": {
+        "birth_time": "2000-08-16T06:00:00",
+        "gender": "女"
+      },
+      "expected": {
+        "canonical_chart_version": "2.0",
+        "soul_palace": {
+          "index": 3,
+          "name": "命宫",
+          "earthly_branch": "巳",
+          "major_stars": [
+            "天相"
+          ]
+        },
+        "body_palace": {
+          "index": 9,
+          "earthly_branch": "亥",
+          "body": "武曲"
+        },
+        "five_elements_class": "金四局",
+        "time_index": 3,
+        "time_policy": "early_zi",
+        "true_solar_time": {
+          "corrected_time": "06:00",
+          "total_delta_minutes": 0,
+          "crosses_hour_boundary": false
+        },
+        "longitude": {
+          "value": 120,
+          "source": "fallback",
+          "fallback_applied": true
+        },
+        "self_check": {
+          "ok": true,
+          "palace_count": 12,
+          "major_star_count": 14,
+          "soul_has_major_star": true,
+          "failures": []
+        },
+        "palaces": [
+          {
+            "index": 0,
+            "name": "子女",
+            "earthly_branch": "寅",
+            "heavenly_stem": "戊",
+            "major_stars": [
+              "天机:得:",
+              "太阴:旺:科"
+            ],
+            "minor_stars": [
+              "天马",
+              "地劫"
+            ],
+            "adjective_stars": [
+              "解神",
+              "三台",
+              "天巫",
+              "天厨",
+              "阴煞",
+              "天哭"
+            ],
+            "decadal_range": [
+              34,
+              43
+            ]
+          },
+          {
+            "index": 1,
+            "name": "夫妻",
+            "earthly_branch": "卯",
+            "heavenly_stem": "己",
+            "major_stars": [
+              "紫微:旺:",
+              "贪狼:利:"
+            ],
+            "minor_stars": [],
+            "adjective_stars": [
+              "天寿",
+              "天刑"
+            ],
+            "decadal_range": [
+              24,
+              33
+            ]
+          },
+          {
+            "index": 2,
+            "name": "兄弟",
+            "earthly_branch": "辰",
+            "heavenly_stem": "庚",
+            "major_stars": [
+              "巨门:陷:"
+            ],
+            "minor_stars": [
+              "右弼"
+            ],
+            "adjective_stars": [
+              "华盖"
+            ],
+            "decadal_range": [
+              14,
+              23
+            ]
+          },
+          {
+            "index": 3,
+            "name": "命宫",
+            "earthly_branch": "巳",
+            "heavenly_stem": "辛",
+            "major_stars": [
+              "天相:得:"
+            ],
+            "minor_stars": [
+              "火星"
+            ],
+            "adjective_stars": [
+              "天喜",
+              "封诰",
+              "天空",
+              "孤辰"
+            ],
+            "decadal_range": [
+              4,
+              13
+            ]
+          },
+          {
+            "index": 4,
+            "name": "父母",
+            "earthly_branch": "午",
+            "heavenly_stem": "壬",
+            "major_stars": [
+              "天梁:庙:"
+            ],
+            "minor_stars": [],
+            "adjective_stars": [
+              "凤阁",
+              "天福",
+              "截路",
+              "蜚廉",
+              "年解"
+            ],
+            "decadal_range": [
+              114,
+              123
+            ]
+          },
+          {
+            "index": 5,
+            "name": "福德",
+            "earthly_branch": "未",
+            "heavenly_stem": "癸",
+            "major_stars": [
+              "廉贞:利:",
+              "七杀:庙:"
+            ],
+            "minor_stars": [
+              "文昌",
+              "文曲",
+              "天钺",
+              "陀罗"
+            ],
+            "adjective_stars": [
+              "天姚",
+              "空亡"
+            ],
+            "decadal_range": [
+              104,
+              113
+            ]
+          },
+          {
+            "index": 6,
+            "name": "田宅",
+            "earthly_branch": "申",
+            "heavenly_stem": "甲",
+            "major_stars": [],
+            "minor_stars": [
+              "禄存",
+              "地空"
+            ],
+            "adjective_stars": [
+              "龙池",
+              "旬空"
+            ],
+            "decadal_range": [
+              94,
+              103
+            ]
+          },
+          {
+            "index": 7,
+            "name": "官禄",
+            "earthly_branch": "酉",
+            "heavenly_stem": "乙",
+            "major_stars": [],
+            "minor_stars": [
+              "擎羊"
+            ],
+            "adjective_stars": [
+              "咸池",
+              "天才",
+              "台辅",
+              "月德"
+            ],
+            "decadal_range": [
+              84,
+              93
+            ]
+          },
+          {
+            "index": 8,
+            "name": "仆役",
+            "earthly_branch": "戌",
+            "heavenly_stem": "丙",
+            "major_stars": [
+              "天同:平:忌"
+            ],
+            "minor_stars": [
+              "左辅"
+            ],
+            "adjective_stars": [
+              "恩光",
+              "天贵",
+              "天虚",
+              "天伤"
+            ],
+            "decadal_range": [
+              74,
+              83
+            ]
+          },
+          {
+            "index": 9,
+            "name": "迁移",
+            "earthly_branch": "亥",
+            "heavenly_stem": "丁",
+            "major_stars": [
+              "武曲:平:权",
+              "破军:平:"
+            ],
+            "minor_stars": [],
+            "adjective_stars": [
+              "红鸾",
+              "天官",
+              "天月"
+            ],
+            "decadal_range": [
+              64,
+              73
+            ]
+          },
+          {
+            "index": 10,
+            "name": "疾厄",
+            "earthly_branch": "子",
+            "heavenly_stem": "戊",
+            "major_stars": [
+              "太阳:陷:禄"
+            ],
+            "minor_stars": [],
+            "adjective_stars": [
+              "八座",
+              "天使"
+            ],
+            "decadal_range": [
+              54,
+              63
+            ]
+          },
+          {
+            "index": 11,
+            "name": "财帛",
+            "earthly_branch": "丑",
+            "heavenly_stem": "己",
+            "major_stars": [
+              "天府:庙:"
+            ],
+            "minor_stars": [
+              "天魁",
+              "铃星"
+            ],
+            "adjective_stars": [
+              "天德",
+              "寡宿",
+              "破碎"
+            ],
+            "decadal_range": [
+              44,
+              53
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

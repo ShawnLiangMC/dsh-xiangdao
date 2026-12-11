@@ -1,0 +1,17 @@
+profiles:
+  wangshuai_fuyi:
+    label: 旺衰扶抑主体系
+    status: default
+    allowed_rule_levels: [FACT, CANONICAL, DERIVED, SCHOOL]
+  pattern_auxiliary:
+    label: 格局辅助视角
+    status: optional
+  tiaohou_auxiliary:
+    label: 调候辅助视角
+    status: optional
+  bingyao_experimental:
+    label: 病药实验视角
+    status: experimental
+policy:
+  disputed_rule_can_be_unique_conclusion: false
+  auxiliary_can_override_default_silently: false

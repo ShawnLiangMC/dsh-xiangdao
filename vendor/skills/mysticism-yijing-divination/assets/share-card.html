@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>易经起卦 · 分享卡</title>
+<style>
+/* 单屏分享卡。视口按 1080x1440 设计，窄屏整体等比缩放。
+   零依赖：不引任何 CDN、外部字体与网络资源，离线可用。
+   卦符用 Canvas 手绘，避开 Unicode 卦符无字形的问题，与 report-template.html 同一实现思路。 */
+:root {
+  --ink: #1f2328;
+  --muted: #6b7280;
+  --line: #d8dee4;
+  --paper: #fdfcf9;
+  --accent: #8a5a2b;
+  --warn: #9a3412;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #eceef1; }
+/* 卡片按 1080x1440 定尺，用 transform 等比缩放适配任意屏宽 */
+.stage {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 24px 12px;
+}
+.card {
+  width: 1080px;
+  height: 1440px;
+  flex: 0 0 auto;
+  transform-origin: top center;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 72px 80px 56px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+.head { display: flex; justify-content: space-between; align-items: baseline; }
+.brand { font-size: 34px; font-weight: 700; letter-spacing: 4px; color: var(--ink); }
+.stamp {
+  font-size: 24px;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 6px 16px;
+}
+.rule { height: 2px; background: var(--line); }
+.gua-zone { display: flex; align-items: center; gap: 56px; }
+.gua-names { flex: 1 1 auto; }
+.gua-role { font-size: 26px; color: var(--muted); letter-spacing: 2px; }
+.gua-name { font-size: 68px; font-weight: 700; color: var(--ink); margin: 12px 0 8px; line-height: 1.2; }
+.gua-binary { font-size: 24px; color: var(--muted); font-variant-numeric: tabular-nums; }
+canvas.gua { display: block; background: #ffffff; border-radius: 4px; flex: 0 0 auto; }
+.conclusion { flex: 0 0 auto; }
+.conclusion-label { font-size: 26px; color: var(--muted); letter-spacing: 2px; margin-bottom: 16px; }
+.conclusion-text { font-size: 46px; line-height: 1.5; color: var(--ink); font-weight: 600; }
+.yingqi {
+  display: flex;
+  align-items: baseline;
+  gap: 24px;
+  border-top: 1px dashed var(--line);
+  border-bottom: 1px dashed var(--line);
+  padding: 28px 0;
+}
+.yingqi-label { font-size: 28px; color: var(--muted); letter-spacing: 2px; flex: 0 0 auto; }
+.yingqi-range { font-size: 44px; color: var(--accent); font-weight: 700; }
+.yingqi-basis { font-size: 22px; color: var(--muted); }
+.not-cast { color: var(--muted); font-size: 34px; }
+.foot { margin-top: auto; display: flex; flex-direction: column; gap: 14px; }
+.disclaimer { font-size: 24px; color: var(--warn); line-height: 1.6; }
+.meta { font-size: 22px; color: var(--muted); display: flex; justify-content: space-between; }
+</style>
+</head>
+<body>
+<div class="stage">
+  <article class="card" id="card">
+    <header class="head">
+      <div class="brand">易经起卦</div>
+      <div class="stamp" id="stamp">传统文化参考</div>
+    </header>
+    <div class="rule"></div>
+
+    <section class="gua-zone">
+      <div class="gua-names">
+        <div class="gua-role" id="gua-role">本卦</div>
+        <div class="gua-name" id="gua-name">—</div>
+        <div class="gua-binary" id="gua-binary">—</div>
+      </div>
+      <canvas class="gua" id="gua-canvas" role="img" aria-label="卦符"></canvas>
+    </section>
+
+    <section class="conclusion">
+      <div class="conclusion-label">一句话结论</div>
+      <div class="conclusion-text" id="conclusion-text">本次未起</div>
+    </section>
+
+    <section class="yingqi">
+      <span class="yingqi-label">应期区间</span>
+      <span class="yingqi-range" id="yingqi-range">本次未起</span>
+      <span class="yingqi-basis" id="yingqi-basis"></span>
+    </section>
+
+    <footer class="foot">
+      <div class="disclaimer" id="disclaimer"></div>
+      <div class="meta">
+        <span>卦象仅供传统文化参考，不构成医疗、法律、投资、婚姻等专业建议；重大决策请结合现实理性判断。</span>
+        <span>小浣熊肖恩 · MIT-0</span>
+      </div>
+    </footer>
+  </article>
+</div>
+
+<script>
+"use strict";
+
+/* 数据契约：占位对象。字段清单见同目录 README.md「分享卡数据契约」。
+   与 report-template.html 同一份 payload，缺省键显示「本次未起」。
+   分享卡只呈现单屏四要素：卦符、一句话结论、应期区间、免责一行。 */
+const REPORT_DATA = {...};
+
+var DASH = "—";
+var NOT_CAST = "本次未起";
+var DISCLAIMER_FALLBACK =
+  "卦象仅供传统文化参考，不构成医疗、法律、投资、婚姻等专业建议；重大决策请结合现实理性判断。";
+
+function el(tag, className, text) {
+  var node = document.createElement(tag);
+  if (className) { node.className = className; }
+  if (text !== undefined && text !== null) { node.textContent = String(text); }
+  return node;
+}
+
+function put(node) {
+  if (node) { node.textContent = ""; }
+  return node;
+}
+
+function value(item) {
+  if (item === undefined || item === null) { return ""; }
+  var text = String(item).trim();
+  return text === "" ? DASH : text;
+}
+
+function isPresent(obj) {
+  return !!obj && typeof obj === "object";
+}
+
+/* ---------- 卦符 Canvas 手绘 ----------
+   binary 为自下而上的 6 位串，1 阳 0 阴；moving 为动爻位数组（1 至 6）。
+   实现与 report-template.html 的 drawGua 同思路：整块阳爻画一横，
+   阴爻画断开两段；动爻在右侧标○（阳动）与 ×（阴动）。 */
+function drawGua(canvas, binary, moving, options) {
+  var settings = options || {};
+  var lines = String(binary || "");
+  if (lines.length !== 6) { return false; }
+  var scale = window.devicePixelRatio || 1;
+  var cssWidth = settings.width || 300;
+  var barHeight = settings.barHeight || 34;
+  var gap = settings.gap || 20;
+  var padX = settings.padX || 24;
+  var padTop = settings.padTop || 24;
+  var padBottom = settings.padBottom || 24;
+  var cssHeight = padTop + padBottom + 6 * barHeight + 5 * gap;
+  canvas.width = Math.round(cssWidth * scale);
+  canvas.height = Math.round(cssHeight * scale);
+  canvas.style.width = cssWidth + "px";
+  canvas.style.height = cssHeight + "px";
+  var ctx = canvas.getContext("2d");
+  if (!ctx) { return false; }
+  ctx.setTransform(scale, 0, 0, scale, 0, 0);
+  ctx.clearRect(0, 0, cssWidth, cssHeight);
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(0, 0, cssWidth, cssHeight);
+
+  var barWidth = cssWidth - padX * 2;
+  ctx.fillStyle = "#1f2328";
+  ctx.textBaseline = "middle";
+  for (var row = 0; row < 6; row += 1) {
+    var position = 6 - row;
+    var bit = lines.charAt(position - 1);
+    var y = padTop + row * (barHeight + gap);
+    if (bit === "1") {
+      ctx.fillRect(padX, y, barWidth, barHeight);
+    } else {
+      var half = (barWidth - 28) / 2;
+      ctx.fillRect(padX, y, half, barHeight);
+      ctx.fillRect(padX + half + 28, y, half, barHeight);
+    }
+    if (moving && moving.indexOf(position) >= 0) {
+      ctx.fillStyle = "#8a5a2b";
+      ctx.font = "26px sans-serif";
+      ctx.fillText(bit === "1" ? "○" : "×", cssWidth - 20, y + barHeight / 2);
+      ctx.fillStyle = "#1f2328";
+    }
+  }
+  ctx.strokeStyle = "#d8dee4";
+  ctx.strokeRect(0.5, 0.5, cssWidth - 1, cssHeight - 1);
+  return true;
+}
+
+/* ---------- 取卦 ----------
+   四个信封里依次找本卦：meihua 的 ben_gua、gua 的 result、liuyao 的 hexagram、xiaoliuren 无卦。
+   找不到时卦名与卦符都显示「本次未起」，不猜卦。 */
+var GUA_SOURCES = [
+  { key: "meihua", path: ["result", "ben_gua"] },
+  { key: "gua", path: ["result"] },
+  { key: "liuyao", path: ["result", "hexagram"] }
+];
+
+function dig(source, path) {
+  var node = source;
+  for (var i = 0; i < path.length; i += 1) {
+    if (!isPresent(node)) { return null; }
+    node = node[path[i]];
+  }
+  return isPresent(node) ? node : null;
+}
+
+function resolveGua(data) {
+  for (var i = 0; i < GUA_SOURCES.length; i += 1) {
+    var envelope = data[GUA_SOURCES[i].key];
+    var entry = dig(envelope, GUA_SOURCES[i].path);
+    if (entry) { return { entry: entry, from: GUA_SOURCES[i].key }; }
+  }
+  return null;
+}
+
+/* ---------- 渲染四要素 ---------- */
+function renderCard(data) {
+  var found = resolveGua(data);
+
+  if (!found) {
+    put(document.getElementById("gua-role")).textContent = "本卦";
+    put(document.getElementById("gua-name")).textContent = NOT_CAST;
+    put(document.getElementById("gua-binary")).textContent = NOT_CAST;
+    var empty = document.getElementById("gua-canvas");
+    empty.style.width = "300px";
+    empty.style.height = "0px";
+  } else {
+    var entry = found.entry;
+    var name = entry.full_name || entry.name || DASH;
+    var binary = entry.binary || entry.standard_binary || "";
+    put(document.getElementById("gua-role")).textContent =
+      found.from === "liuyao" ? "本卦（六爻装卦）" : "本卦";
+    put(document.getElementById("gua-name")).textContent = name;
+    put(document.getElementById("gua-binary")).textContent =
+      binary ? "六爻 " + binary + "（自下而上）" : "六爻 " + DASH;
+    drawGua(document.getElementById("gua-canvas"), binary, entry.moving_lines || []);
+  }
+
+  /* 一句话结论：取主判层首条；无主判层时显示「本次未起」，不拿参考层顶替。 */
+  var layers = data.layers;
+  var conclusion = NOT_CAST;
+  if (isPresent(layers) && Array.isArray(layers.principal) && layers.principal.length) {
+    var first = layers.principal[0];
+    conclusion = Array.isArray(first) ? String(first[0]) + "：" + String(first[1]) : String(first);
+  }
+  put(document.getElementById("conclusion-text")).textContent = conclusion;
+
+  /* 应期区间：只取区间与依据，单位并入依据行。区间缺失时不补推。 */
+  var yingqi = data.yingqi;
+  var range = NOT_CAST;
+  var basis = "";
+  if (isPresent(yingqi)) {
+    range = value(yingqi.range) === DASH ? NOT_CAST : value(yingqi.range);
+    var parts = [];
+    if (value(yingqi.method) !== DASH) { parts.push("取法 " + value(yingqi.method)); }
+    if (value(yingqi.unit) !== DASH) { parts.push("单位 " + value(yingqi.unit)); }
+    if (value(yingqi.basis) !== DASH) { parts.push("依据 " + value(yingqi.basis)); }
+    basis = parts.join("　");
+  }
+  put(document.getElementById("yingqi-range")).textContent = range;
+  put(document.getElementById("yingqi-basis")).textContent = basis;
+
+  var epilogue = data.epilogue;
+  var disclaimer = (isPresent(epilogue) && value(epilogue.disclaimer) !== DASH)
+    ? value(epilogue.disclaimer) : DISCLAIMER_FALLBACK;
+  put(document.getElementById("disclaimer")).textContent = disclaimer;
+
+  var meta = data.meta;
+  var stamp = document.getElementById("stamp");
+  if (isPresent(meta) && value(meta.date) !== DASH) {
+    stamp.textContent = value(meta.date);
+  }
+}
+
+/* ---------- 等比缩放 ---------- */
+function fitCard() {
+  var card = document.getElementById("card");
+  var stage = document.querySelector(".stage");
+  var available = Math.max(320, stage.clientWidth - 24);
+  var ratio = Math.min(1, available / 1080);
+  card.style.transform = "scale(" + ratio + ")";
+  /* 缩放后仍占原高度会让下方留白，改用外层高度补偿保持版面紧凑 */
+  stage.style.height = (1440 * ratio + 48) + "px";
+}
+
+function boot() {
+  renderCard(REPORT_DATA);
+  fitCard();
+  window.addEventListener("resize", fitCard);
+}
+
+boot();
+</script>
+</body>
+</html>

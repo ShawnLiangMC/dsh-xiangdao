@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>易经起卦可视化报告</title>
+<style>
+  :root {
+    --ink: #1f2328;
+    --ink-soft: #57606a;
+    --line: #d8dee4;
+    --bg: #ffffff;
+    --bg-soft: #f6f8fa;
+    --accent: #8a5a2b;
+    --accent-soft: #f3e9dd;
+    --good: #1a7f4b;
+    --warn: #b3541e;
+    --quote-bg: #fbf7f0;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    padding: 24px 16px 64px;
+    background: var(--bg-soft);
+    color: var(--ink);
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Source Han Sans SC", sans-serif;
+    font-size: 16px;
+    line-height: 1.75;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; }
+  header.doc {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 20px 24px;
+    margin-bottom: 20px;
+  }
+  header.doc h1 { margin: 0 0 8px; font-size: 22px; line-height: 1.4; }
+  header.doc .meta { color: var(--ink-soft); font-size: 14px; }
+  header.doc .meta span { margin-right: 16px; white-space: nowrap; }
+  section {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 20px 24px 24px;
+    margin-bottom: 20px;
+  }
+  section > h2 {
+    margin: 0 0 4px;
+    font-size: 18px;
+    line-height: 1.5;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--accent);
+  }
+  section > .lead { margin: 10px 0 0; color: var(--ink-soft); font-size: 14px; }
+  h3 { font-size: 16px; margin: 20px 0 8px; }
+  p { margin: 10px 0; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0;
+    font-size: 15px;
+  }
+  caption {
+    caption-side: top;
+    text-align: left;
+    color: var(--ink-soft);
+    font-size: 14px;
+    padding-bottom: 6px;
+  }
+  th, td {
+    border: 1px solid var(--line);
+    padding: 8px 10px;
+    text-align: left;
+    vertical-align: top;
+    overflow-wrap: anywhere;
+  }
+  th { background: var(--bg-soft); font-weight: 600; }
+  tbody tr:nth-child(even) td { background: #fbfcfd; }
+  blockquote.quote {
+    margin: 10px 0;
+    padding: 12px 16px;
+    background: var(--quote-bg);
+    border-left: 4px solid var(--accent);
+    color: #3a3229;
+  }
+  blockquote.quote .src { display: block; color: var(--ink-soft); font-size: 13px; margin-top: 6px; }
+  .not-cast {
+    padding: 12px 16px;
+    background: var(--bg-soft);
+    border: 1px dashed var(--line);
+    border-radius: 8px;
+    color: var(--ink-soft);
+    text-align: center;
+  }
+  .gua-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    margin: 16px 0;
+  }
+  .gua-card {
+    flex: 1 1 220px;
+    min-width: 200px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 12px;
+    background: var(--bg-soft);
+  }
+  .gua-card .role { font-weight: 600; color: var(--accent); font-size: 14px; }
+  .gua-card .name { font-size: 18px; margin: 2px 0 6px; }
+  .gua-card .binary { font-family: ui-monospace, Menlo, Consolas, monospace; color: var(--ink-soft); font-size: 13px; }
+  canvas.gua { display: block; margin: 8px auto; background: var(--bg); border-radius: 4px; }
+  .tiyong {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 12px;
+    margin: 16px 0;
+    padding: 16px;
+    background: var(--bg-soft);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+  }
+  .tiyong .side { text-align: center; }
+  .tiyong .side .role { font-size: 13px; color: var(--ink-soft); }
+  .tiyong .side .wx { font-size: 26px; font-weight: 600; }
+  .tiyong .side .name { font-size: 15px; }
+  .tiyong .arrow { text-align: center; min-width: 132px; }
+  .tiyong .arrow .grid-name {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 600;
+    font-size: 15px;
+  }
+  .tiyong .arrow .arrow-line { font-size: 20px; color: var(--ink-soft); line-height: 1.2; }
+  .tag {
+    display: inline-block;
+    padding: 1px 8px;
+    border-radius: 999px;
+    font-size: 13px;
+    border: 1px solid var(--line);
+    background: var(--bg-soft);
+    color: var(--ink-soft);
+  }
+  .tag.good { color: var(--good); border-color: #bfe3cf; background: #f0faf4; }
+  .tag.warn { color: var(--warn); border-color: #f0d3bf; background: #fdf5ef; }
+  .tag.void { color: var(--warn); border-color: #f0d3bf; background: #fdf5ef; }
+  .layer { border-left: 4px solid var(--line); padding: 4px 0 4px 14px; margin: 14px 0; }
+  .layer .layer-name { font-weight: 600; }
+  .layer.principal { border-left-color: var(--accent); }
+  .layer.support { border-left-color: #7a9cc6; }
+  .layer.speed { border-left-color: #9aa0a6; }
+  .poem {
+    white-space: pre-line;
+    font-size: 17px;
+    line-height: 2;
+    padding: 16px;
+    background: var(--quote-bg);
+    border-radius: 8px;
+    text-align: center;
+    margin: 12px 0;
+  }
+  .plain {
+    padding: 12px 16px;
+    background: var(--accent-soft);
+    border-radius: 8px;
+    margin: 12px 0;
+  }
+  .disclaimer {
+    margin-top: 16px;
+    padding: 12px 16px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--bg-soft);
+    color: var(--ink-soft);
+    font-size: 14px;
+  }
+  .yingqi-note { color: var(--warn); font-weight: 600; }
+  footer.doc {
+    text-align: center;
+    color: var(--ink-soft);
+    font-size: 13px;
+    padding: 8px 0 0;
+  }
+  .dash { color: var(--ink-soft); }
+  ul.plain-list { margin: 8px 0; padding-left: 22px; }
+  @media (max-width: 640px) {
+    body { padding: 16px 10px 48px; font-size: 16px; }
+    section, header.doc { padding: 16px 14px 18px; }
+    table { font-size: 14px; }
+    th, td { padding: 6px 7px; }
+    .tiyong { grid-template-columns: 1fr; }
+    .tiyong .arrow { min-width: 0; }
+  }
+  @media print {
+    body { background: #fff; padding: 0; }
+    section, header.doc { break-inside: avoid; border-color: #999; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="doc">
+  <h1 id="doc-title">易经起卦可视化报告</h1>
+  <div class="meta">
+    <span>占问：<b id="doc-question">—</b></span>
+    <span>起卦时间：<b id="doc-timestamp">—</b></span>
+    <span>生成时间：<b id="doc-generated">—</b></span>
+  </div>
+</header>
+
+<section id="sec-1">
+  <h2>一、起卦与排盘结果</h2>
+  <p class="lead">卦符由 Canvas 手绘（阳爻一整条，阴爻两段），动爻标○（老阳）与 ×（老阴）。</p>
+  <div id="gua-cards" class="gua-row"></div>
+  <div id="gua-texts"></div>
+  <div id="liuyao-block"></div>
+  <div id="meihua-block"></div>
+  <div id="xiaoliuren-block"></div>
+</section>
+
+<section id="sec-2">
+  <h2>二、卦象映射对比表</h2>
+  <p class="lead">一行一要素，不合并。「倾向」一列只写程度限定表述。</p>
+  <div id="mapping-block"></div>
+</section>
+
+<section id="sec-3">
+  <h2>三、分层关键判断</h2>
+  <p class="lead">按主判层、参考层、速断层固定顺序展开，每层落到具体人事。</p>
+  <div id="layers-block"></div>
+</section>
+
+<section id="sec-4">
+  <h2>四、具体建议表</h2>
+  <p class="lead">固定两列：对象与建议。负面结论必须配「怎么走」。</p>
+  <div id="advice-block"></div>
+</section>
+
+<section id="sec-5">
+  <h2>五、应期</h2>
+  <p class="lead">应期四法取交集，只给区间，不给确定日期。</p>
+  <div id="yingqi-block"></div>
+</section>
+
+<section id="sec-6">
+  <h2>六、结语</h2>
+  <div id="poem-block"></div>
+  <div id="plain-block"></div>
+  <div id="disclaimer-block" class="disclaimer"></div>
+</section>
+
+<footer class="doc">
+  <div>本报告由本技能的可视化报告模板生成，离线可用，不发起任何网络请求。</div>
+  <div>作者：小浣熊肖恩　许可：MIT-0</div>
+</footer>
+
+</div>
+
+<script>
+"use strict";
+
+/* 数据契约：占位对象。各键可缺省，缺省时对应版块显示「本次未起」或「—」。
+   字段清单见同目录 README.md「数据契约字段清单」。 */
+const REPORT_DATA = {...};
+
+/* ---------- 通用工具 ---------- */
+var DASH = "—";
+var NOT_CAST = "本次未起";
+
+function el(tag, className, text) {
+  var node = document.createElement(tag);
+  if (className) { node.className = className; }
+  if (text !== undefined && text !== null) { node.textContent = String(text); }
+  return node;
+}
+
+function put(node) {
+  if (node) { node.textContent = ""; }
+  return node;
+}
+
+function value(item) {
+  if (item === undefined || item === null) { return ""; }
+  var text = String(item).trim();
+  return text === "" ? DASH : text;
+}
+
+function pick(source, keys, fallback) {
+  var out = {};
+  var found = false;
+  keys.forEach(function (key) {
+    if (source && source[key] !== undefined && source[key] !== null && String(source[key]).trim() !== "") {
+      out[key] = source[key];
+      found = true;
+    }
+  });
+  if (!found) { return fallback; }
+  return out;
+}
+
+function isPresent(obj) {
+  return !!obj && typeof obj === "object";
+}
+
+function firstLine(source, keys, fallback) {
+  var picked = pick(source, keys, null);
+  if (!picked) { return fallback; }
+  for (var i = 0; i < keys.length; i += 1) {
+    if (picked[keys[i]] !== undefined) { return String(picked[keys[i]]); }
+  }
+  return fallback;
+}
+
+function tableNode(headers, rows, caption, cellClassFor) {
+  var table = el("table");
+  if (caption) { table.appendChild(el("caption", null, caption)); }
+  var thead = el("thead");
+  var headRow = el("tr");
+  headers.forEach(function (header) { headRow.appendChild(el("th", null, header)); });
+  thead.appendChild(headRow);
+  table.appendChild(thead);
+  var tbody = el("tbody");
+  if (!rows.length) {
+    var emptyRow = el("tr");
+    var cell = el("td", "dash", DASH);
+    cell.colSpan = headers.length;
+    emptyRow.appendChild(cell);
+    tbody.appendChild(emptyRow);
+  } else {
+    rows.forEach(function (row, rowIndex) {
+      var tr = el("tr");
+      headers.forEach(function (_, index) {
+        var cellClass = cellClassFor ? (cellClassFor(row, rowIndex, index) || "") : "";
+        tr.appendChild(el("td", cellClass || null, value(row[index])));
+      });
+      tbody.appendChild(tr);
+    });
+  }
+  table.appendChild(tbody);
+  return table;
+}
+
+function notCastNode() {
+  return el("div", "not-cast", NOT_CAST);
+}
+
+/* 本爻阴阳判定：优先取爻值 7/9 为阳，其次取 yang 布尔字段。
+   用于标注变爻方向「由阳变阴」或「由阴变阳」。 */
+function yaoTurnText(yao) {
+  var isYang = null;
+  if (yao.value === 7 || yao.value === 9 || yao.value === "7" || yao.value === "9") {
+    isYang = true;
+  } else if (yao.value === 6 || yao.value === 8 || yao.value === "6" || yao.value === "8") {
+    isYang = false;
+  } else if (typeof yao.yang === "boolean") {
+    isYang = yao.yang;
+  }
+  if (isYang === null) { return "变爻"; }
+  return isYang ? "由阳变阴" : "由阴变阳";
+}
+
+function quoteNode(source, text) {
+  var quote = el("blockquote", "quote");
+  quote.appendChild(el("span", null, value(text)));
+  quote.appendChild(el("span", "src", value(source)));
+  return quote;
+}
+
+/* ---------- 卦符 Canvas 手绘 ---------- */
+/* binary 为自下而上的 6 位串，1 阳 0 阴；moving 为动爻位数组（1 至 6）。 */
+function drawGua(canvas, binary, moving, options) {
+  var settings = options || {};
+  var lines = String(binary || "");
+  if (lines.length !== 6) { return false; }
+  var scale = window.devicePixelRatio || 1;
+  var cssWidth = settings.width || 132;
+  var cssHeight = settings.height || 168;
+  canvas.width = Math.round(cssWidth * scale);
+  canvas.height = Math.round(cssHeight * scale);
+  canvas.style.width = cssWidth + "px";
+  canvas.style.height = cssHeight + "px";
+  var ctx = canvas.getContext("2d");
+  if (!ctx) { return false; }
+  ctx.setTransform(scale, 0, 0, scale, 0, 0);
+  ctx.clearRect(0, 0, cssWidth, cssHeight);
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(0, 0, cssWidth, cssHeight);
+
+  var padX = 14;
+  var padTop = 16;
+  var padBottom = 16;
+  var barHeight = 14;
+  var gap = 8;
+  var totalHeight = padTop + padBottom + 6 * barHeight + 5 * gap;
+  var barWidth = cssWidth - padX * 2;
+
+  ctx.fillStyle = "#1f2328";
+  ctx.textBaseline = "middle";
+  for (var row = 0; row < 6; row += 1) {
+    var position = 6 - row;
+    var bit = lines.charAt(position - 1);
+    var y = padTop + row * (barHeight + gap);
+    if (bit === "1") {
+      ctx.fillRect(padX, y, barWidth, barHeight);
+    } else {
+      var half = (barWidth - 16) / 2;
+      ctx.fillRect(padX, y, half, barHeight);
+      ctx.fillRect(padX + half + 16, y, half, barHeight);
+    }
+    if (moving && moving.indexOf(position) >= 0) {
+      ctx.fillStyle = "#8a5a2b";
+      ctx.font = "13px sans-serif";
+      ctx.fillText(bit === "1" ? "○" : "×", cssWidth - 11, y + barHeight / 2);
+      ctx.fillStyle = "#1f2328";
+    }
+  }
+  ctx.strokeStyle = "#d8dee4";
+  ctx.strokeRect(0.5, 0.5, cssWidth - 1, totalHeight - 1);
+  return true;
+}
+
+function guaCardNode(role, entry, moving) {
+  var card = el("div", "gua-card");
+  card.appendChild(el("div", "role", role));
+  var name = (entry && (entry.full_name || entry.name)) || DASH;
+  card.appendChild(el("div", "name", name));
+  var binary = (entry && (entry.binary || entry.standard_binary)) || "";
+  card.appendChild(el("div", "binary", binary ? "六爻 " + binary + "（自下而上）" : "六爻 " + DASH));
+  var canvas = el("canvas", "gua");
+  canvas.setAttribute("role", "img");
+  canvas.setAttribute("aria-label", role + "卦符");
+  card.appendChild(canvas);
+  drawGua(canvas, binary, moving);
+  var judgment = (entry && entry.judgment) || "";
+  if (judgment) { card.appendChild(quoteNode(name + "·卦辞", judgment)); }
+  var daxiang = (entry && entry.daxiang) || "";
+  if (daxiang) { card.appendChild(quoteNode(name + "·大象", daxiang)); }
+  return card;
+}
+
+/* ---------- 各引擎信封解包 ---------- */
+function envelopeResult(envelope) {
+  if (!isPresent(envelope)) { return null; }
+  if (isPresent(envelope.result)) { return envelope.result; }
+  return envelope;
+}
+
+function movingPositionsOf(result) {
+  if (!isPresent(result)) { return []; }
+  var source = result.changing_positions || result.moving_positions || result.moving || [];
+  if (typeof source === "number") { source = [source]; }
+  if (typeof source === "string") {
+    source = source.split(",").map(function (item) { return parseInt(item, 10); });
+  }
+  if (!Array.isArray(source)) { return []; }
+  return source
+    .map(function (item) { return typeof item === "number" ? item : parseInt(item, 10); })
+    .filter(function (item) { return item >= 1 && item <= 6; });
+}
+
+function guaBinaryOf(result) {
+  if (!isPresent(result)) { return ""; }
+  if (typeof result.binary_sequence === "string") { return result.binary_sequence; }
+  if (Array.isArray(result.binary_sequence)) { return result.binary_sequence.join(""); }
+  if (result.gua_info && result.gua_info.binary) { return result.gua_info.binary; }
+  if (typeof result.binary === "string") { return result.binary; }
+  return "";
+}
+
+/* ---------- 第一段 ---------- */
+function renderPanpan(data) {
+  var gua = envelopeResult(data.gua);
+  var liuyao = envelopeResult(data.liuyao);
+  var meihua = envelopeResult(data.meihua);
+  var xiaoliuren = envelopeResult(data.xiaoliuren);
+
+  var cards = put(document.getElementById("gua-cards"));
+  var texts = put(document.getElementById("gua-texts"));
+
+  if (!gua) {
+    cards.appendChild(notCastNode());
+  } else {
+    var moving = movingPositionsOf(gua);
+    var benBinary = guaBinaryOf(gua);
+    var bianBinary = "";
+    if (typeof gua.bian_binary_sequence === "string") {
+      bianBinary = gua.bian_binary_sequence;
+    } else if (Array.isArray(gua.bian_binary_sequence)) {
+      bianBinary = gua.bian_binary_sequence.join("");
+    }
+    var benEntry = gua.gua_info || {
+      full_name: gua.gua_full_name, name: gua.gua_name, binary: benBinary, judgment: gua.judgment
+    };
+    cards.appendChild(guaCardNode("本卦", benEntry, moving));
+    if (gua.hu_gua_info || gua.hu_gua_name) {
+      cards.appendChild(guaCardNode("互卦", gua.hu_gua_info, []));
+    }
+    if (gua.bian_gua_info || gua.bian_gua_name) {
+      cards.appendChild(guaCardNode("变卦", gua.bian_gua_info || { full_name: gua.bian_gua_full_name, binary: bianBinary }, moving));
+    }
+    if (moving.length) {
+      texts.appendChild(el("p", null, "动爻：第 " + moving.join("、") + " 爻（○ 老阳，× 老阴）"));
+    } else {
+      texts.appendChild(el("p", null, "动爻：无，本卦为静卦"));
+    }
+    var selected = gua.selected_texts;
+    if (isPresent(selected)) {
+      texts.appendChild(el("p", null, "取辞规则：" + value(selected.rule_name)
+        + (selected.note ? "（" + value(selected.note) + "）" : "")));
+      var basis = Array.isArray(selected.basis) ? selected.basis : [];
+      if (basis.length) {
+        texts.appendChild(el("h3", null, "解卦取辞依据"));
+        basis.forEach(function (item) {
+          texts.appendChild(quoteNode(item && item.source, item && item.text));
+        });
+      }
+    }
+    var question = gua.question || (data.question || "");
+    if (question) {
+      texts.appendChild(el("p", null, "占问：" + value(question)));
+    }
+  }
+  if (!gua && !liuyao && !meihua && !xiaoliuren) {
+    texts.appendChild(notCastNode());
+  }
+
+  renderLiuyao(liuyao);
+  renderMeihua(meihua);
+  renderXiaoliuren(xiaoliuren);
+}
+
+function renderLiuyao(result) {
+  var host = put(document.getElementById("liuyao-block"));
+  if (!result) { return; }
+  host.appendChild(el("h3", null, "六爻装卦"));
+  var metaRows = [
+    ["卦名", value(result.hexagram || result.full_name || result.gua_name)],
+    ["所属宫", value(result.palace)],
+    ["世爻", result.shi ? value((result.shi.label || result.shi.position) + " " + (result.shi.liuqin || "") + " " + (result.shi.ganzhi || "")) : ""],
+    ["应爻", result.ying ? value((result.ying.label || result.ying.position) + " " + (result.ying.liuqin || "") + " " + (result.ying.ganzhi || "")) : ""],
+    ["月建", value(result.month_branch)],
+    ["日柱", value(result.day_ganzhi)],
+    ["旬空", Array.isArray(result.xunkong) ? result.xunkong.join("、") : value(result.xunkong)]
+  ];
+  host.appendChild(tableNode(["项", "内容"], metaRows));
+
+  var yaos = Array.isArray(result.yaos) ? result.yaos.slice() : [];
+  if (!yaos.length) { return; }
+  yaos.sort(function (a, b) { return (b.position || 0) - (a.position || 0); });
+  var rows = yaos.map(function (yao) {
+    var moving = yao.moving || yao.is_changing;
+    var bian = yao.bian;
+    var bianText = "";
+    if (isPresent(bian)) {
+      bianText = value(bian.ganzhi) + " " + value(bian.liuqin) + "（" + yaoTurnText(yao) + "）";
+    }
+    return [
+      yao.position + " " + (yao.label || ""),
+      value(yao.liushen),
+      value(yao.liuqin),
+      value(yao.ganzhi),
+      moving ? "动（" + value(yao.kind || yao.yao_type) + "）" : "静（" + value(yao.kind || yao.yao_type) + "）",
+      bianText,
+      yao.xunkong ? "空" : ""
+    ];
+  });
+  host.appendChild(tableNode(
+    ["爻位", "六神", "六亲", "干支", "动静", "变爻", "旬空"],
+    rows,
+    "自上爻至初爻排列，旬空一列标注「空」。",
+    function (row, rowIndex, columnIndex) {
+      if (columnIndex === 6 && row[6] === "空") { return "tag void"; }
+      if (columnIndex === 4 && String(row[4]).charAt(0) === "动") { return "tag warn"; }
+      return "";
+    }
+  ));
+}
+
+function wuxingRelation(tiWuxing, yongWuxing) {
+  if (!tiWuxing || !yongWuxing) { return { name: "", desc: "" }; }
+  var sheng = { "木": "火", "火": "土", "土": "金", "金": "水", "水": "木" };
+  var ke = { "木": "土", "土": "水", "水": "火", "火": "金", "金": "木" };
+  if (tiWuxing === yongWuxing) { return { name: "体用比和", desc: "同气相助" }; }
+  if (sheng[yongWuxing] === tiWuxing) { return { name: "用生体", desc: "外来助力" }; }
+  if (sheng[tiWuxing] === yongWuxing) { return { name: "体生用", desc: "我方付出" }; }
+  if (ke[tiWuxing] === yongWuxing) { return { name: "体克用", desc: "我方能制" }; }
+  if (ke[yongWuxing] === tiWuxing) { return { name: "用克体", desc: "外来压制" }; }
+  return { name: "", desc: "" };
+}
+
+function renderMeihua(result) {
+  var host = put(document.getElementById("meihua-block"));
+  if (!result) { return; }
+  host.appendChild(el("h3", null, "梅花体用"));
+
+  var tiyong = result.ti_yong;
+  if (isPresent(tiyong)) {
+    var tiWuxing = value(tiyong.ti_wuxing);
+    var yongWuxing = value(tiyong.yong_wuxing);
+    var declared = isPresent(result.relation) && isPresent(result.relation.ben)
+      ? value(result.relation.ben.relation) : "";
+    var level = isPresent(result.relation) && isPresent(result.relation.ben)
+      ? value(result.relation.ben.level) : "";
+    var relation = declared ? { name: declared, desc: "" } : wuxingRelation(tiWuxing, yongWuxing);
+
+    var box = el("div", "tiyong");
+    var tiSide = el("div", "side");
+    tiSide.appendChild(el("div", "role", "体卦"));
+    tiSide.appendChild(el("div", "wx", tiWuxing));
+    tiSide.appendChild(el("div", "name", value(tiyong.ti_name)));
+    box.appendChild(tiSide);
+
+    var arrow = el("div", "arrow");
+    arrow.appendChild(el("div", "grid-name", relation.name || DASH));
+    arrow.appendChild(el("div", "arrow-line", "体卦 " + tiWuxing + "　用卦 " + yongWuxing));
+    box.appendChild(arrow);
+
+    var yongSide = el("div", "side");
+    yongSide.appendChild(el("div", "role", "用卦"));
+    yongSide.appendChild(el("div", "wx", yongWuxing));
+    yongSide.appendChild(el("div", "name", value(tiyong.yong_name)));
+    box.appendChild(yongSide);
+    host.appendChild(box);
+
+    var rows = [
+      ["体卦", value(tiyong.ti_name) + "　五行 " + tiWuxing, "result.ti_yong"],
+      ["用卦", value(tiyong.yong_name) + "　五行 " + yongWuxing, "result.ti_yong"],
+      ["本卦生克", relation.name + (level ? "（" + level + "）" : ""), "result.relation.ben"],
+      ["本卦含义", (result.relation && result.relation.ben && result.relation.ben.meaning) || ""],
+      ["变卦生克", result.relation && result.relation.bian ? value(result.relation.bian.relation) : ""],
+      ["动爻", value(tiyong.moving) + (tiyong.moving_in ? "（属" + value(tiyong.moving_in) + "）" : ""), "result.ti_yong"]
+    ];
+    var wangshuai = result.wangshuai;
+    if (isPresent(wangshuai)) {
+      rows.push(["旺衰（体）", value(wangshuai.ti && wangshuai.ti.state), "result.wangshuai.ti.state"]);
+      rows.push(["旺衰（用）", value(wangshuai.yong && wangshuai.yong.state), "result.wangshuai.yong.state"]);
+      rows.push(["月令", value(wangshuai.month_branch) + (wangshuai.season ? "（" + value(wangshuai.season) + "）" : ""), "result.wangshuai.month_branch"]);
+    }
+    var xunkong = result.xunkong;
+    if (isPresent(xunkong)) {
+      rows.push(["旬空", Array.isArray(xunkong.branches) ? xunkong.branches.join("、") : value(xunkong.branches), "result.xunkong"]);
+      rows.push(["体卦落空", xunkong.ti_void ? "是" : "否", "result.xunkong.ti_void"]);
+      rows.push(["用卦落空", xunkong.yong_void ? "是" : "否", "result.xunkong.yong_void"]);
+    }
+    host.appendChild(tableNode(["项", "内容", "脚本字段"], rows, "体用生克关系与依据字段。"));
+    if (tiyong.reasoning) {
+      host.appendChild(quoteNode("推理链（脚本输出）", tiyong.reasoning));
+    }
+  }
+
+  var five = [];
+  var map = [["本卦", "ben_gua"], ["互卦", "hu_gua"], ["变卦", "bian_gua"], ["错卦", "cuo_gua"], ["综卦", "zong_gua"]];
+  map.forEach(function (pair) {
+    var entry = result[pair[1]];
+    if (isPresent(entry)) {
+      five.push([pair[0], value(entry.full_name || entry.name),
+        entry.binary ? value(entry.binary) : "", "result." + pair[1]]);
+    }
+  });
+  if (five.length) { host.appendChild(tableNode(["卦", "卦名", "六爻", "脚本字段"], five, "互变错综。")); }
+}
+
+function renderXiaoliuren(result) {
+  var host = put(document.getElementById("xiaoliuren-block"));
+  if (!result) { return; }
+  host.appendChild(el("h3", null, "小六壬三宫"));
+  var palaces = Array.isArray(result.palaces) ? result.palaces : [];
+  if (!palaces.length) { return; }
+  var byRole = {};
+  palaces.forEach(function (item) { byRole[item.role] = item; });
+  var roles = ["天宫", "地宫", "人宫"];
+  var columns = roles.map(function (role) { return byRole[role] || {}; });
+  var headers = ["项目"].concat(roles).concat(["时辰"]);
+  var hourText = value(result.hour_zhi) + " " + value(result.hour_range) + " " + value(result.hour_wuxing);
+  var rows = [
+    ["宫位"].concat(columns.map(function (item) { return value(item.gong); })).concat([value(result.hour_zhi)]),
+    ["五行"].concat(columns.map(function (item) { return value(item.wuxing); }))
+      .concat([value(result.hour_wuxing)]),
+    ["吉凶"].concat(columns.map(function (item) { return value(item.jixiong); }))
+      .concat([result.ti_yong ? "体用 " + value(result.ti_yong) : ""]),
+    ["六亲"].concat(columns.map(function (item) { return value(item.shishen); })).concat([hourText]),
+    ["死六神"].concat(columns.map(function (item) { return value(item.dead_god); })).concat([value(result.live_god_start)]),
+    ["活神"].concat(columns.map(function (item) { return value(item.live_god); })).concat([DASH])
+  ];
+  host.appendChild(tableNode(headers, rows, "天宫、地宫、人宫三宫并排对照，末列为时辰。"));
+  if (result.correction_note) {
+    host.appendChild(el("p", null, "口径说明：" + value(result.correction_note)));
+  }
+}
+
+/* ---------- 第二段 ---------- */
+function renderMapping(data) {
+  var host = put(document.getElementById("mapping-block"));
+  var mapping = data.mapping;
+  if (!isPresent(mapping)) {
+    host.appendChild(notCastNode());
+    return;
+  }
+  var headers = Array.isArray(mapping.headers) && mapping.headers.length
+    ? mapping.headers : ["选项", "卦象对应", "依据（脚本字段）", "倾向"];
+  var rows = Array.isArray(mapping.rows) ? mapping.rows : [];
+  host.appendChild(tableNode(headers, rows, value(mapping.caption)));
+  if (value(mapping.note)) { host.appendChild(el("p", null, value(mapping.note))); }
+}
+
+/* ---------- 第三段 ---------- */
+function renderLayers(data) {
+  var host = put(document.getElementById("layers-block"));
+  var layers = data.layers;
+  if (!isPresent(layers)) {
+    host.appendChild(notCastNode());
+    return;
+  }
+  var groups = [
+    ["principal", "主判层结论"],
+    ["support", "参考层修正"],
+    ["speed", "速断层提示"]
+  ];
+  var any = false;
+  groups.forEach(function (group) {
+    var items = layers[group[0]];
+    var block = el("div", "layer " + group[0]);
+    block.appendChild(el("div", "layer-name", group[1]));
+    if (Array.isArray(items) && items.length) {
+      any = true;
+      var list = el("ul", "plain-list");
+      items.forEach(function (item) {
+        if (Array.isArray(item)) {
+          list.appendChild(el("li", null, value(item[0]) + "：" + value(item[1])));
+        } else {
+          list.appendChild(el("li", null, value(item)));
+        }
+      });
+      block.appendChild(list);
+    } else {
+      block.appendChild(el("p", null, layers[group[0] + "_empty"] || NOT_CAST));
+    }
+    host.appendChild(block);
+  });
+  if (!any) { host.appendChild(el("p", null, "本次未起任何一层，三层判断留空待补。")); }
+  if (value(layers.uncertainty)) {
+    host.appendChild(el("p", null, "不确定度：" + value(layers.uncertainty)));
+  }
+  if (value(layers.note)) { host.appendChild(el("p", null, value(layers.note))); }
+  renderArbitration(data, host);
+}
+
+/* 仲裁对照表：固定六列表头，与仲裁规则 6.3 一致，不增列不减列。 */
+var ARBITRATION_HEADERS = ["流派", "结论", "依据（脚本字段）", "权重层级", "采纳与否", "理由"];
+
+function renderArbitration(data, host) {
+  var arbitration = data.arbitration;
+  if (!isPresent(arbitration)) { return; }
+  host.appendChild(el("h3", null, "一致与分歧对照表"));
+  var rows = Array.isArray(arbitration.rows) ? arbitration.rows : [];
+  host.appendChild(tableNode(
+    ARBITRATION_HEADERS, rows,
+    "表头固定六列，逐层列出各流派结论与采纳情况。",
+    function (row, rowIndex, columnIndex) {
+      if (columnIndex === 4 && String(row[4]) === "采纳") { return "tag good"; }
+      if (columnIndex === 4 && String(row[4]) === "未采纳") { return "tag warn"; }
+      return "";
+    }
+  ));
+  var tail = value(arbitration.uncertainty)
+    ? "不确定度：" + arbitration.uncertainty
+    : "";
+  if (value(arbitration.note)) {
+    tail = tail ? tail + "　" + value(arbitration.note) : value(arbitration.note);
+  }
+  if (tail) { host.appendChild(el("p", null, tail)); }
+}
+
+/* ---------- 第四段 ---------- */
+function renderAdvice(data) {
+  var host = put(document.getElementById("advice-block"));
+  var advice = data.advice;
+  if (!Array.isArray(advice) || !advice.length) {
+    host.appendChild(notCastNode());
+    return;
+  }
+  var rows = advice.map(function (item) {
+    if (Array.isArray(item)) { return [item[0], item[1]]; }
+    return [item && item.target, item && item.advice];
+  });
+  host.appendChild(tableNode(["对象", "建议"], rows));
+}
+
+/* ---------- 第五段 ---------- */
+function renderYingqi(data) {
+  var host = put(document.getElementById("yingqi-block"));
+  var yingqi = data.yingqi;
+  if (!isPresent(yingqi)) {
+    host.appendChild(notCastNode());
+    return;
+  }
+  var rows = [
+    ["取法", value(yingqi.method)],
+    ["区间", value(yingqi.range)],
+    ["单位", value(yingqi.unit)],
+    ["依据", value(yingqi.basis)],
+    ["说明", value(yingqi.note)]
+  ];
+  host.appendChild(tableNode(["项", "内容"], rows));
+  host.appendChild(el("p", "yingqi-note", "应期只是概率倾向，非确定日期。"));
+}
+
+/* ---------- 第六段 ---------- */
+function renderEpilogue(data) {
+  var poemHost = put(document.getElementById("poem-block"));
+  var plainHost = put(document.getElementById("plain-block"));
+  var disclaimerHost = put(document.getElementById("disclaimer-block"));
+  var epilogue = data.epilogue;
+
+  if (isPresent(epilogue)) {
+    var poem = epilogue.poem;
+    if (Array.isArray(poem) && poem.length) {
+      poemHost.appendChild(el("div", "poem", poem.map(function (line) {
+        return value(line);
+      }).join("\n")));
+    } else {
+      poemHost.appendChild(notCastNode());
+    }
+    if (value(epilogue.plain)) {
+      plainHost.appendChild(el("div", "plain", "大白话：" + value(epilogue.plain)));
+    } else {
+      plainHost.appendChild(notCastNode());
+    }
+    disclaimerHost.textContent = value(epilogue.disclaimer)
+      || "卦象仅供传统文化参考，不构成医疗、法律、投资、婚姻等专业建议；重大决策请结合现实理性判断。";
+  } else {
+    poemHost.appendChild(notCastNode());
+    plainHost.appendChild(notCastNode());
+    disclaimerHost.textContent = "卦象仅供传统文化参考，不构成医疗、法律、投资、婚姻等专业建议；重大决策请结合现实理性判断。";
+  }
+}
+
+/* ---------- 页眉 ---------- */
+/* timestamp 与 question 在信封层，不在 result 层，故先看信封再看 result。 */
+function envelopeField(data, key, field) {
+  var envelope = data[key];
+  if (isPresent(envelope) && value(envelope[field])) { return value(envelope[field]); }
+  var result = envelopeResult(envelope);
+  if (isPresent(result) && value(result[field])) { return value(result[field]); }
+  return "";
+}
+
+function renderHeader(data) {
+  var meta = isPresent(data.meta) ? data.meta : {};
+  var question = value(meta.question) || value(data.question)
+    || envelopeField(data, "gua", "question")
+    || envelopeField(data, "liuyao", "question")
+    || envelopeField(data, "meihua", "question");
+  var timestamp = value(meta.timestamp) || value(data.timestamp)
+    || envelopeField(data, "gua", "timestamp")
+    || envelopeField(data, "liuyao", "timestamp")
+    || envelopeField(data, "meihua", "timestamp")
+    || envelopeField(data, "xiaoliuren", "timestamp");
+  document.getElementById("doc-title").textContent = value(meta.title) || "易经起卦可视化报告";
+  document.getElementById("doc-question").textContent = question || DASH;
+  document.getElementById("doc-timestamp").textContent = timestamp || DASH;
+  document.getElementById("doc-generated").textContent = value(meta.generated_at) || DASH;
+}
+
+/* ---------- 入口 ---------- */
+function renderAll(data) {
+  var payload = isPresent(data) ? data : {};
+  renderHeader(payload);
+  renderPanpan(payload);
+  renderMapping(payload);
+  renderLayers(payload);
+  renderAdvice(payload);
+  renderYingqi(payload);
+  renderEpilogue(payload);
+}
+
+renderAll(REPORT_DATA);
+</script>
+</body>
+</html>

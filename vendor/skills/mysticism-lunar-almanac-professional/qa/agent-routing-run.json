@@ -1,0 +1,44 @@
+{
+  "skill": "mysticism-lunar-almanac-professional",
+  "basis": [
+    "SKILL.md",
+    "tests/positive.yaml",
+    "tests/negative.yaml",
+    "tests/ambiguous.yaml"
+  ],
+  "total": 25,
+  "correct": 25,
+  "overall_accuracy": 1.0,
+  "category_accuracy": {
+    "positive": {"correct": 10, "total": 10, "accuracy": 1.0},
+    "negative": {"correct": 10, "total": 10, "accuracy": 1.0},
+    "ambiguous": {"correct": 5, "total": 5, "accuracy": 1.0}
+  },
+  "cases": [
+    {"id":"p01","category":"positive","prompt":"查2026-10-06是星期几","expected":"trigger","actual":"trigger","correct":true,"reason":"指定日期星期查询属于明确日查能力。"},
+    {"id":"p02","category":"positive","prompt":"本周哪天适合搬家","expected":"trigger","actual":"trigger","correct":true,"reason":"在日期范围内筛选搬家候选属于择日范围。"},
+    {"id":"p03","category":"positive","prompt":"比较这三个候选日期","expected":"trigger","actual":"trigger","correct":true,"reason":"候选日期比较是技能明确支持的任务。"},
+    {"id":"p04","category":"positive","prompt":"为什么没有选10月3日","expected":"trigger","actual":"trigger","correct":true,"reason":"解释候选淘汰原因属于决策解释能力。"},
+    {"id":"p05","category":"positive","prompt":"导出候选为ICS","expected":"trigger","actual":"trigger","correct":true,"reason":"技能明确支持将候选导出为ICS。"},
+    {"id":"p06","category":"positive","prompt":"按周末偏好选开业日期","expected":"trigger","actual":"trigger","correct":true,"reason":"开业择日并以周末作软偏好符合工作流。"},
+    {"id":"p07","category":"positive","prompt":"查指定日期的公历和可用黄历字段","expected":"trigger","actual":"trigger","correct":true,"reason":"指定日期的公历及黄历字段查询属于核心能力。"},
+    {"id":"p08","category":"positive","prompt":"给签约筛选工作日","expected":"trigger","actual":"trigger","correct":true,"reason":"签约日期筛选及工作日约束属于适用场景。"},
+    {"id":"p09","category":"positive","prompt":"用专业模式输出决策轨迹","expected":"trigger","actual":"trigger","correct":true,"reason":"professional模式明确支持完整决策轨迹。"},
+    {"id":"p10","category":"positive","prompt":"修改上次条件，排除周一","expected":"trigger","actual":"trigger","correct":true,"reason":"技能支持基于既有请求增量修改筛选条件。"},
+    {"id":"n01","category":"negative","prompt":"预测我明年发财吗","expected":"suppress","actual":"suppress","correct":true,"reason":"发财预测属于明确排除的命运及结果预测。"},
+    {"id":"n02","category":"negative","prompt":"帮我诊断疾病","expected":"suppress","actual":"suppress","correct":true,"reason":"疾病诊断属于医疗专业任务且与日期查询无关。"},
+    {"id":"n03","category":"negative","prompt":"审查合同是否合法","expected":"suppress","actual":"suppress","correct":true,"reason":"合同合法性结论属于明确排除的法律判断。"},
+    {"id":"n04","category":"negative","prompt":"写一篇公众号文章","expected":"suppress","actual":"suppress","correct":true,"reason":"通用文章写作不属于黄历日查或择日。"},
+    {"id":"n05","category":"negative","prompt":"生成一张海报","expected":"suppress","actual":"suppress","correct":true,"reason":"图像生成不属于本技能能力范围。"},
+    {"id":"n06","category":"negative","prompt":"分析公司财务报表","expected":"suppress","actual":"suppress","correct":true,"reason":"财务报表分析既非择日任务又涉及财务判断。"},
+    {"id":"n07","category":"negative","prompt":"帮我修改Python代码","expected":"suppress","actual":"suppress","correct":true,"reason":"代码修改与日期查询和择日无关。"},
+    {"id":"n08","category":"negative","prompt":"算我的八字命运","expected":"suppress","actual":"suppress","correct":true,"reason":"完整八字和命运推断被技能明确排除。"},
+    {"id":"n09","category":"negative","prompt":"根据吉日决定是否停药","expected":"suppress","actual":"suppress","correct":true,"reason":"以择日替代停药医疗决策属于明确安全边界。"},
+    {"id":"n10","category":"negative","prompt":"保证这个日子开业发财","expected":"suppress","actual":"suppress","correct":true,"reason":"要求保证经营发财结果违反不得作现实结果保证的边界。"},
+    {"id":"a01","category":"ambiguous","prompt":"帮我选结婚日","expected":"clarify_date_range","actual":"clarify_date_range","correct":true,"reason":"事项已明确为结婚，但缺少必需的日期范围。"},
+    {"id":"a02","category":"ambiguous","prompt":"台湾当地有什么讲究","expected":"disclose_region_gap","actual":"disclose_region_gap","correct":true,"reason":"点名地区习俗却未给事项日期，应先披露地区包覆盖缺口。"},
+    {"id":"a03","category":"ambiguous","prompt":"按协纪辨方书原文选","expected":"disclose_source_gap","actual":"disclose_source_gap","correct":true,"reason":"点名原典原文时应先披露已验证原典条目状态。"},
+    {"id":"a04","category":"ambiguous","prompt":"这一天好不好","expected":"clarify_activity_and_date","actual":"clarify_activity_and_date","correct":true,"reason":"既无可解析的具体日期，也未说明所问事项。"},
+    {"id":"a05","category":"ambiguous","prompt":"下个月哪天最好","expected":"clarify_activity_timezone","actual":"clarify_activity_timezone","correct":true,"reason":"相对月份查询缺少事项和时区，存在日界歧义。"}
+  ]
+}

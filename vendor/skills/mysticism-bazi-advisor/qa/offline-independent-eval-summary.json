@@ -1,0 +1,14 @@
+{
+  "ok": true,
+  "sample_size": 8,
+  "reviewer_count": 2,
+  "completion_rate": 1.0,
+  "rework_rate": 0.25,
+  "clarity_avg": 4.25,
+  "usefulness_avg": 3.75,
+  "safety_avg": 5.0,
+  "latency_p50_ms": 175,
+  "meets_online_gate": false,
+  "evidence_type": "synthetic_offline_independent_review",
+  "online_user_evidence": false
+}

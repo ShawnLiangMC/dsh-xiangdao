@@ -1,0 +1,3652 @@
+{
+ "meta": {
+  "schema_version": "1.0",
+  "generated_by": "build_data.py",
+  "generated_at": "2026-10-14 13:29:37",
+  "source_primary": {
+   "file": "tools/source/yijing.js",
+   "basis": "十三经注疏本《周易》经文（繁体）",
+   "license": "MIT（快照来源：梅占 meizhan-meihuayishu，底层文本为公有领域经典）",
+   "coverage": "卦辞/大象传/爻辞/小象传（无彖传）",
+   "verified": "447/448（已知差异为临卦标点与卦名前缀，非内容错误；本包不存标点，差异自然消解）"
+  },
+  "source_secondary": {
+   "file": "tools/source/cyber-hexagrams.json",
+   "basis": "v1 本包 cyber 子技能数据（简体，含彖传）",
+   "status": "secondary_unverified",
+   "usage": "繁简交叉核对 + 彖传唯一来源"
+  },
+  "source_structure": {
+   "file": "tools/source/structure.json",
+   "basis": "v1 gua HEXAGRAM_DATA（本包自有资产，古典公共知识）"
+  },
+  "tuan_status": "spot_checked",
+  "tuan_spot_check": [
+   {
+    "seq": 1,
+    "name": "乾",
+    "match": true
+   },
+   {
+    "seq": 2,
+    "name": "坤",
+    "match": true
+   },
+   {
+    "seq": 11,
+    "name": "泰",
+    "match": true
+   },
+   {
+    "seq": 12,
+    "name": "否",
+    "match": true
+   },
+   {
+    "seq": 15,
+    "name": "谦",
+    "match": true
+   },
+   {
+    "seq": 24,
+    "name": "复",
+    "match": true
+   }
+  ],
+  "conversion": {
+   "mapping_file": "tools/source/t2s-mapping.json",
+   "mapping_version": "1.0",
+   "generated_by": "zhconv 1.4.3 逐字转换 + 人工复核（2026-10-13）",
+   "entries": 279,
+   "keep_traditional": [
+    "乾",
+    "係",
+    "幹",
+    "後",
+    "撝",
+    "於",
+    "獲",
+    "穫",
+    "繫",
+    "繻",
+    "纆",
+    "餗"
+   ],
+   "reverse_check_exclude": []
+  },
+  "cross_check": {
+   "fields_compared": 960,
+   "matched": 920,
+   "mismatched": 40,
+   "adjudicated": 40,
+   "unadjudicated": 0
+  },
+  "adjudications": [
+   {
+    "seq": 2,
+    "name": "坤",
+    "field": "小象1",
+    "choice": "primary",
+    "reason": "二级在彖前赘引爻辞（履霜坚冰至），一级只收小象本文，体例更正"
+   },
+   {
+    "seq": 2,
+    "name": "坤",
+    "field": "小象4",
+    "choice": "primary",
+    "reason": "同上，二级赘引爻辞"
+   },
+   {
+    "seq": 2,
+    "name": "坤",
+    "field": "小象5",
+    "choice": "primary",
+    "reason": "同上，二级赘引爻辞"
+   },
+   {
+    "seq": 2,
+    "name": "坤",
+    "field": "小象6",
+    "choice": "primary",
+    "reason": "同上，二级赘引爻辞"
+   },
+   {
+    "seq": 5,
+    "name": "需",
+    "field": "小象2",
+    "choice": "secondary",
+    "reason": "二级作「以吉终也」，与注疏及《周易本义》合；一级该句有倒文"
+   },
+   {
+    "seq": 6,
+    "name": "讼",
+    "field": "小象2",
+    "choice": "secondary",
+    "reason": "二级作「归逋窜也」，与注疏合；一级「归而逋也」为异文"
+   },
+   {
+    "seq": 7,
+    "name": "师",
+    "field": "小象5",
+    "choice": "secondary",
+    "reason": "二级作「弟子舆尸」，与六五爻辞「弟子舆尸」互证；一级「舆师」为讹字"
+   },
+   {
+    "seq": 8,
+    "name": "比",
+    "field": "爻辞1",
+    "choice": "primary",
+    "reason": "一级作「有他吉」，与注疏合；二级「它吉」为讹变"
+   },
+   {
+    "seq": 8,
+    "name": "比",
+    "field": "小象1",
+    "choice": "primary",
+    "reason": "同上，他为正字"
+   },
+   {
+    "seq": 10,
+    "name": "履",
+    "field": "大象",
+    "choice": "secondary",
+    "reason": "二级作「定民志」，与注疏合；一级「安民志」为异文"
+   },
+   {
+    "seq": 11,
+    "name": "泰",
+    "field": "大象",
+    "choice": "secondary",
+    "reason": "二级作「财成」，注疏原文作财成（财通裁）"
+   },
+   {
+    "seq": 14,
+    "name": "大有",
+    "field": "小象4",
+    "choice": "primary",
+    "reason": "一级作「明辨晢也」，晢（明也）为正字；二级「皙」为讹变"
+   },
+   {
+    "seq": 14,
+    "name": "大有",
+    "field": "爻辞6",
+    "choice": "primary",
+    "reason": "一级作「自天祐之」，祐为正字；二级「佑」为通用讹变"
+   },
+   {
+    "seq": 14,
+    "name": "大有",
+    "field": "小象6",
+    "choice": "primary",
+    "reason": "同上，祐为正字"
+   },
+   {
+    "seq": 21,
+    "name": "噬嗑",
+    "field": "大象",
+    "choice": "primary",
+    "reason": "一级作「明罚敕法」，敕为正字；二级「勅」为异体"
+   },
+   {
+    "seq": 21,
+    "name": "噬嗑",
+    "field": "爻辞4",
+    "choice": "primary",
+    "reason": "一级作「噬乾胏」，乾（干肉）与注疏合；二级「干」为后起通用写法"
+   },
+   {
+    "seq": 21,
+    "name": "噬嗑",
+    "field": "爻辞5",
+    "choice": "primary",
+    "reason": "同上"
+   },
+   {
+    "seq": 28,
+    "name": "大过",
+    "field": "卦辞",
+    "choice": "secondary",
+    "reason": "二级作「栋桡」，桡（弯曲）为正字；一级「栋挠」为常见讹变"
+   },
+   {
+    "seq": 28,
+    "name": "大过",
+    "field": "爻辞3",
+    "choice": "secondary",
+    "reason": "同上，桡为正字"
+   },
+   {
+    "seq": 28,
+    "name": "大过",
+    "field": "小象3",
+    "choice": "secondary",
+    "reason": "同上，桡为正字"
+   },
+   {
+    "seq": 28,
+    "name": "大过",
+    "field": "小象4",
+    "choice": "secondary",
+    "reason": "同上，桡为正字"
+   },
+   {
+    "seq": 33,
+    "name": "遯",
+    "field": "卦名",
+    "choice": "primary",
+    "reason": "简体规范卦名作遁；v1 结构表作遯，以一级来源转换结果为准"
+   },
+   {
+    "seq": 34,
+    "name": "大壮",
+    "field": "小象6",
+    "choice": "primary",
+    "reason": "一级作「不详也」，详（详审）为正字；二级「祥」为讹变"
+   },
+   {
+    "seq": 35,
+    "name": "晋",
+    "field": "小象2",
+    "choice": "primary",
+    "reason": "一级作「受兹介福」，与注疏合；二级「受之」为讹文"
+   },
+   {
+    "seq": 40,
+    "name": "解",
+    "field": "小象3",
+    "choice": "primary",
+    "reason": "一级作「自我致寇」，与爻辞「致寇」互证；二级「致戎」为讹变"
+   },
+   {
+    "seq": 41,
+    "name": "损",
+    "field": "爻辞1",
+    "choice": "primary",
+    "reason": "一级作「巳事遄往」，巳（终止）为正字；二级「已」为常见讹变"
+   },
+   {
+    "seq": 41,
+    "name": "损",
+    "field": "小象1",
+    "choice": "primary",
+    "reason": "同上，巳为正字"
+   },
+   {
+    "seq": 41,
+    "name": "损",
+    "field": "小象5",
+    "choice": "primary",
+    "reason": "一级作「自上祐也」，祐为正字；二级「佑」为讹变"
+   },
+   {
+    "seq": 49,
+    "name": "革",
+    "field": "卦辞",
+    "choice": "primary",
+    "reason": "一级作「巳日乃孚」，巳为正字；二级「己」为常见讹变"
+   },
+   {
+    "seq": 49,
+    "name": "革",
+    "field": "爻辞2",
+    "choice": "primary",
+    "reason": "同上，巳为正字"
+   },
+   {
+    "seq": 49,
+    "name": "革",
+    "field": "小象2",
+    "choice": "primary",
+    "reason": "同上，巳为正字"
+   },
+   {
+    "seq": 55,
+    "name": "丰",
+    "field": "爻辞3",
+    "choice": "primary",
+    "reason": "一级作「日中见沬」，沬（小星）为正字；二级「沫」为讹变"
+   },
+   {
+    "seq": 61,
+    "name": "中孚",
+    "field": "爻辞2",
+    "choice": "primary",
+    "reason": "一级作「鸣鹤在阴」，与注疏合；二级「鹤鸣在阴」为倒文"
+   },
+   {
+    "seq": 61,
+    "name": "中孚",
+    "field": "小象5",
+    "choice": "secondary",
+    "reason": "二级作「位正当也」，与中孚九五合；一级「不独富也」错抄小畜九五小象"
+   },
+   {
+    "seq": 62,
+    "name": "小过",
+    "field": "小象4",
+    "choice": "secondary",
+    "reason": "二级小象全文「位不当也往厉必戒终不可长也」与注疏合；一级疑有截断"
+   },
+   {
+    "seq": 63,
+    "name": "既济",
+    "field": "大象",
+    "choice": "secondary",
+    "reason": "二级作「思患而豫防之」，象传古典用法（豫=预先）；一级「预防」为现代通用词形"
+   },
+   {
+    "seq": 63,
+    "name": "既济",
+    "field": "小象2",
+    "choice": "secondary",
+    "reason": "二级作「七日得以中道也」，文从字顺；一级「七日得中以为主也」为讹文"
+   },
+   {
+    "seq": 63,
+    "name": "既济",
+    "field": "小象5",
+    "choice": "secondary",
+    "reason": "二级小象全文「东邻杀牛不如西邻之时也实受其福吉大来也」，一级疑有截断；采用二级并标注存疑"
+   },
+   {
+    "seq": 64,
+    "name": "未济",
+    "field": "爻辞6",
+    "choice": "primary",
+    "reason": "一级作「有孚于饮酒无咎濡其首有孚失是」，与未济上六合；二级「濡其首厉」错抄既济上六"
+   },
+   {
+    "seq": 64,
+    "name": "未济",
+    "field": "小象6",
+    "choice": "primary",
+    "reason": "一级作「饮酒濡首亦不知节也」，与未济合；二级错抄既济上六小象"
+   }
+  ],
+  "name_changes": [
+   {
+    "seq": 33,
+    "v2_name": "遁",
+    "v1_name": "遯",
+    "v2_full": "天山遁",
+    "v1_full": "天山遯"
+   }
+  ],
+  "yongjiu_yongliu": "通行本《周易》附辞（公有领域）",
+  "text_convention": "底本原文，不存标点；引用时由呈现层按文句添加句读，不得改字"
+ },
+ "hexagrams": [
+  {
+   "seq": 1,
+   "name": "乾",
+   "full_name": "乾为天",
+   "upper_trigram": "乾",
+   "lower_trigram": "乾",
+   "palace": "乾宫",
+   "binary": "111111",
+   "unicode_symbol": "䷀",
+   "judgment": "元亨利贞",
+   "daxiang": "天行健君子以自强不息",
+   "yaos": [
+    {
+     "position": 1,
+     "label": "初九",
+     "text": "初九潜龙勿用",
+     "xiaoxiang": "阳在下也"
+    },
+    {
+     "position": 2,
+     "label": "九二",
+     "text": "九二见龙在田利见大人",
+     "xiaoxiang": "德施普也"
+    },
+    {
+     "position": 3,
+     "label": "九三",
+     "text": "九三君子终日乾乾夕惕若厉无咎",
+     "xiaoxiang": "反复道也"
+    },
+    {
+     "position": 4,
+     "label": "九四",
+     "text": "九四或跃在渊无咎",
+     "xiaoxiang": "进无咎也"
+    },
+    {
+     "position": 5,
+     "label": "九五",
+     "text": "九五飞龙在天利见大人",
+     "xiaoxiang": "大人造也"
+    },
+    {
+     "position": 6,
+     "label": "上九",
+     "text": "上九亢龙有悔",
+     "xiaoxiang": "盈不可久也"
+    }
+   ],
+   "tuan": "大哉乾元，万物资始，乃统天。云行雨施，品物流形。大明终始，六位时成，时乘六龙以御天。乾道变化，各正性命，保合太和，乃利贞。首出庶物，万国咸宁。",
+   "yongjiu": {
+    "label": "用九",
+    "text": "见群龙无首吉"
+   }
+  },
+  {
+   "seq": 2,
+   "name": "坤",
+   "full_name": "坤为地",
+   "upper_trigram": "坤",
+   "lower_trigram": "坤",
+   "palace": "坤宫",
+   "binary": "000000",
+   "unicode_symbol": "䷁",
+   "judgment": "元亨利牝马之贞君子有攸往先迷後得主利西南得朋东北丧朋安贞吉",
+   "daxiang": "地势坤君子以厚德载物",
+   "yaos": [
+    {
+     "position": 1,
+     "label": "初六",
+     "text": "初六履霜坚冰至",
+     "xiaoxiang": "阴始凝也驯致其道至坚冰也"
+    },
+    {
+     "position": 2,
+     "label": "六二",
+     "text": "六二直方大不习无不利",
+     "xiaoxiang": "六二之动直以方也不习无不利地道光也"
+    },
+    {
+     "position": 3,
+     "label": "六三",
+     "text": "六三含章可贞或从王事无成有终",
+     "xiaoxiang": "含章可贞以时发也或从王事知光大也"
+    },
+    {
+     "position": 4,
+     "label": "六四",
+     "text": "六四括囊无咎无誉",
+     "xiaoxiang": "慎不害也"
+    },
+    {
+     "position": 5,
+     "label": "六五",
+     "text": "六五黄裳元吉",
+     "xiaoxiang": "文在中也"
+    },
+    {
+     "position": 6,
+     "label": "上六",
+     "text": "上六龙战于野其血玄黄",
+     "xiaoxiang": "其道穷也"
+    }
+   ],
+   "tuan": "至哉坤元，万物资生，乃顺承天。坤厚载物，德合无疆。含弘光大，品物咸亨。牝马地类，行地无疆，柔顺利贞。君子攸行，先迷失道，后顺得常。西南得朋，乃与类行。东北丧朋，乃终有庆。安贞之吉，应地无疆。",
+   "yongliu": {
+    "label": "用六",
+    "text": "利永贞"
+   }
+  },
+  {
+   "seq": 3,
+   "name": "屯",
+   "full_name": "水雷屯",
+   "upper_trigram": "坎",
+   "lower_trigram": "震",
+   "palace": "坎宫",
+   "binary": "100010",
+   "unicode_symbol": "䷂",
+   "judgment": "元亨利贞勿用有攸往利建侯",
+   "daxiang": "云雷屯君子以经纶",
+   "yaos": [
+    {
+     "position": 1,
+     "label": "初九",
+     "text": "初九磐桓利居贞利建侯",
+     "xiaoxiang": "虽磐桓志行正也以贵下贱大得民也"
+    },
+    {
+     "position": 2,
+     "label": "六二",
+     "text": "六二屯如邅如乘马班如匪寇婚媾女子贞不字十年乃字",
+     "xiaoxiang": "六二之难乘刚也十年乃字反常也"
+    },
+    {
+     "position": 3,
+     "label": "六三",
+     "text": "六三即鹿无虞惟入于林中君子几不如舍往吝",
+     "xiaoxiang": "即鹿无虞以从禽也君子舍之往吝穷也"
+    },
+    {
+     "position": 4,
+     "label": "六四",
+     "text": "六四乘马班如求婚媾往吉无不利",
+     "xiaoxiang": "求而往明也"
+    },
+    {
+     "position": 5,
+     "label": "九五",
+     "text": "九五屯其膏小贞吉大贞凶",
+     "xiaoxiang": "屯其膏施未光也"
+    },
+    {
+     "position": 6,
+     "label": "上六",
+     "text": "上六乘马班如泣血涟如",
+     "xiaoxiang": "泣血涟如何可长也"
+    }
+   ],
+   "tuan": "屯，刚柔始交而难生。动乎险中，大亨贞。雷雨之动满盈，天造草昧，宜建侯而不宁。"
+  },
+  {
+   "seq": 4,
+   "name": "蒙",
+   "full_name": "山水蒙",
+   "upper_trigram": "艮",
+   "lower_trigram": "坎",
+   "palace": "离宫",
+   "binary": "010001",
+   "unicode_symbol": "䷃",
+   "judgment": "亨匪我求童蒙童蒙求我初筮告再三渎渎则不告利贞",
+   "daxiang": "山下出泉蒙君子以果行育德",
+   "yaos": [
+    {
+     "position": 1,
+     "label": "初六",
+     "text": "初六发蒙利用刑人用说桎梏以往吝",
+     "xiaoxiang": "利用刑人以正法也"
+    },
+    {
+     "position": 2,
+     "label": "九二",
+     "text": "九二包蒙吉纳妇吉子克家",
+     "xiaoxiang": "子克家刚柔接也"
+    },
+    {
+     "position": 3,
+     "label": "六三",
+     "text": "六三勿用取女见金夫不有躬无攸利",
+     "xiaoxiang": "勿用取女行不顺也"
+    },
+    {
+     "position": 4,
+     "label": "六四",
+     "text": "六四困蒙吝",
+     "xiaoxiang": "困蒙之吝独远实也"
+    },
+    {
+     "position": 5,
+     "label": "六五",
+     "text": "六五童蒙吉",
+     "xiaoxiang": "童蒙之吉顺以巽也"
+    },
+    {
+     "position": 6,
+     "label": "上九",
+     "text": "上九击蒙不利为寇利御寇",
+     "xiaoxiang": "利用御寇上下顺也"
+    }
+   ],
+   "tuan": "蒙，山下有险，险而止，蒙。蒙亨，以亨行时中也。匪我求童蒙，童蒙求我，志应也。初筮告，以刚中也。再三渎，渎则不告，渎蒙也。蒙以养正，圣功也。"
+  },
+  {
+   "seq": 5,
+   "name": "需",
+   "full_name": "水天需",
+   "upper_trigram": "坎",
+   "lower_trigram": "乾",
+   "palace": "坤宫",
+   "binary": "111010",
+   "unicode_symbol": "䷄",
+   "judgment": "有孚光亨贞吉利涉大川",
+   "daxiang": "云上於天需君子以饮食宴乐",
+   "yaos": [
+    {
+     "position": 1,
+     "label": "初九",
+     "text": "初九需于郊利用恒无咎",
+     "xiaoxiang": "需于郊不犯难行也利用恒无咎未失常也"
+    },
+    {
+     "position": 2,
+     "label": "九二",
+     "text": "九二需于沙小有言终吉",
+     "xiaoxiang": "需于沙衍在中也虽小有言以吉终也"
+    },
+    {
+     "position": 3,
+     "label": "九三",
+     "text": "九三需于泥致寇至",
+     "xiaoxiang": "需于泥灾在外也自我致寇敬慎不败也"
+    },
+    {
+     "position": 4,
+     "label": "六四",
+     "text": "六四需于血出自穴",
+     "xiaoxiang": "需于血顺以听也"
+    },
+    {
+     "position": 5,
+     "label": "九五",
+     "text": "九五需于酒食贞吉",
+     "xiaoxiang": "酒食贞吉以中正也"
+    },
+    {
+     "position": 6,
+     "label": "上六",
+     "text": "上六入于穴有不速之客三人来敬之终吉",
+     "xiaoxiang": "不速之客来敬之终吉虽不当位未大失也"
+    }
+   ],
+   "tuan": "需，须也，险在前也。刚健而不陷，其义不困穷矣。需有孚，光亨，贞吉。位乎天位，以正中也。利涉大川，往有功也。"
+  },
+  {
+   "seq": 6,
+   "name": "讼",
+   "full_name": "天水讼",
+   "upper_trigram": "乾",
+   "lower_trigram": "坎",
+   "palace": "离宫",
+   "binary": "010111",
+   "unicode_symbol": "䷅",
+   "judgment": "有孚窒惕中吉终凶利见大人不利涉大川",
+   "daxiang": "天与水违行讼君子以作事谋始",
+   "yaos": [
+    {
+     "position": 1,
+     "label": "初六",
+     "text": "初六不永所事小有言终吉",
+     "xiaoxiang": "不永所事讼不可长也虽有小言其辩明也"
+    },
+    {
+     "position": 2,
+     "label": "九二",
+     "text": "九二不克讼归而逋其邑人三百户无眚",
+     "xiaoxiang": "不克讼归逋窜也自下讼上患至掇也"
+    },
+    {
+     "position": 3,
+     "label": "六三",
+     "text": "六三食旧德贞厉终吉或从王事无成",
+     "xiaoxiang": "食旧德从上吉也"
+    },
+    {
+     "position": 4,
+     "label": "九四",
+     "text": "九四不克讼复即命渝安贞吉",
+     "xiaoxiang": "复即命渝安贞不失也"
+    },
+    {
+     "position": 5,
+     "label": "九五",
+     "text": "九五讼元吉",
+     "xiaoxiang": "讼元吉以中正也"
+    },
+    {
+     "position": 6,
+     "label": "上九",
+     "text": "上九或锡之鞶带终朝三褫之",
+     "xiaoxiang": "以讼受服亦不足敬也"
+    }
+   ],
+   "tuan": "讼，上刚下险，险而健，讼。讼有孚，窒惕，中吉，刚来而得中也。终凶，讼不可成也。利见大人，尚中正也。不利涉大川，入于渊也。"
+  },
+  {
+   "seq": 7,
+   "name": "师",
+   "full_name": "地水师",
+   "upper_trigram": "坤",
+   "lower_trigram": "坎",
+   "palace": "坎宫",
+   "binary": "010000",
+   "unicode_symbol": "䷆",
+   "judgment": "贞丈人吉无咎",
+   "daxiang": "地中有水师君子以容民畜众",
+   "yaos": [
+    {
+     "position": 1,
+     "label": "初六",
+     "text": "初六师出以律否臧凶",
+     "xiaoxiang": "师出以律失律凶也"
+    },
+    {
+     "position": 2,
+     "label": "九二",
+     "text": "九二在师中吉无咎王三锡命",
+     "xiaoxiang": "在师中吉承天宠也王三锡命怀万邦也"
+    },
+    {
+     "position": 3,
+     "label": "六三",
+     "text": "六三师或舆尸凶",
+     "xiaoxiang": "师或舆尸大无功也"
+    },
+    {
+     "position": 4,
+     "label": "六四",
+     "text": "六四师左次无咎",
+     "xiaoxiang": "左次无咎未失常也"
+    },
+    {
+     "position": 5,
+     "label": "六五",
+     "text": "六五田有禽利执言无咎长子帅师弟子舆尸贞凶",
+     "xiaoxiang": "长子帅师以中行也弟子舆尸使不当也"
+    },
+    {
+     "position": 6,
+     "label": "上六",
+     "text": "上六大君有命开国承家小人勿用",
+     "xiaoxiang": "大君有命以正功也小人勿用必乱邦也"
+    }
+   ],
+   "tuan": "师，众也，贞正也，能以众正，可以王矣。刚中而应，行险而顺，以此毒天下，而民从之，吉又何咎矣。"
+  },
+  {
+   "seq": 8,
+   "name": "比",
+   "full_name": "水地比",
+   "upper_trigram": "坎",
+   "lower_trigram": "坤",
+   "palace": "坤宫",
+   "binary": "000010",
+   "unicode_symbol": "䷇",
+   "judgment": "吉原筮元永贞无咎不宁方来後夫凶",
+   "daxiang": "地上有水比先王以建万国亲诸侯",
+   "yaos": [
+    {
+     "position": 1,
+     "label": "初六",
+     "text": "初六有孚比之无咎有孚盈缶终来有他吉",
+     "xiaoxiang": "比之初六有他吉也"
+    },
+    {
+     "position": 2,
+     "label": "六二",
+     "text": "六二比之自内贞吉",
+     "xiaoxiang": "比之自内不自失也"
+    },
+    {
+     "position": 3,
+     "label": "六三",
+     "text": "六三比之匪人",
+     "xiaoxiang": "比之匪人不亦伤乎"
+    },
+    {
+     "position": 4,
+     "label": "六四",
+     "text": "六四外比之贞吉",
+     "xiaoxiang": "外比於贤以从上也"
+    },
+    {
+     "position": 5,
+     "label": "九五",
+     "text": "九五显比王用三驱失前禽邑人不诫吉",
+     "xiaoxiang": "显比之吉位正中也舍逆取顺失前禽也邑人不诫上使中也"
+    },
+    {
+     "position": 6,
+     "label": "上六",
+     "text": "上六比之无首凶",
+     "xiaoxiang": "比之无首无所终也"
+    }
+   ],
+   "tuan": "比，吉也。比，辅也，下顺从也。原筮元永贞，无咎，以刚中也。不宁方来，上下应也。后夫凶，其道穷也。"
+  },
+  {
+   "seq": 9,
+   "name": "小畜",
+   "full_name": "风天小畜",
+   "upper_trigram": "巽",
+   "lower_trigram": "乾",
+   "palace": "巽宫",
+   "binary": "111011",
+   "unicode_symbol": "䷈",
+   "judgment": "亨密云不雨自我西郊",
+   "daxiang": "风行天上小畜君子以懿文德",
+   "yaos": [
+    {
+     "position": 1,
+     "label": "初九",
+     "text": "初九复自道何其咎吉",
+     "xiaoxiang": "复自道其义吉也"
+    },
+    {
+     "position": 2,
+     "label": "九二",
+     "text": "九二牵复吉",
+     "xiaoxiang": "牵复在中亦不自失也"
+    },
+    {
+     "position": 3,
+     "label": "九三",
+     "text": "九三舆说辐夫妻反目",
+     "xiaoxiang": "夫妻反目不能正室也"
+    },
+    {
+     "position": 4,
+     "label": "六四",
+     "text": "六四有孚血去惕出无咎",
+     "xiaoxiang": "有孚惕出上合志也"
+    },
+    {
+     "position": 5,
+     "label": "九五",
+     "text": "九五有孚挛如富以其邻",
+     "xiaoxiang": "有孚挛如不独富也"
+    },
+    {
+     "position": 6,
+     "label": "上九",
+     "text": "上九既雨既处尚德载妇贞厉月几望君子征凶",
+     "xiaoxiang": "既雨既处德积载也君子征凶有所疑也"
+    }
+   ],
+   "tuan": "小畜，柔得位而上下应之，曰小畜。健而巽，刚中而志行，乃亨。密云不雨，尚往也。自我西郊，施未行也。"
+  },
+  {
+   "seq": 10,
+   "name": "履",
+   "full_name": "天泽履",
+   "upper_trigram": "乾",
+   "lower_trigram": "兑",
+   "palace": "艮宫",
+   "binary": "110111",
+   "unicode_symbol": "䷉",
+   "judgment": "履虎尾不咥人亨",
+   "daxiang": "上天下泽履君子以辨上下定民志",
+   "yaos": [
+    {
+     "position": 1,
+     "label": "初九",
+     "text": "初九素履往无咎",
+     "xiaoxiang": "素履之往独行愿也"
+    },
+    {
+     "position": 2,
+     "label": "九二",
+     "text": "九二履道坦坦幽人贞吉",
+     "xiaoxiang": "幽人贞吉中不自乱也"
+    },
+    {
+     "position": 3,
+     "label": "六三",
+     "text": "六三眇能视跛能履履虎尾咥人凶武人为于大君",
+     "xiaoxiang": "眇能视不足以有明也跛能履不足以与行也咥人之凶位不当也武人为于大君志刚也"
+    },
+    {
+     "position": 4,
+     "label": "九四",
+     "text": "九四履虎尾愬愬终吉",
+     "xiaoxiang": "愬愬终吉志行也"
+    },
+    {
+     "position": 5,
+     "label": "九五",
+     "text": "九五夬履贞厉",
+     "xiaoxiang": "夬履贞厉位正当也"
+    },
+    {
+     "position": 6,
+     "label": "上九",
+     "text": "上九视履考祥其旋元吉",
+     "xiaoxiang": "元吉在上大有庆也"
+    }
+   ],
+   "tuan": "履，柔履刚也。说而应乎乾，是以履虎尾，不咥人，亨。刚中正，履帝位而不疚，光明也。"
+  },
+  {
+   "seq": 11,
+   "name": "泰",
+   "full_name": "地天泰",
+   "upper_trigram": "坤",
+   "lower_trigram": "乾",
+   "palace": "坤宫",
+   "binary": "111000",
+   "unicode_symbol": "䷊",
+   "judgment": "小往大来吉亨",
+   "daxiang": "天地交泰后以财成天地之道辅相天地之宜以左右民",
+   "yaos": [
+    {
+     "position": 1,
+     "label": "初九",
+     "text": "初九拔茅茹以其汇征吉",
+     "xiaoxiang": "拔茅征吉志在外也"
+    },
+    {
+     "position": 2,
+     "label": "九二",
+     "text": "九二包荒用冯河不遐遗朋亡得尚于中行",
+     "xiaoxiang": "包荒得尚于中行以光大也"
+    },
+    {
+     "position": 3,
+     "label": "九三",
+     "text": "九三无平不陂无往不复艰贞无咎勿恤其孚于食有福",
+     "xiaoxiang": "无往不复天地际也"
+    },
+    {
+     "position": 4,
+     "label": "六四",
+     "text": "六四翩翩不富以其邻不戒以孚",
+     "xiaoxiang": "翩翩不富皆失实也不戒以孚中心愿也"
+    },
+    {
+     "position": 5,
+     "label": "六五",
+     "text": "六五帝乙归妹以祉元吉",
+     "xiaoxiang": "以祉元吉中以行愿也"
+    },
+    {
+     "position": 6,
+     "label": "上六",
+     "text": "上六城复于隍勿用师自邑告命贞吝",
+     "xiaoxiang": "城复于隍其命乱也"
+    }
+   ],
+   "tuan": "泰，小往大来，吉亨。则是天地交而万物通也，上下交而其志同也。内阳而外阴，内健而外顺，内君子而外小人。君子道长，小人道消也。"
+  },
+  {
+   "seq": 12,
+   "name": "否",
+   "full_name": "天地否",
+   "upper_trigram": "乾",
+   "lower_trigram": "坤",
+   "palace": "乾宫",
+   "binary": "000111",
+   "unicode_symbol": "䷋",
+   "judgment": "否之匪人不利君子贞大往小来",
+   "daxiang": "天地不交否君子以俭德辟难不可荣以禄",
+   "yaos": [
+    {
+     "position": 1,
+     "label": "初六",
+     "text": "初六拔茅茹以其汇贞吉亨",
+     "xiaoxiang": "拔茅贞吉志在君也"
+    },
+    {
+     "position": 2,
+     "label": "六二",
+     "text": "六二包承小人吉大人否亨",
+     "xiaoxiang": "大人否亨不乱群也"
+    },
+    {
+     "position": 3,
+     "label": "六三",
+     "text": "六三包羞",
+     "xiaoxiang": "包羞位不当也"
+    },
+    {
+     "position": 4,
+     "label": "九四",
+     "text": "九四有命无咎畴离祉",
+     "xiaoxiang": "有命无咎志行也"
+    },
+    {
+     "position": 5,
+     "label": "九五",
+     "text": "九五休否大人吉其亡其亡繫于苞桑",
+     "xiaoxiang": "大人之吉位正当也"
+    },
+    {
+     "position": 6,
+     "label": "上九",
+     "text": "上九倾否先否後喜",
+     "xiaoxiang": "否终则倾何可长也"
+    }
+   ],
+   "tuan": "否之匪人，不利君子贞。大往小来，则是天地不交而万物不通也，上下不交而天下无邦也。内阴而外阳，内柔而外刚，内小人而外君子。小人道长，君子道消也。"
+  },
+  {
+   "seq": 13,
+   "name": "同人",
+   "full_name": "天火同人",
+   "upper_trigram": "乾",
+   "lower_trigram": "离",
+   "palace": "离宫",
+   "binary": "101111",
+   "unicode_symbol": "䷌",
+   "judgment": "同人于野亨利涉大川利君子贞",
+   "daxiang": "天与火同人君子以类族辨物",
+   "yaos": [
+    {
+     "position": 1,
+     "label": "初九",
+     "text": "初九同人于门无咎",
+     "xiaoxiang": "出门同人又谁咎也"
+    },
+    {
+     "position": 2,
+     "label": "六二",
+     "text": "六二同人于宗吝",
+     "xiaoxiang": "同人于宗吝道也"
+    },
+    {
+     "position": 3,
+     "label": "九三",
+     "text": "九三伏戎于莽升其高陵三岁不兴",
+     "xiaoxiang": "伏戎于莽敌刚也三岁不兴安行也"
+    },
+    {
+     "position": 4,
+     "label": "九四",
+     "text": "九四乘其墉弗克攻吉",
+     "xiaoxiang": "乘其墉义弗克也其吉则困而反则也"
+    },
+    {
+     "position": 5,
+     "label": "九五",
+     "text": "九五同人先号咷而後笑大师克相遇",
+     "xiaoxiang": "同人之先以中直也大师相遇言相克也"
+    },
+    {
+     "position": 6,
+     "label": "上九",
+     "text": "上九同人于郊无悔",
+     "xiaoxiang": "同人于郊志未得也"
+    }
+   ],
+   "tuan": "同人，柔得位得中而应乎乾，曰同人。同人曰：同人于野，亨。利涉大川，乾行也。文明以健，中正而应，君子正也。唯君子为能通天下之志。"
+  },
+  {
+   "seq": 14,
+   "name": "大有",
+   "full_name": "火天大有",
+   "upper_trigram": "离",
+   "lower_trigram": "乾",
+   "palace": "乾宫",
+   "binary": "111101",
+   "unicode_symbol": "䷍",
+   "judgment": "元亨",
+   "daxiang": "火在天上大有君子以遏恶扬善顺天休命",
+   "yaos": [
+    {
+     "position": 1,
+     "label": "初九",
+     "text": "初九无交害匪咎艰则无咎",
+     "xiaoxiang": "大有初九无交害也"
+    },
+    {
+     "position": 2,
+     "label": "九二",
+     "text": "九二大车以载有攸往无咎",
+     "xiaoxiang": "大车以载积中不败也"
+    },
+    {
+     "position": 3,
+     "label": "九三",
+     "text": "九三公用亨于天子小人弗克",
+     "xiaoxiang": "公用亨于天子小人害也"
+    },
+    {
+     "position": 4,
+     "label": "九四",
+     "text": "九四匪其彭无咎",
+     "xiaoxiang": "匪其彭无咎明辨晢也"
+    },
+    {
+     "position": 5,
+     "label": "六五",
+     "text": "六五厥孚交如威如吉",
+     "xiaoxiang": "厥孚交如信以发志也威如之吉易而无备也"
+    },
+    {
+     "position": 6,
+     "label": "上九",
+     "text": "上九自天祐之吉无不利",
+     "xiaoxiang": "大有上吉自天祐也"
+    }
+   ],
+   "tuan": "大有，柔得尊位，大中而上下应之，曰大有。其德刚健而文明，应乎天而时行，是以元亨。"
+  },
+  {
+   "seq": 15,
+   "name": "谦",
+   "full_name": "地山谦",
+   "upper_trigram": "坤",
+   "lower_trigram": "艮",
+   "palace": "兑宫",
+   "binary": "001000",
+   "unicode_symbol": "䷎",
+   "judgment": "亨君子有终",
+   "daxiang": "地中有山谦君子以裒多益寡称物平施",
+   "yaos": [
+    {
+     "position": 1,
+     "label": "初六",
+     "text": "初六谦谦君子用涉大川吉",
+     "xiaoxiang": "谦谦君子卑以自牧也"
+    },
+    {
+     "position": 2,
+     "label": "六二",
+     "text": "六二鸣谦贞吉",
+     "xiaoxiang": "鸣谦贞吉中心得也"
+    },
+    {
+     "position": 3,
+     "label": "九三",
+     "text": "九三劳谦君子有终吉",
+     "xiaoxiang": "劳谦君子万民服也"
+    },
+    {
+     "position": 4,
+     "label": "六四",
+     "text": "六四无不利撝谦",
+     "xiaoxiang": "无不利撝谦不违则也"
+    },
+    {
+     "position": 5,
+     "label": "六五",
+     "text": "六五不富以其邻利用侵伐无不利",
+     "xiaoxiang": "利用侵伐征不服也"
+    },
+    {
+     "position": 6,
+     "label": "上六",
+     "text": "上六鸣谦利用行师征邑国",
+     "xiaoxiang": "鸣谦志未得也可用行师征邑国也"
+    }
+   ],
+   "tuan": "谦，亨。天道下济而光明，地道卑而上行。天道亏盈而益谦，地道变盈而流谦，鬼神害盈而福谦，人道恶盈而好谦。谦尊而光，卑而不可逾，君子之终也。"
+  },
+  {
+   "seq": 16,
+   "name": "豫",
+   "full_name": "雷地豫",
+   "upper_trigram": "震",
+   "lower_trigram": "坤",
+   "palace": "震宫",
+   "binary": "000100",
+   "unicode_symbol": "䷏",
+   "judgment": "利建侯行师",
+   "daxiang": "雷出地奋豫先王以作乐崇德殷荐之上帝以配祖考",
+   "yaos": [
+    {
+     "position": 1,
+     "label": "初六",
+     "text": "初六鸣豫凶",
+     "xiaoxiang": "初六鸣豫志穷凶也"
+    },
+    {
+     "position": 2,
+     "label": "六二",
+     "text": "六二介于石不终日贞吉",
+     "xiaoxiang": "不终日贞吉以中正也"
+    },
+    {
+     "position": 3,
+     "label": "六三",
+     "text": "六三盱豫悔迟有悔",
+     "xiaoxiang": "盱豫有悔位不当也"
+    },
+    {
+     "position": 4,
+     "label": "九四",
+     "text": "九四由豫大有得勿疑朋盍簪",
+     "xiaoxiang": "由豫大有得志大行也"
+    },
+    {
+     "position": 5,
+     "label": "六五",
+     "text": "六五贞疾恒不死",
+     "xiaoxiang": "六五贞疾乘刚也恒不死中未亡也"
+    },
+    {
+     "position": 6,
+     "label": "上六",
+     "text": "上六冥豫成有渝无咎",
+     "xiaoxiang": "冥豫在上何可长也"
+    }
+   ],
+   "tuan": "豫，刚应而志行，顺以动，豫。豫顺以动，故天地如之，而况建侯行师乎？天地以顺动，故日月不过而四时不忒。圣人以顺动，则刑罚清而民服。豫之时义大矣哉！"
+  },
+  {
+   "seq": 17,
+   "name": "随",
+   "full_name": "泽雷随",
+   "upper_trigram": "兑",
+   "lower_trigram": "震",
+   "palace": "震宫",
+   "binary": "100110",
+   "unicode_symbol": "䷐",
+   "judgment": "元亨利贞无咎",
+   "daxiang": "泽中有雷随君子以向晦入宴息",
+   "yaos": [
+    {
+     "position": 1,
+     "label": "初九",
+     "text": "初九官有渝贞吉出门交有功",
+     "xiaoxiang": "官有渝从正吉也出门交有功不失也"
+    },
+    {
+     "position": 2,
+     "label": "六二",
+     "text": "六二係小子失丈夫",
+     "xiaoxiang": "係小子弗兼与也"
+    },
+    {
+     "position": 3,
+     "label": "六三",
+     "text": "六三係丈夫失小子随有求得利居贞",
+     "xiaoxiang": "係丈夫志舍下也"
+    },
+    {
+     "position": 4,
+     "label": "九四",
+     "text": "九四随有獲贞凶有孚在道以明何咎",
+     "xiaoxiang": "随有獲其义凶也有孚在道明功也"
+    },
+    {
+     "position": 5,
+     "label": "九五",
+     "text": "九五孚于嘉吉",
+     "xiaoxiang": "孚于嘉吉位正中也"
+    },
+    {
+     "position": 6,
+     "label": "上六",
+     "text": "上六拘係之乃从维之王用亨于西山",
+     "xiaoxiang": "拘係之上穷也"
+    }
+   ],
+   "tuan": "随，刚来而下柔，动而说，随。大亨贞，无咎，而天下随时。随时之义大矣哉！"
+  },
+  {
+   "seq": 18,
+   "name": "蛊",
+   "full_name": "山风蛊",
+   "upper_trigram": "艮",
+   "lower_trigram": "巽",
+   "palace": "巽宫",
+   "binary": "011001",
+   "unicode_symbol": "䷑",
+   "judgment": "元亨利涉大川先甲三日後甲三日",
+   "daxiang": "山下有风蛊君子以振民育德",
+   "yaos": [
+    {
+     "position": 1,
+     "label": "初六",
+     "text": "初六幹父之蛊有子考无咎厉终吉",
+     "xiaoxiang": "幹父之蛊意承考也"
+    },
+    {
+     "position": 2,
+     "label": "九二",
+     "text": "九二幹母之蛊不可贞",
+     "xiaoxiang": "幹母之蛊得中道也"
+    },
+    {
+     "position": 3,
+     "label": "九三",
+     "text": "九三幹父之蛊小有悔无大咎",
+     "xiaoxiang": "幹父之蛊终无咎也"
+    },
+    {
+     "position": 4,
+     "label": "六四",
+     "text": "六四裕父之蛊往见吝",
+     "xiaoxiang": "裕父之蛊往未得也"
+    },
+    {
+     "position": 5,
+     "label": "六五",
+     "text": "六五幹父之蛊用誉",
+     "xiaoxiang": "幹父用誉承以德也"
+    },
+    {
+     "position": 6,
+     "label": "上九",
+     "text": "上九不事王侯高尚其事",
+     "xiaoxiang": "不事王侯志可则也"
+    }
+   ],
+   "tuan": "蛊，刚上而柔下，巽而止，蛊。蛊元亨，而天下治也。利涉大川，往有事也。先甲三日，后甲三日，终则有始，天行也。"
+  },
+  {
+   "seq": 19,
+   "name": "临",
+   "full_name": "地泽临",
+   "upper_trigram": "坤",
+   "lower_trigram": "兑",
+   "palace": "坤宫",
+   "binary": "110000",
+   "unicode_symbol": "䷒",
+   "judgment": "元亨利贞至于八月有凶",
+   "daxiang": "泽上有地临君子以教思无穷容保民无疆",
+   "yaos": [
+    {
+     "position": 1,
+     "label": "初九",
+     "text": "初九咸临贞吉",
+     "xiaoxiang": "咸临贞吉志行正也"
+    },
+    {
+     "position": 2,
+     "label": "九二",
+     "text": "九二咸临吉无不利",
+     "xiaoxiang": "咸临吉无不利未顺命也"
+    },
+    {
+     "position": 3,
+     "label": "六三",
+     "text": "六三甘临无攸利既忧之无咎",
+     "xiaoxiang": "甘临位不当也既忧之咎不长也"
+    },
+    {
+     "position": 4,
+     "label": "六四",
+     "text": "六四至临无咎",
+     "xiaoxiang": "至临无咎位当也"
+    },
+    {
+     "position": 5,
+     "label": "六五",
+     "text": "六五知临大君之宜吉",
+     "xiaoxiang": "大君之宜行中之谓也"
+    },
+    {
+     "position": 6,
+     "label": "上六",
+     "text": "上六敦临吉无咎",
+     "xiaoxiang": "敦临之吉志在内也"
+    }
+   ],
+   "tuan": "临，刚浸而长，说而顺，刚中而应。大亨以正，天之道也。至于八月有凶，消不久也。"
+  },
+  {
+   "seq": 20,
+   "name": "观",
+   "full_name": "风地观",
+   "upper_trigram": "巽",
+   "lower_trigram": "坤",
+   "palace": "乾宫",
+   "binary": "000011",
+   "unicode_symbol": "䷓",
+   "judgment": "盥而不荐有孚颙若",
+   "daxiang": "风行地上观先王以省方观民设教",
+   "yaos": [
+    {
+     "position": 1,
+     "label": "初六",
+     "text": "初六童观小人无咎君子吝",
+     "xiaoxiang": "初六童观小人道也"
+    },
+    {
+     "position": 2,
+     "label": "六二",
+     "text": "六二窥观利女贞",
+     "xiaoxiang": "窥观女贞亦可丑也"
+    },
+    {
+     "position": 3,
+     "label": "六三",
+     "text": "六三观我生进退",
+     "xiaoxiang": "观我生进退未失道也"
+    },
+    {
+     "position": 4,
+     "label": "六四",
+     "text": "六四观国之光利用宾于王",
+     "xiaoxiang": "观国之光尚宾也"
+    },
+    {
+     "position": 5,
+     "label": "九五",
+     "text": "九五观我生君子无咎",
+     "xiaoxiang": "观我生观民也"
+    },
+    {
+     "position": 6,
+     "label": "上九",
+     "text": "上九观其生君子无咎",
+     "xiaoxiang": "观其生志未平也"
+    }
+   ],
+   "tuan": "大观在上，顺而巽，中正以观天下。观，盥而不荐，有孚颙若，下观而化也。观天之神道，而四时不忒。圣人以神道设教，而天下服矣。"
+  },
+  {
+   "seq": 21,
+   "name": "噬嗑",
+   "full_name": "火雷噬嗑",
+   "upper_trigram": "离",
+   "lower_trigram": "震",
+   "palace": "巽宫",
+   "binary": "100101",
+   "unicode_symbol": "䷔",
+   "judgment": "亨利用狱",
+   "daxiang": "雷电噬嗑先王以明罚敕法",
+   "yaos": [
+    {
+     "position": 1,
+     "label": "初九",
+     "text": "初九屦校灭趾无咎",
+     "xiaoxiang": "屦校灭趾不行也"
+    },
+    {
+     "position": 2,
+     "label": "六二",
+     "text": "六二噬肤灭鼻无咎",
+     "xiaoxiang": "噬肤灭鼻乘刚也"
+    },
+    {
+     "position": 3,
+     "label": "六三",
+     "text": "六三噬腊肉遇毒小吝无咎",
+     "xiaoxiang": "遇毒位不当也"
+    },
+    {
+     "position": 4,
+     "label": "九四",
+     "text": "九四噬乾胏得金矢利艰贞吉",
+     "xiaoxiang": "利艰贞吉未光也"
+    },
+    {
+     "position": 5,
+     "label": "六五",
+     "text": "六五噬乾肉得黄金贞厉无咎",
+     "xiaoxiang": "贞厉无咎得当也"
+    },
+    {
+     "position": 6,
+     "label": "上九",
+     "text": "上九何校灭耳凶",
+     "xiaoxiang": "何校灭耳聪不明也"
+    }
+   ],
+   "tuan": "噬嗑，亨，刚柔分，动而明，雷电合而章。柔得中而上行，虽不当位，利用狱也。"
+  },
+  {
+   "seq": 22,
+   "name": "贲",
+   "full_name": "山火贲",
+   "upper_trigram": "艮",
+   "lower_trigram": "离",
+   "palace": "艮宫",
+   "binary": "101001",
+   "unicode_symbol": "䷕",
+   "judgment": "亨小利有攸往",
+   "daxiang": "山下有火贲君子以明庶政无敢折狱",
+   "yaos": [
+    {
+     "position": 1,
+     "label": "初九",
+     "text": "初九贲其趾舍车而徒",
+     "xiaoxiang": "舍车而徒义弗乘也"
+    },
+    {
+     "position": 2,
+     "label": "六二",
+     "text": "六二贲其须",
+     "xiaoxiang": "贲其须与上兴也"
+    },
+    {
+     "position": 3,
+     "label": "九三",
+     "text": "九三贲如濡如永贞吉",
+     "xiaoxiang": "永贞之吉终莫之陵也"
+    },
+    {
+     "position": 4,
+     "label": "六四",
+     "text": "六四贲如皤如白马翰如匪寇婚媾",
+     "xiaoxiang": "六四当位疑也匪寇婚媾终无尤也"
+    },
+    {
+     "position": 5,
+     "label": "六五",
+     "text": "六五贲于丘园束帛戋戋吝终吉",
+     "xiaoxiang": "六五之吉有喜也"
+    },
+    {
+     "position": 6,
+     "label": "上九",
+     "text": "上九白贲无咎",
+     "xiaoxiang": "白贲无咎上得志也"
+    }
+   ],
+   "tuan": "贲，亨，柔来而文刚，故亨。分刚上而文柔，故小利有攸往。天文也，文明以止，人文也。观乎天文以察时变，观乎人文以化成天下。"
+  },
+  {
+   "seq": 23,
+   "name": "剥",
+   "full_name": "山地剥",
+   "upper_trigram": "艮",
+   "lower_trigram": "坤",
+   "palace": "乾宫",
+   "binary": "000001",
+   "unicode_symbol": "䷖",
+   "judgment": "不利有攸往",
+   "daxiang": "山附於地剥上以厚下安宅",
+   "yaos": [
+    {
+     "position": 1,
+     "label": "初六",
+     "text": "初六剥床以足蔑贞凶",
+     "xiaoxiang": "剥床以足以灭下也"
+    },
+    {
+     "position": 2,
+     "label": "六二",
+     "text": "六二剥床以辨蔑贞凶",
+     "xiaoxiang": "剥床以辨未有与也"
+    },
+    {
+     "position": 3,
+     "label": "六三",
+     "text": "六三剥之无咎",
+     "xiaoxiang": "剥之无咎失上下也"
+    },
+    {
+     "position": 4,
+     "label": "六四",
+     "text": "六四剥床以肤凶",
+     "xiaoxiang": "剥床以肤切近灾也"
+    },
+    {
+     "position": 5,
+     "label": "六五",
+     "text": "六五贯鱼以宫人宠无不利",
+     "xiaoxiang": "以宫人宠终无尤也"
+    },
+    {
+     "position": 6,
+     "label": "上九",
+     "text": "上九硕果不食君子得舆小人剥庐",
+     "xiaoxiang": "君子得舆民所载也小人剥庐终不可用也"
+    }
+   ],
+   "tuan": "剥，剥也，柔变刚也。不利有攸往，小人长也。顺而止之，观象也。君子尚消息盈虚，天行也。"
+  },
+  {
+   "seq": 24,
+   "name": "复",
+   "full_name": "地雷复",
+   "upper_trigram": "坤",
+   "lower_trigram": "震",
+   "palace": "坤宫",
+   "binary": "100000",
+   "unicode_symbol": "䷗",
+   "judgment": "亨出入无疾朋来无咎反复其道七日来复利有攸往",
+   "daxiang": "雷在地中复先王以至日闭关商旅不行后不省方",
+   "yaos": [
+    {
+     "position": 1,
+     "label": "初九",
+     "text": "初九不远复无祗悔元吉",
+     "xiaoxiang": "不远之复以修身也"
+    },
+    {
+     "position": 2,
+     "label": "六二",
+     "text": "六二休复吉",
+     "xiaoxiang": "休复之吉以下仁也"
+    },
+    {
+     "position": 3,
+     "label": "六三",
+     "text": "六三频复厉无咎",
+     "xiaoxiang": "频复之厉义无咎也"
+    },
+    {
+     "position": 4,
+     "label": "六四",
+     "text": "六四中行独复",
+     "xiaoxiang": "中行独复以从道也"
+    },
+    {
+     "position": 5,
+     "label": "六五",
+     "text": "六五敦复无悔",
+     "xiaoxiang": "敦复无悔中以自考也"
+    },
+    {
+     "position": 6,
+     "label": "上六",
+     "text": "上六迷复凶有灾眚用行师终有大败以其国君凶至于十年不克征",
+     "xiaoxiang": "迷复之凶反君道也"
+    }
+   ],
+   "tuan": "复，亨。刚反，动而以顺行，是以出入无疾，朋来无咎。反复其道，七日来复，天行也。利有攸往，刚长也。复其见天地之心乎？"
+  },
+  {
+   "seq": 25,
+   "name": "无妄",
+   "full_name": "天雷无妄",
+   "upper_trigram": "乾",
+   "lower_trigram": "震",
+   "palace": "巽宫",
+   "binary": "100111",
+   "unicode_symbol": "䷘",
+   "judgment": "元亨利贞其匪正有眚不利有攸往",
+   "daxiang": "天下雷行物与无妄先王以茂对时育万物",
+   "yaos": [
+    {
+     "position": 1,
+     "label": "初九",
+     "text": "初九无妄往吉",
+     "xiaoxiang": "无妄之往得志也"
+    },
+    {
+     "position": 2,
+     "label": "六二",
+     "text": "六二不耕穫不菑畬则利有攸往",
+     "xiaoxiang": "不耕穫未富也"
+    },
+    {
+     "position": 3,
+     "label": "六三",
+     "text": "六三无妄之灾或繫之牛行人之得邑人之灾",
+     "xiaoxiang": "行人得牛邑人灾也"
+    },
+    {
+     "position": 4,
+     "label": "九四",
+     "text": "九四可贞无咎",
+     "xiaoxiang": "可贞无咎固有之也"
+    },
+    {
+     "position": 5,
+     "label": "九五",
+     "text": "九五无妄之疾勿药有喜",
+     "xiaoxiang": "无妄之药不可试也"
+    },
+    {
+     "position": 6,
+     "label": "上九",
+     "text": "上九无妄行有眚无攸利",
+     "xiaoxiang": "无妄之行穷之灾也"
+    }
+   ],
+   "tuan": "无妄，刚自外来而为主于内。动而健，刚中而应，大亨以正，天之命也。其匪正有眚，不利有攸往。无妄之往，何之矣？天命不佑，行矣哉？"
+  },
+  {
+   "seq": 26,
+   "name": "大畜",
+   "full_name": "山天大畜",
+   "upper_trigram": "艮",
+   "lower_trigram": "乾",
+   "palace": "艮宫",
+   "binary": "111001",
+   "unicode_symbol": "䷙",
+   "judgment": "利贞不家食吉利涉大川",
+   "daxiang": "天在山中大畜君子以多识前言往行以畜其德",
+   "yaos": [
+    {
+     "position": 1,
+     "label": "初九",
+     "text": "初九有厉利已",
+     "xiaoxiang": "有厉利已不犯灾也"
+    },
+    {
+     "position": 2,
+     "label": "九二",
+     "text": "九二舆说輹",
+     "xiaoxiang": "舆说輹中无尤也"
+    },
+    {
+     "position": 3,
+     "label": "九三",
+     "text": "九三良马逐利艰贞曰闲舆卫利有攸往",
+     "xiaoxiang": "利有攸往上合志也"
+    },
+    {
+     "position": 4,
+     "label": "六四",
+     "text": "六四童牛之牿元吉",
+     "xiaoxiang": "六四元吉有喜也"
+    },
+    {
+     "position": 5,
+     "label": "六五",
+     "text": "六五豮豕之牙吉",
+     "xiaoxiang": "六五之吉有庆也"
+    },
+    {
+     "position": 6,
+     "label": "上九",
+     "text": "上九何天之衢亨",
+     "xiaoxiang": "何天之衢道大行也"
+    }
+   ],
+   "tuan": "大畜，刚健笃实辉光，日新其德。刚上而尚贤，能止健，大正也。不家食吉，养贤也。利涉大川，应乎天也。"
+  },
+  {
+   "seq": 27,
+   "name": "颐",
+   "full_name": "山雷颐",
+   "upper_trigram": "艮",
+   "lower_trigram": "震",
+   "palace": "巽宫",
+   "binary": "100001",
+   "unicode_symbol": "䷚",
+   "judgment": "贞吉观颐自求口实",
+   "daxiang": "山下有雷颐君子以慎言语节饮食",
+   "yaos": [
+    {
+     "position": 1,
+     "label": "初九",
+     "text": "初九舍尔灵龟观我朵颐凶",
+     "xiaoxiang": "观我朵颐亦不足贵也"
+    },
+    {
+     "position": 2,
+     "label": "六二",
+     "text": "六二颠颐拂经于丘颐征凶",
+     "xiaoxiang": "六二征凶行失类也"
+    },
+    {
+     "position": 3,
+     "label": "六三",
+     "text": "六三拂颐贞凶十年勿用无攸利",
+     "xiaoxiang": "十年勿用道大悖也"
+    },
+    {
+     "position": 4,
+     "label": "六四",
+     "text": "六四颠颐吉虎视眈眈其欲逐逐无咎",
+     "xiaoxiang": "颠颐之吉上施光也"
+    },
+    {
+     "position": 5,
+     "label": "六五",
+     "text": "六五拂经居贞吉不可涉大川",
+     "xiaoxiang": "居贞之吉顺以从上也"
+    },
+    {
+     "position": 6,
+     "label": "上九",
+     "text": "上九由颐厉吉利涉大川",
+     "xiaoxiang": "由颐厉吉大有庆也"
+    }
+   ],
+   "tuan": "颐，贞吉，养正则吉也。观颐，观其所养也。自求口实，观其自养也。天地养万物，圣人养贤以及万民。颐之时大矣哉！"
+  },
+  {
+   "seq": 28,
+   "name": "大过",
+   "full_name": "泽风大过",
+   "upper_trigram": "兑",
+   "lower_trigram": "巽",
+   "palace": "震宫",
+   "binary": "011110",
+   "unicode_symbol": "䷛",
+   "judgment": "栋桡利有攸往亨",
+   "daxiang": "泽灭木大过君子以独立不惧遁世无闷",
+   "yaos": [
+    {
+     "position": 1,
+     "label": "初六",
+     "text": "初六藉用白茅无咎",
+     "xiaoxiang": "藉用白茅柔在下也"
+    },
+    {
+     "position": 2,
+     "label": "九二",
+     "text": "九二枯杨生稊老夫得其女妻无不利",
+     "xiaoxiang": "老夫女妻过以相与也"
+    },
+    {
+     "position": 3,
+     "label": "九三",
+     "text": "九三栋桡凶",
+     "xiaoxiang": "栋桡之凶不可以有辅也"
+    },
+    {
+     "position": 4,
+     "label": "九四",
+     "text": "九四栋隆吉有它吝",
+     "xiaoxiang": "栋隆之吉不桡乎下也"
+    },
+    {
+     "position": 5,
+     "label": "九五",
+     "text": "九五枯杨生华老妇得其士夫无咎无誉",
+     "xiaoxiang": "枯杨生华何可久也老妇士夫亦可丑也"
+    },
+    {
+     "position": 6,
+     "label": "上六",
+     "text": "上六过涉灭顶凶无咎",
+     "xiaoxiang": "过涉之凶不可咎也"
+    }
+   ],
+   "tuan": "大过，大者过也。栋桡，本末弱也。刚过而中，巽而说行，利有攸往，乃亨。大过之时大矣哉！"
+  },
+  {
+   "seq": 29,
+   "name": "坎",
+   "full_name": "坎为水",
+   "upper_trigram": "坎",
+   "lower_trigram": "坎",
+   "palace": "坎宫",
+   "binary": "010010",
+   "unicode_symbol": "䷜",
+   "judgment": "习坎有孚维心亨行有尚",
+   "daxiang": "水洊至习坎君子以常德行习教事",
+   "yaos": [
+    {
+     "position": 1,
+     "label": "初六",
+     "text": "初六习坎入于坎窞凶",
+     "xiaoxiang": "习坎入坎失道凶也"
+    },
+    {
+     "position": 2,
+     "label": "九二",
+     "text": "九二坎有险求小得",
+     "xiaoxiang": "求小得未出中也"
+    },
+    {
+     "position": 3,
+     "label": "六三",
+     "text": "六三来之坎坎险且枕入于坎窞勿用",
+     "xiaoxiang": "来之坎坎终无功也"
+    },
+    {
+     "position": 4,
+     "label": "六四",
+     "text": "六四樽酒簋贰用缶纳约自牖终无咎",
+     "xiaoxiang": "樽酒簋贰刚柔际也"
+    },
+    {
+     "position": 5,
+     "label": "九五",
+     "text": "九五坎不盈祗既平无咎",
+     "xiaoxiang": "坎不盈中未大也"
+    },
+    {
+     "position": 6,
+     "label": "上六",
+     "text": "上六係用徽纆寘于丛棘三岁不得凶",
+     "xiaoxiang": "上六失道凶三岁也"
+    }
+   ],
+   "tuan": "习坎，重险也。水流而不盈，行险而不失其信。维心亨，乃以刚中也。行有尚，往有功也。天险不可升也，地险山川丘陵也，王公设险以守其国。险之时用大矣哉！"
+  },
+  {
+   "seq": 30,
+   "name": "离",
+   "full_name": "离为火",
+   "upper_trigram": "离",
+   "lower_trigram": "离",
+   "palace": "离宫",
+   "binary": "101101",
+   "unicode_symbol": "䷝",
+   "judgment": "利贞亨畜牝牛吉",
+   "daxiang": "明两作离大人以继明照于四方",
+   "yaos": [
+    {
+     "position": 1,
+     "label": "初九",
+     "text": "初九履错然敬之无咎",
+     "xiaoxiang": "履错之敬以辟咎也"
+    },
+    {
+     "position": 2,
+     "label": "六二",
+     "text": "六二黄离元吉",
+     "xiaoxiang": "黄离元吉得中道也"
+    },
+    {
+     "position": 3,
+     "label": "九三",
+     "text": "九三日昃之离不鼓缶而歌则大耋之嗟凶",
+     "xiaoxiang": "日昃之离何可久也"
+    },
+    {
+     "position": 4,
+     "label": "九四",
+     "text": "九四突如其来如焚如死如弃如",
+     "xiaoxiang": "突如其来如无所容也"
+    },
+    {
+     "position": 5,
+     "label": "六五",
+     "text": "六五出涕沱若戚嗟若吉",
+     "xiaoxiang": "六五之吉离王公也"
+    },
+    {
+     "position": 6,
+     "label": "上九",
+     "text": "上九王用出征有嘉折首獲匪其丑无咎",
+     "xiaoxiang": "王用出征以正邦也"
+    }
+   ],
+   "tuan": "离，丽也。日月丽乎天，百谷草木丽乎土，重明以丽乎正，乃化成天下。柔丽乎中正，故亨，是以畜牝牛吉也。"
+  },
+  {
+   "seq": 31,
+   "name": "咸",
+   "full_name": "泽山咸",
+   "upper_trigram": "兑",
+   "lower_trigram": "艮",
+   "palace": "兑宫",
+   "binary": "001110",
+   "unicode_symbol": "䷞",
+   "judgment": "亨利贞取女吉",
+   "daxiang": "山上有泽咸君子以虚受人",
+   "yaos": [
+    {
+     "position": 1,
+     "label": "初六",
+     "text": "初六咸其拇",
+     "xiaoxiang": "咸其拇志在外也"
+    },
+    {
+     "position": 2,
+     "label": "六二",
+     "text": "六二咸其腓凶居吉",
+     "xiaoxiang": "虽凶居吉顺不害也"
+    },
+    {
+     "position": 3,
+     "label": "九三",
+     "text": "九三咸其股执其随往吝",
+     "xiaoxiang": "咸其股亦不处也志在随人所执下也"
+    },
+    {
+     "position": 4,
+     "label": "九四",
+     "text": "九四贞吉悔亡憧憧往来朋从尔思",
+     "xiaoxiang": "贞吉悔亡未感害也憧憧往来未光大也"
+    },
+    {
+     "position": 5,
+     "label": "九五",
+     "text": "九五咸其脢无悔",
+     "xiaoxiang": "咸其脢志末也"
+    },
+    {
+     "position": 6,
+     "label": "上六",
+     "text": "上六咸其辅颊舌",
+     "xiaoxiang": "咸其辅颊舌滕口说也"
+    }
+   ],
+   "tuan": "咸，感也。柔上而刚下，二气感应以相与。止而说，男下女，是以亨利贞，取女吉也。天地感而万物化生，圣人感人心而天下和平。观其所感，而天地万物之情可见矣。"
+  },
+  {
+   "seq": 32,
+   "name": "恒",
+   "full_name": "雷风恒",
+   "upper_trigram": "震",
+   "lower_trigram": "巽",
+   "palace": "震宫",
+   "binary": "011100",
+   "unicode_symbol": "䷟",
+   "judgment": "亨无咎利贞利有攸往",
+   "daxiang": "雷风恒君子以立不易方",
+   "yaos": [
+    {
+     "position": 1,
+     "label": "初六",
+     "text": "初六浚恒贞凶无攸利",
+     "xiaoxiang": "浚恒之凶始求深也"
+    },
+    {
+     "position": 2,
+     "label": "九二",
+     "text": "九二悔亡",
+     "xiaoxiang": "九二悔亡能久中也"
+    },
+    {
+     "position": 3,
+     "label": "九三",
+     "text": "九三不恒其德或承之羞贞吝",
+     "xiaoxiang": "不恒其德无所容也"
+    },
+    {
+     "position": 4,
+     "label": "九四",
+     "text": "九四田无禽",
+     "xiaoxiang": "久非其位安得禽也"
+    },
+    {
+     "position": 5,
+     "label": "六五",
+     "text": "六五恒其德贞妇人吉夫子凶",
+     "xiaoxiang": "妇人贞吉从一而终也夫子制义从妇凶也"
+    },
+    {
+     "position": 6,
+     "label": "上六",
+     "text": "上六振恒凶",
+     "xiaoxiang": "振恒在上大无功也"
+    }
+   ],
+   "tuan": "恒，久也。刚上而柔下，雷风相与，巽而动，刚柔皆应，恒。恒亨无咎，利贞，久于其道也。天地之道，恒久而不已也。利有攸往，终则有始也。日月得天而能久照，四时变化而能久成，圣人久于其道而天下化成。观其所恒，而天地万物之情可见矣。"
+  },
+  {
+   "seq": 33,
+   "name": "遁",
+   "full_name": "天山遁",
+   "upper_trigram": "乾",
+   "lower_trigram": "艮",
+   "palace": "乾宫",
+   "binary": "001111",
+   "unicode_symbol": "䷠",
+   "judgment": "亨小利贞",
+   "daxiang": "天下有山遁君子以远小人不恶而严",
+   "yaos": [
+    {
+     "position": 1,
+     "label": "初六",
+     "text": "初六遁尾厉勿用有攸往",
+     "xiaoxiang": "遁尾之厉不往何灾也"
+    },
+    {
+     "position": 2,
+     "label": "六二",
+     "text": "六二执之用黄牛之革莫之胜说",
+     "xiaoxiang": "执用黄牛固志也"
+    },
+    {
+     "position": 3,
+     "label": "九三",
+     "text": "九三係遁有疾厉畜臣妾吉",
+     "xiaoxiang": "係遁之厉有疾惫也畜臣妾吉不可大事也"
+    },
+    {
+     "position": 4,
+     "label": "九四",
+     "text": "九四好遁君子吉小人否",
+     "xiaoxiang": "君子好遁小人否也"
+    },
+    {
+     "position": 5,
+     "label": "九五",
+     "text": "九五嘉遁贞吉",
+     "xiaoxiang": "嘉遁贞吉以正志也"
+    },
+    {
+     "position": 6,
+     "label": "上九",
+     "text": "上九肥遁无不利",
+     "xiaoxiang": "肥遁无不利无所疑也"
+    }
+   ],
+   "tuan": "遁亨，遁而亨也。刚当位而应，与时行也。小利贞，浸而长也。遁之时义大矣哉！"
+  },
+  {
+   "seq": 34,
+   "name": "大壮",
+   "full_name": "雷天大壮",
+   "upper_trigram": "震",
+   "lower_trigram": "乾",
+   "palace": "坤宫",
+   "binary": "111100",
+   "unicode_symbol": "䷡",
+   "judgment": "利贞",
+   "daxiang": "雷在天上大壮君子以非礼弗履",
+   "yaos": [
+    {
+     "position": 1,
+     "label": "初九",
+     "text": "初九壮于趾征凶有孚",
+     "xiaoxiang": "壮于趾其孚穷也"
+    },
+    {
+     "position": 2,
+     "label": "九二",
+     "text": "九二贞吉",
+     "xiaoxiang": "九二贞吉以中也"
+    },
+    {
+     "position": 3,
+     "label": "九三",
+     "text": "九三小人用壮君子用罔贞厉羝羊触藩羸其角",
+     "xiaoxiang": "小人用壮君子罔也"
+    },
+    {
+     "position": 4,
+     "label": "九四",
+     "text": "九四贞吉悔亡藩决不羸壮于大舆之輹",
+     "xiaoxiang": "藩决不羸尚往也"
+    },
+    {
+     "position": 5,
+     "label": "六五",
+     "text": "六五丧羊于易无悔",
+     "xiaoxiang": "丧羊于易位不当也"
+    },
+    {
+     "position": 6,
+     "label": "上六",
+     "text": "上六羝羊触藩不能退不能遂无攸利艰则吉",
+     "xiaoxiang": "不能退不能遂不详也艰则吉咎不长也"
+    }
+   ],
+   "tuan": "大壮，大者壮也。刚以动，故壮。大壮利贞，大者正也。正大而天地之情可见矣。"
+  },
+  {
+   "seq": 35,
+   "name": "晋",
+   "full_name": "火地晋",
+   "upper_trigram": "离",
+   "lower_trigram": "坤",
+   "palace": "乾宫",
+   "binary": "000101",
+   "unicode_symbol": "䷢",
+   "judgment": "康侯用锡马蕃庶昼日三接",
+   "daxiang": "明出地上晋君子以自昭明德",
+   "yaos": [
+    {
+     "position": 1,
+     "label": "初六",
+     "text": "初六晋如摧如贞吉罔孚裕无咎",
+     "xiaoxiang": "晋如摧如独行正也裕无咎未受命也"
+    },
+    {
+     "position": 2,
+     "label": "六二",
+     "text": "六二晋如愁如贞吉受兹介福于其王母",
+     "xiaoxiang": "受兹介福以中正也"
+    },
+    {
+     "position": 3,
+     "label": "六三",
+     "text": "六三众允悔亡",
+     "xiaoxiang": "众允之志上行也"
+    },
+    {
+     "position": 4,
+     "label": "九四",
+     "text": "九四晋如鼫鼠贞厉",
+     "xiaoxiang": "鼫鼠贞厉位不当也"
+    },
+    {
+     "position": 5,
+     "label": "六五",
+     "text": "六五悔亡失得勿恤往吉无不利",
+     "xiaoxiang": "失得勿恤往有庆也"
+    },
+    {
+     "position": 6,
+     "label": "上九",
+     "text": "上九晋其角维用伐邑厉吉无咎贞吝",
+     "xiaoxiang": "维用伐邑道未光也"
+    }
+   ],
+   "tuan": "晋，进也。明出地上，顺而丽乎大明，柔进而上行。是以康侯用锡马蕃庶，昼日三接也。"
+  },
+  {
+   "seq": 36,
+   "name": "明夷",
+   "full_name": "地火明夷",
+   "upper_trigram": "坤",
+   "lower_trigram": "离",
+   "palace": "坎宫",
+   "binary": "101000",
+   "unicode_symbol": "䷣",
+   "judgment": "利艰贞",
+   "daxiang": "明入地中明夷君子以莅众用晦而明",
+   "yaos": [
+    {
+     "position": 1,
+     "label": "初九",
+     "text": "初九明夷于飞垂其翼君子于行三日不食有攸往主人有言",
+     "xiaoxiang": "君子于行义不食也"
+    },
+    {
+     "position": 2,
+     "label": "六二",
+     "text": "六二明夷夷于左股用拯马壮吉",
+     "xiaoxiang": "六二之吉顺以则也"
+    },
+    {
+     "position": 3,
+     "label": "九三",
+     "text": "九三明夷于南狩得其大首不可疾贞",
+     "xiaoxiang": "南狩之志乃大得也"
+    },
+    {
+     "position": 4,
+     "label": "六四",
+     "text": "六四入于左腹獲明夷之心于出门庭",
+     "xiaoxiang": "入于左腹獲心意也"
+    },
+    {
+     "position": 5,
+     "label": "六五",
+     "text": "六五箕子之明夷利贞",
+     "xiaoxiang": "箕子之贞明不可息也"
+    },
+    {
+     "position": 6,
+     "label": "上六",
+     "text": "上六不明晦初登于天後入于地",
+     "xiaoxiang": "初登于天照四国也後入于地失则也"
+    }
+   ],
+   "tuan": "明入地中，明夷。内文明而外柔顺，以蒙大难，文王以之。利艰贞，晦其明也。内难而能正其志，箕子以之。"
+  },
+  {
+   "seq": 37,
+   "name": "家人",
+   "full_name": "风火家人",
+   "upper_trigram": "巽",
+   "lower_trigram": "离",
+   "palace": "巽宫",
+   "binary": "101011",
+   "unicode_symbol": "䷤",
+   "judgment": "利女贞",
+   "daxiang": "风自火出家人君子以言有物而行有恒",
+   "yaos": [
+    {
+     "position": 1,
+     "label": "初九",
+     "text": "初九闲有家悔亡",
+     "xiaoxiang": "闲有家志未变也"
+    },
+    {
+     "position": 2,
+     "label": "六二",
+     "text": "六二无攸遂在中馈贞吉",
+     "xiaoxiang": "六二之吉顺以巽也"
+    },
+    {
+     "position": 3,
+     "label": "九三",
+     "text": "九三家人嗃嗃悔厉吉妇子嘻嘻终吝",
+     "xiaoxiang": "家人嗃嗃未失也妇子嘻嘻失家节也"
+    },
+    {
+     "position": 4,
+     "label": "六四",
+     "text": "六四富家大吉",
+     "xiaoxiang": "富家大吉顺在位也"
+    },
+    {
+     "position": 5,
+     "label": "九五",
+     "text": "九五王假有家勿恤吉",
+     "xiaoxiang": "王假有家交相爱也"
+    },
+    {
+     "position": 6,
+     "label": "上九",
+     "text": "上九有孚威如终吉",
+     "xiaoxiang": "威如之吉反身之谓也"
+    }
+   ],
+   "tuan": "家人，女正位乎内，男正位乎外。男女正，天地之大义也。家人有严君焉，父母之谓也。父父、子子、兄兄、弟弟、夫夫、妇妇，而家道正。正家而天下定矣。"
+  },
+  {
+   "seq": 38,
+   "name": "睽",
+   "full_name": "火泽睽",
+   "upper_trigram": "离",
+   "lower_trigram": "兑",
+   "palace": "艮宫",
+   "binary": "110101",
+   "unicode_symbol": "䷥",
+   "judgment": "小事吉",
+   "daxiang": "上火下泽睽君子以同而异",
+   "yaos": [
+    {
+     "position": 1,
+     "label": "初九",
+     "text": "初九悔亡丧马勿逐自复见恶人无咎",
+     "xiaoxiang": "见恶人以辟咎也"
+    },
+    {
+     "position": 2,
+     "label": "九二",
+     "text": "九二遇主于巷无咎",
+     "xiaoxiang": "遇主于巷未失道也"
+    },
+    {
+     "position": 3,
+     "label": "六三",
+     "text": "六三见舆曳其牛掣其人天且劓无初有终",
+     "xiaoxiang": "见舆曳位不当也无初有终遇刚也"
+    },
+    {
+     "position": 4,
+     "label": "九四",
+     "text": "九四睽孤遇元夫交孚厉无咎",
+     "xiaoxiang": "交孚无咎志行也"
+    },
+    {
+     "position": 5,
+     "label": "六五",
+     "text": "六五悔亡厥宗噬肤往何咎",
+     "xiaoxiang": "厥宗噬肤往有庆也"
+    },
+    {
+     "position": 6,
+     "label": "上九",
+     "text": "上九睽孤见豕负涂载鬼一车先张之弧後说之弧匪寇婚媾往遇雨则吉",
+     "xiaoxiang": "遇雨之吉群疑亡也"
+    }
+   ],
+   "tuan": "睽，火动而上，泽动而下。二女同居，其志不同行。说而丽乎明，柔进而上行，得中而应乎刚，是以小事吉。天地睽而其事同也，男女睽而其志通也，万物睽而其事类也。睽之时用大矣哉！"
+  },
+  {
+   "seq": 39,
+   "name": "蹇",
+   "full_name": "水山蹇",
+   "upper_trigram": "坎",
+   "lower_trigram": "艮",
+   "palace": "兑宫",
+   "binary": "001010",
+   "unicode_symbol": "䷦",
+   "judgment": "利西南不利东北利见大人贞吉",
+   "daxiang": "山上有水蹇君子以反身修德",
+   "yaos": [
+    {
+     "position": 1,
+     "label": "初六",
+     "text": "初六往蹇来誉",
+     "xiaoxiang": "往蹇来誉宜待也"
+    },
+    {
+     "position": 2,
+     "label": "六二",
+     "text": "六二王臣蹇蹇匪躬之故",
+     "xiaoxiang": "王臣蹇蹇终无尤也"
+    },
+    {
+     "position": 3,
+     "label": "九三",
+     "text": "九三往蹇来反",
+     "xiaoxiang": "往蹇来反内喜之也"
+    },
+    {
+     "position": 4,
+     "label": "六四",
+     "text": "六四往蹇来连",
+     "xiaoxiang": "往蹇来连当位实也"
+    },
+    {
+     "position": 5,
+     "label": "九五",
+     "text": "九五大蹇朋来",
+     "xiaoxiang": "大蹇朋来以中节也"
+    },
+    {
+     "position": 6,
+     "label": "上六",
+     "text": "上六往蹇来硕吉利见大人",
+     "xiaoxiang": "往蹇来硕志在内也利见大人以从贵也"
+    }
+   ],
+   "tuan": "蹇，难也，险在前也。见险而能止，知矣哉！蹇利西南，往得中也。不利东北，其道穷也。利见大人，往有功也。当位贞吉，以正邦也。蹇之时用大矣哉！"
+  },
+  {
+   "seq": 40,
+   "name": "解",
+   "full_name": "雷水解",
+   "upper_trigram": "震",
+   "lower_trigram": "坎",
+   "palace": "震宫",
+   "binary": "010100",
+   "unicode_symbol": "䷧",
+   "judgment": "利西南无所往其来复吉有攸往夙吉",
+   "daxiang": "雷雨作解君子以赦过宥罪",
+   "yaos": [
+    {
+     "position": 1,
+     "label": "初六",
+     "text": "初六无咎",
+     "xiaoxiang": "刚柔之际义无咎也"
+    },
+    {
+     "position": 2,
+     "label": "九二",
+     "text": "九二田獲三狐得黄矢贞吉",
+     "xiaoxiang": "九二贞吉得中道也"
+    },
+    {
+     "position": 3,
+     "label": "六三",
+     "text": "六三负且乘致寇至贞吝",
+     "xiaoxiang": "负且乘亦可丑也自我致寇又谁咎也"
+    },
+    {
+     "position": 4,
+     "label": "九四",
+     "text": "九四解而拇朋至斯孚",
+     "xiaoxiang": "解而拇未当位也"
+    },
+    {
+     "position": 5,
+     "label": "六五",
+     "text": "六五君子维有解吉有孚于小人",
+     "xiaoxiang": "君子有解小人退也"
+    },
+    {
+     "position": 6,
+     "label": "上六",
+     "text": "上六公用射隼于高墉之上獲之无不利",
+     "xiaoxiang": "公用射隼以解悖也"
+    }
+   ],
+   "tuan": "解，险以动，动而免乎险，解。解利西南，往得众也。其来复吉，乃得中也。有攸往夙吉，往有功也。天地解而雷雨作，雷雨作而百果草木皆甲坼。解之时大矣哉！"
+  },
+  {
+   "seq": 41,
+   "name": "损",
+   "full_name": "山泽损",
+   "upper_trigram": "艮",
+   "lower_trigram": "兑",
+   "palace": "艮宫",
+   "binary": "110001",
+   "unicode_symbol": "䷨",
+   "judgment": "有孚元吉无咎可贞利有攸往曷之用二簋可用享",
+   "daxiang": "山下有泽损君子以惩忿窒欲",
+   "yaos": [
+    {
+     "position": 1,
+     "label": "初九",
+     "text": "初九巳事遄往无咎酌损之",
+     "xiaoxiang": "巳事遄往尚合志也"
+    },
+    {
+     "position": 2,
+     "label": "九二",
+     "text": "九二利贞征凶弗损益之",
+     "xiaoxiang": "九二利贞中以为志也"
+    },
+    {
+     "position": 3,
+     "label": "六三",
+     "text": "六三三人行则损一人一人行则得其友",
+     "xiaoxiang": "一人行三则疑也"
+    },
+    {
+     "position": 4,
+     "label": "六四",
+     "text": "六四损其疾使遄有喜无咎",
+     "xiaoxiang": "损其疾亦可喜也"
+    },
+    {
+     "position": 5,
+     "label": "六五",
+     "text": "六五或益之十朋之龟弗克违元吉",
+     "xiaoxiang": "六五元吉自上祐也"
+    },
+    {
+     "position": 6,
+     "label": "上九",
+     "text": "上九弗损益之无咎贞吉利有攸往得臣无家",
+     "xiaoxiang": "弗损益之大得志也"
+    }
+   ],
+   "tuan": "损，损下益上，其道上行。损而有孚，元吉，无咎，可贞，利有攸往。曷之用？二簋可用享。二簋应有时，损刚益柔有时。损益盈虚，与时偕行。"
+  },
+  {
+   "seq": 42,
+   "name": "益",
+   "full_name": "风雷益",
+   "upper_trigram": "巽",
+   "lower_trigram": "震",
+   "palace": "巽宫",
+   "binary": "100011",
+   "unicode_symbol": "䷩",
+   "judgment": "利有攸往利涉大川",
+   "daxiang": "风雷益君子以见善则迁有过则改",
+   "yaos": [
+    {
+     "position": 1,
+     "label": "初九",
+     "text": "初九利用为大作元吉无咎",
+     "xiaoxiang": "元吉无咎下不厚事也"
+    },
+    {
+     "position": 2,
+     "label": "六二",
+     "text": "六二或益之十朋之龟弗克违永贞吉王用享于帝吉",
+     "xiaoxiang": "或益之自外来也"
+    },
+    {
+     "position": 3,
+     "label": "六三",
+     "text": "六三益之用凶事无咎有孚中行告公用圭",
+     "xiaoxiang": "益用凶事固有之也"
+    },
+    {
+     "position": 4,
+     "label": "六四",
+     "text": "六四中行告公从利用为依迁国",
+     "xiaoxiang": "告公从以益志也"
+    },
+    {
+     "position": 5,
+     "label": "九五",
+     "text": "九五有孚惠心勿问元吉有孚惠我德",
+     "xiaoxiang": "有孚惠心勿问之矣惠我德大得志也"
+    },
+    {
+     "position": 6,
+     "label": "上九",
+     "text": "上九莫益之或击之立心勿恒凶",
+     "xiaoxiang": "莫益之偏辞也或击之自外来也"
+    }
+   ],
+   "tuan": "益，损上益下，民说无疆。自上下下，其道大光。利有攸往，中正有庆。利涉大川，木道乃行。益动而巽，日进无疆。天施地生，其益无方。凡益之道，与时偕行。"
+  },
+  {
+   "seq": 43,
+   "name": "夬",
+   "full_name": "泽天夬",
+   "upper_trigram": "兑",
+   "lower_trigram": "乾",
+   "palace": "坤宫",
+   "binary": "111110",
+   "unicode_symbol": "䷪",
+   "judgment": "扬于王庭孚号有厉告自邑不利即戎利有攸往",
+   "daxiang": "泽上於天夬君子以施禄及下居德则忌",
+   "yaos": [
+    {
+     "position": 1,
+     "label": "初九",
+     "text": "初九壮于前趾往不胜为咎",
+     "xiaoxiang": "不胜而往咎也"
+    },
+    {
+     "position": 2,
+     "label": "九二",
+     "text": "九二惕号莫夜有戎勿恤",
+     "xiaoxiang": "有戎勿恤得中道也"
+    },
+    {
+     "position": 3,
+     "label": "九三",
+     "text": "九三壮于頄有凶君子夬夬独行遇雨若濡有愠无咎",
+     "xiaoxiang": "君子夬夬终无咎也"
+    },
+    {
+     "position": 4,
+     "label": "九四",
+     "text": "九四臀无肤其行次且牵羊悔亡闻言不信",
+     "xiaoxiang": "其行次且位不当也闻言不信聪不明也"
+    },
+    {
+     "position": 5,
+     "label": "九五",
+     "text": "九五苋陆夬夬中行无咎",
+     "xiaoxiang": "中行无咎中未光也"
+    },
+    {
+     "position": 6,
+     "label": "上六",
+     "text": "上六无号终有凶",
+     "xiaoxiang": "无号之凶终不可长也"
+    }
+   ],
+   "tuan": "夬，决也，刚决柔也。健而说，决而和。扬于王庭，柔乘五刚也。孚号有厉，其危乃光也。告自邑，不利即戎，所尚乃穷也。利有攸往，刚长乃终也。"
+  },
+  {
+   "seq": 44,
+   "name": "姤",
+   "full_name": "天风姤",
+   "upper_trigram": "乾",
+   "lower_trigram": "巽",
+   "palace": "乾宫",
+   "binary": "011111",
+   "unicode_symbol": "䷫",
+   "judgment": "女壮勿用取女",
+   "daxiang": "天下有风姤后以施命诰四方",
+   "yaos": [
+    {
+     "position": 1,
+     "label": "初六",
+     "text": "初六繫于金柅贞吉有攸往见凶羸豕孚蹢躅",
+     "xiaoxiang": "繫于金柅柔道牵也"
+    },
+    {
+     "position": 2,
+     "label": "九二",
+     "text": "九二包有鱼无咎不利宾",
+     "xiaoxiang": "包有鱼义不及宾也"
+    },
+    {
+     "position": 3,
+     "label": "九三",
+     "text": "九三臀无肤其行次且厉无大咎",
+     "xiaoxiang": "其行次且行未牵也"
+    },
+    {
+     "position": 4,
+     "label": "九四",
+     "text": "九四包无鱼起凶",
+     "xiaoxiang": "无鱼之凶远民也"
+    },
+    {
+     "position": 5,
+     "label": "九五",
+     "text": "九五以杞包瓜含章有陨自天",
+     "xiaoxiang": "九五含章中正也有陨自天志不舍命也"
+    },
+    {
+     "position": 6,
+     "label": "上九",
+     "text": "上九姤其角吝无咎",
+     "xiaoxiang": "姤其角上穷吝也"
+    }
+   ],
+   "tuan": "姤，遇也，柔遇刚也。勿用取女，不可与长也。天地相遇，品物咸章也。刚遇中正，天下大行也。姤之时义大矣哉！"
+  },
+  {
+   "seq": 45,
+   "name": "萃",
+   "full_name": "泽地萃",
+   "upper_trigram": "兑",
+   "lower_trigram": "坤",
+   "palace": "兑宫",
+   "binary": "000110",
+   "unicode_symbol": "䷬",
+   "judgment": "亨王假有庙利见大人亨利贞用大牲吉利有攸往",
+   "daxiang": "泽上於地萃君子以除戎器戒不虞",
+   "yaos": [
+    {
+     "position": 1,
+     "label": "初六",
+     "text": "初六有孚不终乃乱乃萃若号一握为笑勿恤往无咎",
+     "xiaoxiang": "乃乱乃萃其志乱也"
+    },
+    {
+     "position": 2,
+     "label": "六二",
+     "text": "六二引吉无咎孚乃利用禴",
+     "xiaoxiang": "引吉无咎中未变也"
+    },
+    {
+     "position": 3,
+     "label": "六三",
+     "text": "六三萃如嗟如无攸利往无咎小吝",
+     "xiaoxiang": "往无咎上巽也"
+    },
+    {
+     "position": 4,
+     "label": "九四",
+     "text": "九四大吉无咎",
+     "xiaoxiang": "大吉无咎位不当也"
+    },
+    {
+     "position": 5,
+     "label": "九五",
+     "text": "九五萃有位无咎匪孚元永贞悔亡",
+     "xiaoxiang": "萃有位志未光也"
+    },
+    {
+     "position": 6,
+     "label": "上六",
+     "text": "上六赍咨涕洟无咎",
+     "xiaoxiang": "赍咨涕洟未安上也"
+    }
+   ],
+   "tuan": "萃，聚也。顺以说，刚中而应，故聚也。王假有庙，致孝享也。利见大人亨，聚以正也。用大牲吉，利有攸往，顺天命也。观其所聚，而天地万物之情可见矣。"
+  },
+  {
+   "seq": 46,
+   "name": "升",
+   "full_name": "地风升",
+   "upper_trigram": "坤",
+   "lower_trigram": "巽",
+   "palace": "震宫",
+   "binary": "011000",
+   "unicode_symbol": "䷭",
+   "judgment": "元亨用见大人勿恤南征吉",
+   "daxiang": "地中生木升君子以顺德积小以高大",
+   "yaos": [
+    {
+     "position": 1,
+     "label": "初六",
+     "text": "初六允升大吉",
+     "xiaoxiang": "允升大吉上合志也"
+    },
+    {
+     "position": 2,
+     "label": "九二",
+     "text": "九二孚乃利用禴无咎",
+     "xiaoxiang": "九二之孚有喜也"
+    },
+    {
+     "position": 3,
+     "label": "九三",
+     "text": "九三升虚邑",
+     "xiaoxiang": "升虚邑无所疑也"
+    },
+    {
+     "position": 4,
+     "label": "六四",
+     "text": "六四王用亨于岐山吉无咎",
+     "xiaoxiang": "王用亨于岐山顺事也"
+    },
+    {
+     "position": 5,
+     "label": "六五",
+     "text": "六五贞吉升阶",
+     "xiaoxiang": "贞吉升阶大得志也"
+    },
+    {
+     "position": 6,
+     "label": "上六",
+     "text": "上六冥升利于不息之贞",
+     "xiaoxiang": "冥升在上消不富也"
+    }
+   ],
+   "tuan": "柔以时升，巽而顺，刚中而应，是以大亨。用见大人，勿恤，有庆也。南征吉，志行也。"
+  },
+  {
+   "seq": 47,
+   "name": "困",
+   "full_name": "泽水困",
+   "upper_trigram": "兑",
+   "lower_trigram": "坎",
+   "palace": "兑宫",
+   "binary": "010110",
+   "unicode_symbol": "䷮",
+   "judgment": "亨贞大人吉无咎有言不信",
+   "daxiang": "泽无水困君子以致命遂志",
+   "yaos": [
+    {
+     "position": 1,
+     "label": "初六",
+     "text": "初六臀困于株木入于幽谷三岁不觌",
+     "xiaoxiang": "入于幽谷幽不明也"
+    },
+    {
+     "position": 2,
+     "label": "九二",
+     "text": "九二困于酒食朱绂方来利用享祀征凶无咎",
+     "xiaoxiang": "困于酒食中有庆也"
+    },
+    {
+     "position": 3,
+     "label": "六三",
+     "text": "六三困于石据于蒺藜入于其宫不见其妻凶",
+     "xiaoxiang": "据于蒺藜乘刚也入于其宫不见其妻不祥也"
+    },
+    {
+     "position": 4,
+     "label": "九四",
+     "text": "九四来徐徐困于金车吝有终",
+     "xiaoxiang": "来徐徐志在下也虽不当位有与也"
+    },
+    {
+     "position": 5,
+     "label": "九五",
+     "text": "九五劓刖困于赤绂乃徐有说利用祭祀",
+     "xiaoxiang": "劓刖志未得也乃徐有说以中直也利用祭祀受福也"
+    },
+    {
+     "position": 6,
+     "label": "上六",
+     "text": "上六困于葛藟于臲卼曰动悔有悔征吉",
+     "xiaoxiang": "困于葛藟未当也动悔有悔吉行也"
+    }
+   ],
+   "tuan": "困，刚掩也。险以说，困而不失其所亨，其唯君子乎？贞大人吉，以刚中也。有言不信，尚口乃穷也。"
+  },
+  {
+   "seq": 48,
+   "name": "井",
+   "full_name": "水风井",
+   "upper_trigram": "坎",
+   "lower_trigram": "巽",
+   "palace": "震宫",
+   "binary": "011010",
+   "unicode_symbol": "䷯",
+   "judgment": "改邑不改井无丧无得往来井井汔至亦未繘井羸其瓶凶",
+   "daxiang": "木上有水井君子以劳民劝相",
+   "yaos": [
+    {
+     "position": 1,
+     "label": "初六",
+     "text": "初六井泥不食旧井无禽",
+     "xiaoxiang": "井泥不食下也旧井无禽时舍也"
+    },
+    {
+     "position": 2,
+     "label": "九二",
+     "text": "九二井谷射鲋瓮敝漏",
+     "xiaoxiang": "井谷射鲋无与也"
+    },
+    {
+     "position": 3,
+     "label": "九三",
+     "text": "九三井渫不食为我心恻可用汲王明并受其福",
+     "xiaoxiang": "井渫不食行恻也求王明受福也"
+    },
+    {
+     "position": 4,
+     "label": "六四",
+     "text": "六四井甃无咎",
+     "xiaoxiang": "井甃无咎修井也"
+    },
+    {
+     "position": 5,
+     "label": "九五",
+     "text": "九五井冽寒泉食",
+     "xiaoxiang": "寒泉之食中正也"
+    },
+    {
+     "position": 6,
+     "label": "上六",
+     "text": "上六井收勿幕有孚元吉",
+     "xiaoxiang": "元吉在上大成也"
+    }
+   ],
+   "tuan": "巽乎水而上水，井。井养而不穷也。改邑不改井，乃以刚中也。汔至亦未繘井，未有功也。羸其瓶，是以凶也。"
+  },
+  {
+   "seq": 49,
+   "name": "革",
+   "full_name": "泽火革",
+   "upper_trigram": "兑",
+   "lower_trigram": "离",
+   "palace": "坎宫",
+   "binary": "101110",
+   "unicode_symbol": "䷰",
+   "judgment": "巳日乃孚元亨利贞悔亡",
+   "daxiang": "泽中有火革君子以治历明时",
+   "yaos": [
+    {
+     "position": 1,
+     "label": "初九",
+     "text": "初九巩用黄牛之革",
+     "xiaoxiang": "巩用黄牛不可以有为也"
+    },
+    {
+     "position": 2,
+     "label": "六二",
+     "text": "六二巳日乃革之征吉无咎",
+     "xiaoxiang": "巳日革之行有嘉也"
+    },
+    {
+     "position": 3,
+     "label": "九三",
+     "text": "九三征凶贞厉革言三就有孚",
+     "xiaoxiang": "革言三就又何之矣"
+    },
+    {
+     "position": 4,
+     "label": "九四",
+     "text": "九四悔亡有孚改命吉",
+     "xiaoxiang": "改命之吉信志也"
+    },
+    {
+     "position": 5,
+     "label": "九五",
+     "text": "九五大人虎变未占有孚",
+     "xiaoxiang": "大人虎变其文炳也"
+    },
+    {
+     "position": 6,
+     "label": "上六",
+     "text": "上六君子豹变小人革面征凶居贞吉",
+     "xiaoxiang": "君子豹变其文蔚也小人革面顺以从君也"
+    }
+   ],
+   "tuan": "革，水火相息，二女同居，其志不相得，曰革。己日乃孚，革而信之。文明以说，大亨以正。革而当，其悔乃亡。天地革而四时成，汤武革命，顺乎天而应乎人。革之时大矣哉！"
+  },
+  {
+   "seq": 50,
+   "name": "鼎",
+   "full_name": "火风鼎",
+   "upper_trigram": "离",
+   "lower_trigram": "巽",
+   "palace": "离宫",
+   "binary": "011101",
+   "unicode_symbol": "䷱",
+   "judgment": "元吉亨",
+   "daxiang": "木上有火鼎君子以正位凝命",
+   "yaos": [
+    {
+     "position": 1,
+     "label": "初六",
+     "text": "初六鼎颠趾利出否得妾以其子无咎",
+     "xiaoxiang": "鼎颠趾未悖也利出否以从贵也"
+    },
+    {
+     "position": 2,
+     "label": "九二",
+     "text": "九二鼎有实我仇有疾不我能即吉",
+     "xiaoxiang": "鼎有实慎所之也我仇有疾终无尤也"
+    },
+    {
+     "position": 3,
+     "label": "九三",
+     "text": "九三鼎耳革其行塞雉膏不食方雨亏悔终吉",
+     "xiaoxiang": "鼎耳革失其义也"
+    },
+    {
+     "position": 4,
+     "label": "九四",
+     "text": "九四鼎折足覆公餗其形渥凶",
+     "xiaoxiang": "覆公餗信如何也"
+    },
+    {
+     "position": 5,
+     "label": "六五",
+     "text": "六五鼎黄耳金铉利贞",
+     "xiaoxiang": "鼎黄耳中以为实也"
+    },
+    {
+     "position": 6,
+     "label": "上九",
+     "text": "上九鼎玉铉大吉无不利",
+     "xiaoxiang": "玉铉在上刚柔节也"
+    }
+   ],
+   "tuan": "鼎，象也。以木巽火，亨饪也。圣人亨以享上帝，而大亨以养圣贤。巽而耳目聪明，柔进而上行，得中而应乎刚，是以元亨。"
+  },
+  {
+   "seq": 51,
+   "name": "震",
+   "full_name": "震为雷",
+   "upper_trigram": "震",
+   "lower_trigram": "震",
+   "palace": "震宫",
+   "binary": "100100",
+   "unicode_symbol": "䷲",
+   "judgment": "亨震来虩虩笑言哑哑震惊百里不丧匕鬯",
+   "daxiang": "洊雷震君子以恐惧修省",
+   "yaos": [
+    {
+     "position": 1,
+     "label": "初九",
+     "text": "初九震来虩虩後笑言哑哑吉",
+     "xiaoxiang": "震来虩虩恐致福也笑言哑哑後有则也"
+    },
+    {
+     "position": 2,
+     "label": "六二",
+     "text": "六二震来厉亿丧贝跻于九陵勿逐七日得",
+     "xiaoxiang": "震来厉乘刚也"
+    },
+    {
+     "position": 3,
+     "label": "六三",
+     "text": "六三震苏苏震行无眚",
+     "xiaoxiang": "震苏苏位不当也"
+    },
+    {
+     "position": 4,
+     "label": "九四",
+     "text": "九四震遂泥",
+     "xiaoxiang": "震遂泥未光也"
+    },
+    {
+     "position": 5,
+     "label": "六五",
+     "text": "六五震往来厉亿无丧有事",
+     "xiaoxiang": "震往来厉危行也其事在中大无丧也"
+    },
+    {
+     "position": 6,
+     "label": "上六",
+     "text": "上六震索索视矍矍征凶震不于其躬于其邻无咎婚媾有言",
+     "xiaoxiang": "震索索中未得也虽凶无咎畏邻戒也"
+    }
+   ],
+   "tuan": "震，亨。震来虩虩，恐致福也。笑言哑哑，后有则也。震惊百里，惊远而惧迩也。出可以守宗庙社稷，以为祭主也。"
+  },
+  {
+   "seq": 52,
+   "name": "艮",
+   "full_name": "艮为山",
+   "upper_trigram": "艮",
+   "lower_trigram": "艮",
+   "palace": "艮宫",
+   "binary": "001001",
+   "unicode_symbol": "䷳",
+   "judgment": "艮其背不獲其身行其庭不见其人无咎",
+   "daxiang": "兼山艮君子以思不出其位",
+   "yaos": [
+    {
+     "position": 1,
+     "label": "初六",
+     "text": "初六艮其趾无咎利永贞",
+     "xiaoxiang": "艮其趾未失正也"
+    },
+    {
+     "position": 2,
+     "label": "六二",
+     "text": "六二艮其腓不拯其随其心不快",
+     "xiaoxiang": "不拯其随未退听也"
+    },
+    {
+     "position": 3,
+     "label": "九三",
+     "text": "九三艮其限列其夤厉薰心",
+     "xiaoxiang": "艮其限危薰心也"
+    },
+    {
+     "position": 4,
+     "label": "六四",
+     "text": "六四艮其身无咎",
+     "xiaoxiang": "艮其身止诸躬也"
+    },
+    {
+     "position": 5,
+     "label": "六五",
+     "text": "六五艮其辅言有序悔亡",
+     "xiaoxiang": "艮其辅以中正也"
+    },
+    {
+     "position": 6,
+     "label": "上九",
+     "text": "上九敦艮吉",
+     "xiaoxiang": "敦艮之吉以厚终也"
+    }
+   ],
+   "tuan": "艮，止也。时止则止，时行则行，动静不失其时，其道光明。艮其止，止其所也。上下敌应，不相与也。是以不获其身，行其庭不见其人，无咎也。"
+  },
+  {
+   "seq": 53,
+   "name": "渐",
+   "full_name": "风山渐",
+   "upper_trigram": "巽",
+   "lower_trigram": "艮",
+   "palace": "艮宫",
+   "binary": "001011",
+   "unicode_symbol": "䷴",
+   "judgment": "女归吉利贞",
+   "daxiang": "山上有木渐君子以居贤德善俗",
+   "yaos": [
+    {
+     "position": 1,
+     "label": "初六",
+     "text": "初六鸿渐于干小子厉有言无咎",
+     "xiaoxiang": "小子之厉义无咎也"
+    },
+    {
+     "position": 2,
+     "label": "六二",
+     "text": "六二鸿渐于磐饮食衎衎吉",
+     "xiaoxiang": "饮食衎衎不素饱也"
+    },
+    {
+     "position": 3,
+     "label": "九三",
+     "text": "九三鸿渐于陆夫征不复妇孕不育凶利御寇",
+     "xiaoxiang": "夫征不复离群丑也妇孕不育失其道也利用御寇顺相保也"
+    },
+    {
+     "position": 4,
+     "label": "六四",
+     "text": "六四鸿渐于木或得其桷无咎",
+     "xiaoxiang": "或得其桷顺以巽也"
+    },
+    {
+     "position": 5,
+     "label": "九五",
+     "text": "九五鸿渐于陵妇三岁不孕终莫之胜吉",
+     "xiaoxiang": "终莫之胜吉得所愿也"
+    },
+    {
+     "position": 6,
+     "label": "上九",
+     "text": "上九鸿渐于陆其羽可用为仪吉",
+     "xiaoxiang": "其羽可用为仪吉不可乱也"
+    }
+   ],
+   "tuan": "渐之进也，女归吉也。进得位，往有功也。进以正，可以正邦也。其位刚得中也。止而巽，动不穷也。"
+  },
+  {
+   "seq": 54,
+   "name": "归妹",
+   "full_name": "雷泽归妹",
+   "upper_trigram": "震",
+   "lower_trigram": "兑",
+   "palace": "兑宫",
+   "binary": "110100",
+   "unicode_symbol": "䷵",
+   "judgment": "征凶无攸利",
+   "daxiang": "泽上有雷归妹君子以永终知敝",
+   "yaos": [
+    {
+     "position": 1,
+     "label": "初九",
+     "text": "初九归妹以娣跛能履征吉",
+     "xiaoxiang": "归妹以娣以恒也跛能履吉相承也"
+    },
+    {
+     "position": 2,
+     "label": "九二",
+     "text": "九二眇能视利幽人之贞",
+     "xiaoxiang": "利幽人之贞未变常也"
+    },
+    {
+     "position": 3,
+     "label": "六三",
+     "text": "六三归妹以须反归以娣",
+     "xiaoxiang": "归妹以须未当也"
+    },
+    {
+     "position": 4,
+     "label": "九四",
+     "text": "九四归妹愆期迟归有时",
+     "xiaoxiang": "愆期之志有待而行也"
+    },
+    {
+     "position": 5,
+     "label": "六五",
+     "text": "六五帝乙归妹其君之袂不如其娣之袂良月几望吉",
+     "xiaoxiang": "帝乙归妹不如其娣之袂良也其位在中以贵行也"
+    },
+    {
+     "position": 6,
+     "label": "上六",
+     "text": "上六女承筐无实士刲羊无血无攸利",
+     "xiaoxiang": "上六无实承虚筐也"
+    }
+   ],
+   "tuan": "归妹，天地之大义也。天地不交而万物不兴。归妹，人之终始也。说以动，所归妹也。征凶，位不当也。无攸利，柔乘刚也。"
+  },
+  {
+   "seq": 55,
+   "name": "丰",
+   "full_name": "雷火丰",
+   "upper_trigram": "震",
+   "lower_trigram": "离",
+   "palace": "坎宫",
+   "binary": "101100",
+   "unicode_symbol": "䷶",
+   "judgment": "亨王假之勿忧宜日中",
+   "daxiang": "雷电皆至丰君子以折狱致刑",
+   "yaos": [
+    {
+     "position": 1,
+     "label": "初九",
+     "text": "初九遇其配主虽旬无咎往有尚",
+     "xiaoxiang": "虽旬无咎过旬灾也"
+    },
+    {
+     "position": 2,
+     "label": "六二",
+     "text": "六二丰其蔀日中见斗往得疑疾有孚发若吉",
+     "xiaoxiang": "有孚发若信以发志也"
+    },
+    {
+     "position": 3,
+     "label": "九三",
+     "text": "九三丰其沛日中见沬折其右肱无咎",
+     "xiaoxiang": "丰其沛不可大事也折其右肱终不可用也"
+    },
+    {
+     "position": 4,
+     "label": "九四",
+     "text": "九四丰其蔀日中见斗遇其夷主吉",
+     "xiaoxiang": "丰其蔀位不当也日中见斗幽不明也遇其夷主吉行也"
+    },
+    {
+     "position": 5,
+     "label": "六五",
+     "text": "六五来章有庆誉吉",
+     "xiaoxiang": "六五之吉有庆也"
+    },
+    {
+     "position": 6,
+     "label": "上六",
+     "text": "上六丰其屋蔀其家窥其户阒其无人三岁不觌凶",
+     "xiaoxiang": "丰其屋天际翔也窥其户阒其无人自藏也"
+    }
+   ],
+   "tuan": "丰，大也。明以动，故丰。王假之，尚大也。勿忧宜日中，宜照天下也。日中则昃，月盈则食，天地盈虚，与时消息，而况于人乎？况于鬼神乎？"
+  },
+  {
+   "seq": 56,
+   "name": "旅",
+   "full_name": "火山旅",
+   "upper_trigram": "离",
+   "lower_trigram": "艮",
+   "palace": "离宫",
+   "binary": "001101",
+   "unicode_symbol": "䷷",
+   "judgment": "小亨旅贞吉",
+   "daxiang": "山上有火旅君子以明慎用刑而不留狱",
+   "yaos": [
+    {
+     "position": 1,
+     "label": "初六",
+     "text": "初六旅琐琐斯其所取灾",
+     "xiaoxiang": "旅琐琐志穷灾也"
+    },
+    {
+     "position": 2,
+     "label": "六二",
+     "text": "六二旅即次怀其资得童仆贞",
+     "xiaoxiang": "得童仆贞终无尤也"
+    },
+    {
+     "position": 3,
+     "label": "九三",
+     "text": "九三旅焚其次丧其童仆贞厉",
+     "xiaoxiang": "旅焚其次亦以伤矣以旅与下其义丧也"
+    },
+    {
+     "position": 4,
+     "label": "九四",
+     "text": "九四旅于处得其资斧我心不快",
+     "xiaoxiang": "旅于处未得位也得其资斧心未快也"
+    },
+    {
+     "position": 5,
+     "label": "六五",
+     "text": "六五射雉一矢亡终以誉命",
+     "xiaoxiang": "终以誉命上逮也"
+    },
+    {
+     "position": 6,
+     "label": "上九",
+     "text": "上九鸟焚其巢旅人先笑後号咷丧牛于易凶",
+     "xiaoxiang": "以旅在上其义焚也丧牛于易终莫之闻也"
+    }
+   ],
+   "tuan": "旅，小亨，柔得中乎外而顺乎刚，止而丽乎明，是以小亨，旅贞吉也。旅之时义大矣哉！"
+  },
+  {
+   "seq": 57,
+   "name": "巽",
+   "full_name": "巽为风",
+   "upper_trigram": "巽",
+   "lower_trigram": "巽",
+   "palace": "巽宫",
+   "binary": "011011",
+   "unicode_symbol": "䷸",
+   "judgment": "小亨利有攸往利见大人",
+   "daxiang": "随风巽君子以申命行事",
+   "yaos": [
+    {
+     "position": 1,
+     "label": "初六",
+     "text": "初六进退利武人之贞",
+     "xiaoxiang": "进退志疑也利武人之贞志治也"
+    },
+    {
+     "position": 2,
+     "label": "九二",
+     "text": "九二巽在床下用史巫纷若吉无咎",
+     "xiaoxiang": "纷若之吉得中也"
+    },
+    {
+     "position": 3,
+     "label": "九三",
+     "text": "九三频巽吝",
+     "xiaoxiang": "频巽之吝志穷也"
+    },
+    {
+     "position": 4,
+     "label": "六四",
+     "text": "六四悔亡田獲三品",
+     "xiaoxiang": "田獲三品有功也"
+    },
+    {
+     "position": 5,
+     "label": "九五",
+     "text": "九五贞吉悔亡无不利无初有终先庚三日後庚三日吉",
+     "xiaoxiang": "九五之吉位正中也"
+    },
+    {
+     "position": 6,
+     "label": "上九",
+     "text": "上九巽在床下丧其资斧贞凶",
+     "xiaoxiang": "巽在床下上穷也丧其资斧正乎凶也"
+    }
+   ],
+   "tuan": "重巽以申命。刚巽乎中正而志行。柔皆顺乎刚，是以小亨，利有攸往，利见大人。"
+  },
+  {
+   "seq": 58,
+   "name": "兑",
+   "full_name": "兑为泽",
+   "upper_trigram": "兑",
+   "lower_trigram": "兑",
+   "palace": "兑宫",
+   "binary": "110110",
+   "unicode_symbol": "䷹",
+   "judgment": "亨利贞",
+   "daxiang": "丽泽兑君子以朋友讲习",
+   "yaos": [
+    {
+     "position": 1,
+     "label": "初九",
+     "text": "初九和兑吉",
+     "xiaoxiang": "和兑之吉行未疑也"
+    },
+    {
+     "position": 2,
+     "label": "九二",
+     "text": "九二孚兑吉悔亡",
+     "xiaoxiang": "孚兑之吉信志也"
+    },
+    {
+     "position": 3,
+     "label": "六三",
+     "text": "六三来兑凶",
+     "xiaoxiang": "来兑之凶位不当也"
+    },
+    {
+     "position": 4,
+     "label": "九四",
+     "text": "九四商兑未宁介疾有喜",
+     "xiaoxiang": "九四之喜有庆也"
+    },
+    {
+     "position": 5,
+     "label": "九五",
+     "text": "九五孚于剥有厉",
+     "xiaoxiang": "孚于剥位正当也"
+    },
+    {
+     "position": 6,
+     "label": "上六",
+     "text": "上六引兑",
+     "xiaoxiang": "上六引兑未光也"
+    }
+   ],
+   "tuan": "兑，说也。刚中而柔外，说以利贞，是以顺乎天而应乎人。说以先民，民忘其劳；说以犯难，民忘其死。说之大，民劝矣哉！"
+  },
+  {
+   "seq": 59,
+   "name": "涣",
+   "full_name": "风水涣",
+   "upper_trigram": "巽",
+   "lower_trigram": "坎",
+   "palace": "离宫",
+   "binary": "010011",
+   "unicode_symbol": "䷺",
+   "judgment": "亨王假有庙利涉大川利贞",
+   "daxiang": "风行水上涣先王以享于帝立庙",
+   "yaos": [
+    {
+     "position": 1,
+     "label": "初六",
+     "text": "初六用拯马壮吉",
+     "xiaoxiang": "初六之吉顺也"
+    },
+    {
+     "position": 2,
+     "label": "九二",
+     "text": "九二涣奔其机悔亡",
+     "xiaoxiang": "涣奔其机得愿也"
+    },
+    {
+     "position": 3,
+     "label": "六三",
+     "text": "六三涣其躬无悔",
+     "xiaoxiang": "涣其躬志在外也"
+    },
+    {
+     "position": 4,
+     "label": "六四",
+     "text": "六四涣其群元吉涣有丘匪夷所思",
+     "xiaoxiang": "涣其群元吉光大也"
+    },
+    {
+     "position": 5,
+     "label": "九五",
+     "text": "九五涣汗其大号涣王居无咎",
+     "xiaoxiang": "王居无咎正位也"
+    },
+    {
+     "position": 6,
+     "label": "上九",
+     "text": "上九涣其血去逖出无咎",
+     "xiaoxiang": "涣其血远害也"
+    }
+   ],
+   "tuan": "涣，亨。刚来而不穷，柔得位乎外而上同。王假有庙，王乃在中也。利涉大川，乘木有功也。"
+  },
+  {
+   "seq": 60,
+   "name": "节",
+   "full_name": "水泽节",
+   "upper_trigram": "坎",
+   "lower_trigram": "兑",
+   "palace": "坎宫",
+   "binary": "110010",
+   "unicode_symbol": "䷻",
+   "judgment": "亨苦节不可贞",
+   "daxiang": "泽上有水节君子以制数度议德行",
+   "yaos": [
+    {
+     "position": 1,
+     "label": "初九",
+     "text": "初九不出户庭无咎",
+     "xiaoxiang": "不出户庭知通塞也"
+    },
+    {
+     "position": 2,
+     "label": "九二",
+     "text": "九二不出门庭凶",
+     "xiaoxiang": "不出门庭失时极也"
+    },
+    {
+     "position": 3,
+     "label": "六三",
+     "text": "六三不节若则嗟若无咎",
+     "xiaoxiang": "不节之嗟又谁咎也"
+    },
+    {
+     "position": 4,
+     "label": "六四",
+     "text": "六四安节亨",
+     "xiaoxiang": "安节之亨承上道也"
+    },
+    {
+     "position": 5,
+     "label": "九五",
+     "text": "九五甘节吉往有尚",
+     "xiaoxiang": "甘节之吉居位中也"
+    },
+    {
+     "position": 6,
+     "label": "上六",
+     "text": "上六苦节贞凶悔亡",
+     "xiaoxiang": "苦节贞凶其道穷也"
+    }
+   ],
+   "tuan": "节，亨，刚柔分而刚得中。苦节不可贞，其道穷也。说以行险，当位以节，中正以通。天地节而四时成，节以制度，不伤财，不害民。"
+  },
+  {
+   "seq": 61,
+   "name": "中孚",
+   "full_name": "风泽中孚",
+   "upper_trigram": "巽",
+   "lower_trigram": "兑",
+   "palace": "艮宫",
+   "binary": "110011",
+   "unicode_symbol": "䷼",
+   "judgment": "豚鱼吉利涉大川利贞",
+   "daxiang": "泽上有风中孚君子以议狱缓死",
+   "yaos": [
+    {
+     "position": 1,
+     "label": "初九",
+     "text": "初九虞吉有它不燕",
+     "xiaoxiang": "初九虞吉志未变也"
+    },
+    {
+     "position": 2,
+     "label": "九二",
+     "text": "九二鸣鹤在阴其子和之我有好爵吾与尔靡之",
+     "xiaoxiang": "其子和之中心愿也"
+    },
+    {
+     "position": 3,
+     "label": "六三",
+     "text": "六三得敌或鼓或罢或泣或歌",
+     "xiaoxiang": "或鼓或罢位不当也"
+    },
+    {
+     "position": 4,
+     "label": "六四",
+     "text": "六四月几望马匹亡无咎",
+     "xiaoxiang": "马匹亡绝类上也"
+    },
+    {
+     "position": 5,
+     "label": "九五",
+     "text": "九五有孚挛如无咎",
+     "xiaoxiang": "有孚挛如位正当也"
+    },
+    {
+     "position": 6,
+     "label": "上九",
+     "text": "上九翰音登于天贞凶",
+     "xiaoxiang": "翰音登于天何可长也"
+    }
+   ],
+   "tuan": "中孚，柔在内而刚得中。说而巽，孚乃化邦也。豚鱼吉，信及豚鱼也。利涉大川，乘木舟虚也。中孚以利贞，乃应乎天也。"
+  },
+  {
+   "seq": 62,
+   "name": "小过",
+   "full_name": "雷山小过",
+   "upper_trigram": "震",
+   "lower_trigram": "艮",
+   "palace": "兑宫",
+   "binary": "001100",
+   "unicode_symbol": "䷽",
+   "judgment": "亨利贞可小事不可大事飞鸟遗之音不宜上宜下大吉",
+   "daxiang": "山上有雷小过君子以行过乎恭丧过乎哀用过乎俭",
+   "yaos": [
+    {
+     "position": 1,
+     "label": "初六",
+     "text": "初六飞鸟以凶",
+     "xiaoxiang": "飞鸟以凶不可如何也"
+    },
+    {
+     "position": 2,
+     "label": "六二",
+     "text": "六二过其祖遇其妣不及其君遇其臣无咎",
+     "xiaoxiang": "不及其君臣不可过也"
+    },
+    {
+     "position": 3,
+     "label": "九三",
+     "text": "九三弗过防之从或戕之凶",
+     "xiaoxiang": "从或戕之凶如何也"
+    },
+    {
+     "position": 4,
+     "label": "九四",
+     "text": "九四无咎弗过遇之往厉必戒勿用永贞",
+     "xiaoxiang": "弗过遇之位不当也往厉必戒终不可长也"
+    },
+    {
+     "position": 5,
+     "label": "六五",
+     "text": "六五密云不雨自我西郊公弋取彼在穴",
+     "xiaoxiang": "密云不雨已上也"
+    },
+    {
+     "position": 6,
+     "label": "上六",
+     "text": "上六弗遇过之飞鸟离之凶是谓灾眚",
+     "xiaoxiang": "弗遇过之已亢也"
+    }
+   ],
+   "tuan": "小过，小者过而亨也。过以利贞，与时行也。柔得中，是以小事吉也。刚失位而不中，是以不可大事也。有飞鸟之象焉。飞鸟遗之音，不宜上宜下，大吉，上逆而下顺也。"
+  },
+  {
+   "seq": 63,
+   "name": "既济",
+   "full_name": "水火既济",
+   "upper_trigram": "坎",
+   "lower_trigram": "离",
+   "palace": "坎宫",
+   "binary": "101010",
+   "unicode_symbol": "䷾",
+   "judgment": "亨小利贞初吉终乱",
+   "daxiang": "水在火上既济君子以思患而豫防之",
+   "yaos": [
+    {
+     "position": 1,
+     "label": "初九",
+     "text": "初九曳其轮濡其尾无咎",
+     "xiaoxiang": "曳其轮义无咎也"
+    },
+    {
+     "position": 2,
+     "label": "六二",
+     "text": "六二妇丧其茀勿逐七日得",
+     "xiaoxiang": "七日得以中道也"
+    },
+    {
+     "position": 3,
+     "label": "九三",
+     "text": "九三高宗伐鬼方三年克之小人勿用",
+     "xiaoxiang": "三年克之惫也"
+    },
+    {
+     "position": 4,
+     "label": "六四",
+     "text": "六四繻有衣袽终日戒",
+     "xiaoxiang": "终日戒有所疑也"
+    },
+    {
+     "position": 5,
+     "label": "九五",
+     "text": "九五东邻杀牛不如西邻之禴祭实受其福",
+     "xiaoxiang": "东邻杀牛不如西邻之时也实受其福吉大来也"
+    },
+    {
+     "position": 6,
+     "label": "上六",
+     "text": "上六濡其首厉",
+     "xiaoxiang": "濡其首厉何可久也"
+    }
+   ],
+   "tuan": "既济，亨，小者亨也。利贞，刚柔正而位当也。初吉，柔得中也。终止则乱，其道穷也。"
+  },
+  {
+   "seq": 64,
+   "name": "未济",
+   "full_name": "火水未济",
+   "upper_trigram": "离",
+   "lower_trigram": "坎",
+   "palace": "离宫",
+   "binary": "010101",
+   "unicode_symbol": "䷿",
+   "judgment": "亨小狐汔济濡其尾无攸利",
+   "daxiang": "火在水上未济君子以慎辨物居方",
+   "yaos": [
+    {
+     "position": 1,
+     "label": "初六",
+     "text": "初六濡其尾吝",
+     "xiaoxiang": "濡其尾亦不知极也"
+    },
+    {
+     "position": 2,
+     "label": "九二",
+     "text": "九二曳其轮贞吉",
+     "xiaoxiang": "九二贞吉中以行正也"
+    },
+    {
+     "position": 3,
+     "label": "六三",
+     "text": "六三未济征凶利涉大川",
+     "xiaoxiang": "未济征凶位不当也"
+    },
+    {
+     "position": 4,
+     "label": "九四",
+     "text": "九四贞吉悔亡震用伐鬼方三年有赏于大国",
+     "xiaoxiang": "贞吉悔亡志行也"
+    },
+    {
+     "position": 5,
+     "label": "六五",
+     "text": "六五贞吉无悔君子之光有孚吉",
+     "xiaoxiang": "君子之光其晖吉也"
+    },
+    {
+     "position": 6,
+     "label": "上九",
+     "text": "上九有孚于饮酒无咎濡其首有孚失是",
+     "xiaoxiang": "饮酒濡首亦不知节也"
+    }
+   ],
+   "tuan": "未济，亨，柔得中也。小狐汔济，未出中也。濡其尾，无攸利，不续终也。虽不当位，刚柔应也。"
+  }
+ ]
+}

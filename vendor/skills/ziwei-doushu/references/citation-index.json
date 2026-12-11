@@ -1,0 +1,142 @@
+{
+  "schema": "zwds-citation-index-v1",
+  "version": "1.0.0",
+  "note": "规则典籍出处索引。每条解读规则应可回溯至典籍章目或标明流派约定，供使用者逐条查证。confidence 三级：classic（典籍明确）／tradition（民国以降通行约定）／modern（现代流派自创）。",
+  "sources": {
+    "quanshu": { "name": "紫微斗数全书", "type": "classic", "note": "明清命理典籍汇编，托名陈希夷，为紫微斗数主流典籍" },
+    "sanyi": { "name": "紫微斗数全书（三合派本）", "type": "classic" },
+    "feihua": { "name": "飞星四化相关论著", "type": "tradition", "note": "北派飞星派以四化转移为核心，源自《紫微斗数全书》化曜飞星，后世流派分化" },
+    "shiji": { "name": "紫微斗数全集", "type": "classic" }
+  },
+  "rules": [
+    {
+      "rule_id": "CHART-001",
+      "category": "排盘",
+      "claim": "命宫定位：寅宫起正月，顺数至生月，再逆数生时，落点为命宫",
+      "source": { "source": "quanshu", "chapter": "卷一·安命身法" },
+      "confidence": "classic",
+      "schools_agree": ["sanhe", "beipai", "zhanyan"],
+      "note": "三派一致，为排盘基础共识"
+    },
+    {
+      "rule_id": "CHART-002",
+      "category": "排盘",
+      "claim": "身宫定位：寅宫起正月顺数至生月，再顺数生时",
+      "source": { "source": "quanshu", "chapter": "卷一·安命身法" },
+      "confidence": "classic",
+      "schools_agree": ["sanhe", "beipai", "zhanyan"]
+    },
+    {
+      "rule_id": "CHART-003",
+      "category": "排盘",
+      "claim": "五行局由命宫纳音决定（木三局、火二局、金四局、水二局、土五局）",
+      "source": { "source": "quanshu", "chapter": "卷一·定五行局" },
+      "confidence": "classic",
+      "schools_agree": ["sanhe", "beipai", "zhanyan"]
+    },
+    {
+      "rule_id": "CHART-004",
+      "category": "排盘",
+      "claim": "紫微星系逆行（紫微、天机逆隔一、太阳隔三、武曲、天同、廉贞隔二）；天府星系顺行",
+      "source": { "source": "quanshu", "chapter": "卷二·安紫微天府诸星" },
+      "confidence": "classic",
+      "schools_agree": ["sanhe", "beipai", "zhanyan"],
+      "note": "三派一致"
+    },
+    {
+      "rule_id": "SIHUA-001",
+      "category": "四化",
+      "claim": "生年四化由年干决定，四天干一组共十组（甲廉破武阳、乙机梁紫阴等）",
+      "source": { "source": "quanshu", "chapter": "卷四·生年四化" },
+      "confidence": "classic",
+      "schools_agree": ["sanhe", "beipai", "zhanyan"],
+      "note": "四化表为全流派共识，是本包 STEM_MUTAGEN 表的依据"
+    },
+    {
+      "rule_id": "SIFANG-001",
+      "category": "三方四正",
+      "claim": "命宫三方四正为：本宫 + 对宫（迁移）+ 财帛位 + 官禄位，即 (i, i+6, i+4, i+8)",
+      "source": { "source": "quanshu", "chapter": "卷一·论三方四正" },
+      "confidence": "classic",
+      "schools_agree": ["sanhe", "beipai", "zhanyan"],
+      "note": "本包 sanfang_positions() 的规则依据"
+    },
+    {
+      "rule_id": "DALIMIT-001",
+      "category": "大限",
+      "claim": "阳男阴女大限顺行，阴男阳女大限逆行；起限岁数由五行局决定",
+      "source": { "source": "quanshu", "chapter": "卷三·论大限" },
+      "confidence": "classic",
+      "schools_agree": ["sanhe", "beipai"],
+      "schools_disagree": ["zhanyan"],
+      "note": "起限岁数各派算法有异，本包采用 iztro 官方实现"
+    },
+    {
+      "rule_id": "FEIHUA-001",
+      "category": "飞星派",
+      "claim": "宫干四化：各宫天干依四化表飞星，禄入兄弟、权入子女、科入夫妻、忌入福德等，为飞星派核心",
+      "source": { "source": "feihua", "chapter": "宫干飞化" },
+      "confidence": "tradition",
+      "schools_agree": ["beipai"],
+      "schools_disagree": ["sanhe"],
+      "note": "飞星派独有技法，三合派不重宫干飞化；本包仅作结构化呈现，不代替流派判断"
+    },
+    {
+      "rule_id": "FEIHUA-002",
+      "category": "飞星派",
+      "claim": "来因宫为生年天干所在之宫，主一生重点与因果",
+      "source": { "source": "feihua", "chapter": "来因宫" },
+      "confidence": "tradition",
+      "schools_agree": ["beipai"],
+      "schools_disagree": ["sanhe"],
+      "note": "飞星派独有关键概念"
+    },
+    {
+      "rule_id": "FEIHUA-003",
+      "category": "飞星派",
+      "claim": "自化：化星落于本宫。向心自化（先有后无）、离心自化（先无后有）",
+      "source": { "source": "feihua", "chapter": "自化论" },
+      "confidence": "modern",
+      "schools_agree": ["beipai"],
+      "note": "现代飞星派发展出的细化理论，本包 self_mutagen 的判定依据"
+    },
+    {
+      "rule_id": "SHENGSHI-001",
+      "category": "神煞",
+      "claim": "十四主星各具性情：紫微帝座主领导、天机智慧善谋、太阳光明付出、武曲刚毅理财、天同温和福星、廉贞囚星双面、天府库星守成、太阴细腻内敛、贪狼多才善交际、巨门口才易是非、天相辅佐稳重、天梁荫庇有德、七杀果决开创、破军变革耗散",
+      "source": { "source": "quanshu", "chapter": "卷二·论诸星" },
+      "confidence": "classic",
+      "schools_agree": ["sanhe", "beipai", "zhanyan"],
+      "note": "传统解读知识库，本包尚未实现对应规则层"
+    },
+    {
+      "rule_id": "BRIGHT-001",
+      "category": "格局",
+      "claim": "星曜庙旺利陷：得地者为庙、旺为旺、不得地为陷。四化可改变原有亮度",
+      "source": { "source": "quanshu", "chapter": "卷二·论诸星亮度" },
+      "confidence": "classic",
+      "schools_agree": ["sanhe", "beipai"],
+      "note": "本包 chart.js 已输出 brightness 字段，但未实现亮度加权规则"
+    }
+  ],
+  "dispute_points": [
+    {
+      "topic": "子时换日",
+      "variants": [
+        { "school": "sanhe", "position": "23:00-24:00 归次日早子（日期进位）" },
+        { "school": "beipai", "position": "23:00-24:00 归当日早子（日期不进位）" }
+      ],
+      "resolution": "本包默认 early_zi（日期不进位），可通过 time_policy 切换；报告必须声明所用口径",
+      "note": "两派真实分歧，不可单方面裁决；本包做法是让差异可见"
+    },
+    {
+      "topic": "流年换日",
+      "variants": [
+        { "school": "sanhe", "position": "以农历正月初一为界" },
+        { "school": "beipai", "position": "以立春为界" }
+      ],
+      "resolution": "本包采用农历正月初一（lunar_new_year），口径写入 annual.boundary_rule",
+      "note": "立春实际在 2 月 3-5 日浮动，固定日期易生边界歧义"
+    }
+  ]
+}

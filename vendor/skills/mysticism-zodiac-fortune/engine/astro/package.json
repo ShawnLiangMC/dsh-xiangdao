@@ -1,0 +1,10 @@
+{
+  "name": "aistro-scripts",
+  "version": "0.1.2",
+  "type": "module",
+  "description": "Astrology ephemeris scripts for the C line (natal chart and transits)",
+  "dependencies": {
+    "circular-natal-horoscope-js": "1.1.0",
+    "dayjs": "^1.11.0"
+  }
+}

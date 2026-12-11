@@ -1,0 +1,60 @@
+{
+  "_meta": {
+    "purpose": "多语种术语表。葡语与西语为初稿，未经译审，一律标 draft_pending_review",
+    "version": "0.1.0",
+    "rule": "译名后保留中文原词，便于核对；基原存疑的香材标「基原待核」；不得翻译出疗效含义"
+  },
+  "labels": {
+    "zh": {"summary": "今日香意", "materials": "品种", "form": "方式", "tools": "器具", "flow": "流程", "traditional": "传统文化解读", "safety": "安全边界", "role": "位"},
+    "pt": {"summary": "Intenção de hoje", "materials": "Matérias", "form": "Forma", "tools": "Utensílios", "flow": "Procedimento", "traditional": "Leitura cultural tradicional", "safety": "Limites de segurança", "role": "papel"},
+    "es": {"summary": "Intención de hoy", "materials": "Materias", "form": "Forma", "tools": "Utensilios", "flow": "Procedimiento", "traditional": "Lectura cultural tradicional", "safety": "Límites de seguridad", "role": "papel"}
+  },
+  "roles": {
+    "pt": {"君": "soberano", "臣": "ministro", "佐": "adjuvante", "使": "enviado"},
+    "es": {"君": "soberano", "臣": "ministro", "佐": "adyuvante", "使": "enviado"}
+  },
+  "scenes": {
+    "pt": {"香席品鉴": "reunião de incenso", "书房日用": "uso diário no estudo", "卧室": "quarto", "厅堂与祭祀": "salão e oferenda", "随身佩戴": "uso pessoal", "礼赠": "oferta"},
+    "es": {"香席品鉴": "reunión de incienso", "书房日用": "uso diario en el estudio", "卧室": "dormitorio", "厅堂与祭祀": "salón y ofrenda", "随身佩戴": "uso personal", "礼赠": "obsequio"}
+  },
+  "forms": {
+    "pt": {"香席隔火熏": "apreciação com calor indireto", "线香": "vareta de incenso", "篆香": "incenso em selo", "盘香": "incenso em espiral", "香囊佩香": "saqueta perfumada", "香牌": "placa perfumada", "香膏": "bálsamo perfumado"},
+    "es": {"香席隔火熏": "apreciación con calor indirecto", "线香": "varilla de incienso", "篆香": "incienso en sello", "盘香": "incienso en espiral", "香囊佩香": "saquito perfumado", "香牌": "placa perfumada", "香膏": "bálsamo perfumado"}
+  },
+  "steps": {
+    "pt": {"备器": "preparar utensílios", "理灰": "nivelar a cinza", "置香": "colocar o incenso", "品鉴": "apreciar", "记录": "registar", "收席": "encerrar", "压篆": "prensar o selo", "点燃": "acender", "看护": "vigiar", "装填": "encher", "佩挂": "pendurar", "更换": "substituir", "佩戴": "usar", "养护": "cuidar", "收纳": "guardar", "取用": "retirar", "涂抹": "aplicar"},
+    "es": {"备器": "preparar utensilios", "理灰": "nivelar la ceniza", "置香": "colocar el incienso", "品鉴": "apreciar", "记录": "registrar", "收席": "cerrar", "压篆": "prensar el sello", "点燃": "encender", "看护": "vigilar", "装填": "llenar", "佩挂": "colgar", "更换": "sustituir", "佩戴": "usar", "养护": "cuidar", "收纳": "guardar", "取用": "retirar", "涂抹": "aplicar"}
+  },
+  "materials": {
+    "pt": {
+      "沉香": "madeira de ágar", "檀香": "sândalo", "降真香": "jacarandá (Dalbergia)", "丁香": "cravo-da-índia", "甘松": "nardo",
+      "乳香": "olíbano", "桂花": "osmanthus", "零陵香": "linglingxiang (manjericão, 基原待核)", "藿香": "huoxiang (Agastache, 基原待核)",
+      "茴香": "funcho", "辛夷": "botão de magnólia", "白芷": "angélica dahurica", "玄参": "escrofularia", "柏子仁": "semente de platycladus",
+      "甲香": "opérculo de caracol-marinho", "排草": "paicao (Lysimachia, 基原待核)", "炼蜜": "mel refinado", "榆皮面": "pó de casca de olmo",
+      "白芨": "bletilla", "麝香（人工）": "almíscar artificial", "苏合香": "estoraque", "安息香": "benjoim"
+    },
+    "es": {
+      "沉香": "madera de agar", "檀香": "sándalo", "降真香": "palisandro (Dalbergia)", "丁香": "clavo de olor", "甘松": "nardo",
+      "乳香": "olíbano", "桂花": "osmanthus", "零陵香": "linglingxiang (albahaca, 基原待核)", "藿香": "huoxiang (Agastache, 基原待核)",
+      "茴香": "hinojo", "辛夷": "capullo de magnolia", "白芷": "angélica dahurica", "玄参": "escrofularia", "柏子仁": "semilla de platycladus",
+      "甲香": "opérculo de caracol marino", "排草": "paicao (Lysimachia, 基原待核)", "炼蜜": "miel refinada", "榆皮面": "polvo de corteza de olmo",
+      "白芨": "bletilla", "麝香（人工）": "almizcle artificial", "苏合香": "estoraque", "安息香": "benjuí"
+    }
+  },
+  "disclaimers": {
+    "pt": {
+      "general": "Este plano é uma referência cultural e de uso de incenso chinês; não constitui advice médico, jurídico, de investimento ou de decisão de vida.",
+      "traditional": "A seguir, uma leitura cultural tradicional; não constitui previsão, eficácia ou promessa de resultado.",
+      "safety": "Mantenha ventilação ao usar incenso; gestantes, bebês e pessoas com sensibilidade respiratória devem consultar um médico."
+    },
+    "es": {
+      "general": "Este plan es una referencia cultural y de uso de incienso chino; no constituye consejo médico, jurídico, de inversión ni de decisión vital.",
+      "traditional": "A continuación, una lectura cultural tradicional; no constituye predicción, eficacia ni promesa de resultado.",
+      "safety": "Mantenga ventilación al usar incienso; gestantes, bebés y personas con sensibilidad respiratoria deben consultar a un médico."
+    }
+  },
+  "banned_words": {
+    "pt": ["calmar", "dormir melhor", "curar", "tratar", "esterilizar", "purificar o ar", "garantido", "com certeza", "infalível"],
+    "es": ["calmar", "dormir mejor", "curar", "tratar", "esterilizar", "purificar el aire", "garantizado", "con certeza", "infalible"]
+  }
+}

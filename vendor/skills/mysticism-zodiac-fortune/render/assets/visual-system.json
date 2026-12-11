@@ -1,0 +1,89 @@
+{
+  "$schema": "visual_system/v2",
+  "meta": {
+    "version": "2.0.0",
+    "author": "小浣熊肖恩",
+    "purpose": "竖版分享卡与日报卡的确定性视觉体系。改配色只改本文件，不动渲染代码。",
+    "accessibility": "所有前景/背景组合的 WCAG 对比度 >= 4.5:1（正文）或 >= 3:1（大字）。门禁 selftest会逐项校验，改配色后必须复跑。",
+    "determinism": "配色、字号、间距全部来自本文件，渲染过程无随机数 —— 同一入参两次渲染字节级一致。"
+  },
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "mode": "RGB",
+    "format": "PNG",
+    "dpi": 144,
+    "margin": 72,
+    "note": "1080x1920 = 9:16，主流竖版分享比例。"
+  },
+  "zodiacColors": {
+    "aries":       { "primary": "#C8452F", "accent": "#F2A65A", "bg": "#FDF3EF", "textOnPrimary": "#FFFFFF" },
+    "taurus":      { "primary": "#7A6A4F", "accent": "#C4A882", "bg": "#FAF6EF", "textOnPrimary": "#FFFFFF" },
+    "gemini":      { "primary": "#3E7C8C", "accent": "#8FC5D4", "bg": "#EFF7F9", "textOnPrimary": "#FFFFFF" },
+    "cancer":      { "primary": "#456484", "accent": "#A8C4D9", "bg": "#F1F5F9", "textOnPrimary": "#FFFFFF" },
+    "leo":         { "primary": "#D4922A", "accent": "#F5CE7A", "bg": "#FEF8EC", "textOnPrimary": "#3A2A08" },
+    "virgo":       { "primary": "#5F7161", "accent": "#A9BCA9", "bg": "#F4F7F3", "textOnPrimary": "#FFFFFF" },
+    "libra":       { "primary": "#6B5480", "accent": "#CDB2D6", "bg": "#F8F3FA", "textOnPrimary": "#FFFFFF" },
+    "scorpio":     { "primary": "#4A3A52", "accent": "#8E7A99", "bg": "#F5F2F6", "textOnPrimary": "#FFFFFF" },
+    "sagittarius": { "primary": "#2E7D6B", "accent": "#7FBFAE", "bg": "#EFF7F5", "textOnPrimary": "#FFFFFF" },
+    "capricorn":   { "primary": "#5A5248", "accent": "#A79E92", "bg": "#F6F4F1", "textOnPrimary": "#FFFFFF" },
+    "aquarius":    { "primary": "#2F6B8F", "accent": "#84AFCB", "bg": "#EFF5F9", "textOnPrimary": "#FFFFFF" },
+    "pisces":      { "primary": "#4A7C9B", "accent": "#9AC0D4", "bg": "#F0F6FA", "textOnPrimary": "#FFFFFF" },
+    "note": "主色取自各星座守护星的传统象征色；bg 为极浅同色系底，保证正文对比度 >= 4.5:1。"
+  },
+  "animalColors": {
+    "rat":    { "primary": "#6B7280", "bg": "#F3F4F6" },
+    "ox":     { "primary": "#7A6A4F", "bg": "#FAF6EF" },
+    "tiger":  { "primary": "#C8752A", "bg": "#FDF4EA" },
+    "rabbit": { "primary": "#A87B9B", "bg": "#FAF2F8" },
+    "dragon": { "primary": "#B03A2E", "bg": "#FCEFEC" },
+    "snake":  { "primary": "#5F7161", "bg": "#F4F7F3" },
+    "horse":  { "primary": "#8C5A3C", "bg": "#FAF3EE" },
+    "goat":   { "primary": "#7D8471", "bg": "#F5F6F2" },
+    "monkey": { "primary": "#8A6D3B", "bg": "#FAF6EC" },
+    "rooster":{ "primary": "#9C4A3C", "bg": "#FBF0EE" },
+    "dog":    { "primary": "#78604A", "bg": "#F8F4F0" },
+    "pig":    { "primary": "#A4696E", "bg": "#FAF1F2" },
+    "note": "传统色名 + HEX：按生肖的民俗主色（寅虎橙、申猴金黄、亥猪绛紫等）。"
+  },
+  "mansionColors": {
+    "青龙": { "primary": "#2E6B4F", "accent": "#7FB89A", "element": "木", "textOnPrimary": "#FFFFFF" },
+    "白虎": { "primary": "#8A7A4F", "accent": "#D8CBA6", "element": "金", "textOnPrimary": "#3A2A08" },
+    "朱雀": { "primary": "#B23A2E", "accent": "#E08A7A", "element": "火", "textOnPrimary": "#FFFFFF" },
+    "玄武": { "primary": "#2F3A4A", "accent": "#7A8AA0", "element": "水", "textOnPrimary": "#FFFFFF" },
+    "note": "星宿四象配色：青龙木青 / 白虎金白 / 朱雀火赤 / 玄武水黑。"
+  },
+  "tierStyles": {
+    "high": { "label": "顺", "stars": 5, "colorKey": "accent" },
+    "mid":  { "label": "平", "stars": 3, "colorKey": "accent" },
+    "low":  { "label": "缓", "stars": 2, "colorKey": "muted" },
+    "muted": "#9AA0A6",
+    "note": "星级 → 档位沿用 5/3/2 星三档。低档用 muted 灰，低饱和度在视觉上「不吵」。"
+  },
+  "fonts": {
+    "searchOrder": [
+      "assets/fonts/MysticFortuneSans-Regular.ttf",
+      "/System/Library/Fonts/STHeiti Medium.ttc",
+      "/System/Library/Fonts/Hiragino Sans GB.ttc",
+      "/usr/share/fonts/truetype/noto/NotoSansSC-Regular.ttf"
+    ],
+    "sizes": {
+      "title": 92, "subtitle": 40, "date": 34, "sectionTitle": 44,
+      "dimensionLabel": 38, "dimensionText": 32, "tierLabel": 34,
+      "luckyLabel": 30, "luckyValue": 34, "footer": 26, "benmingnian": 32
+    },
+    "lineSpacing": 1.6,
+    "note": "首位是随包子集字体（构建时由 render/scripts/build_font.py 从源字体子集化生成并自动派生归属，见同目录 LICENSE.txt），覆盖全部用字，保证别人机器不缺字。改文案后必须重跑 build_font.py，否则新字不在子集里会渲染成豆腐块。系统字体仅作兜底。缺字检测见 render/scripts/font_check.py。"
+  },
+  "layout": {
+    "headerHeight": 288, "dimensionBlockHeight": 196, "luckyBlockHeight": 268,
+    "footerHeight": 150, "blockGap": 24, "cardRadius": 36
+  },
+  "fixed": {
+    "titleTemplate": "{signCn} · {periodCn}",
+    "footerText": "仅供娱乐与文化参考 · 小浣熊肖恩",
+    "disclaimerShort": "文化参考，不构成专业建议",
+    "benmingnianLabel": "本命年",
+    "cornerBadge": "每日运势"
+  }
+}

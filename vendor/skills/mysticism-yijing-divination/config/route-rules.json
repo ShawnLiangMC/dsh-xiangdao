@@ -1,0 +1,503 @@
+{
+  "schema_version": "1.1",
+  "version": "3.2.0",
+  "note": "L1 路由规则表（router.py 的唯一数据源，P1-1 起）。七分域默认决策表 domain_plans、点名档对照层计划 named_plans、回执可见性 receipt_visibility、交付形态枚举 output_forms 四块均在本文件，router.py 只读不算；qa/route-cases.yaml 的用例与本表由 scripts/selftest_router.py 双向比对，改路由只改本文件。",
+  "single_source_note": "P1-1 决策：路由表与路由用例集共用一份事实源。router.py 不再持有 DOMAIN_PLANS / NAMED_PLANS 字面量，改为从本文件读取（本文件缺键时才回落到内置最小集）。因此「改路由」= 只改本文件；用例集若与本表不符，门禁第4 段判失败——这正是负向测试第9 条要证明的那条断言不是摆设。",
+  "enum_sync": {
+    "route_modes": [
+      "auto",
+      "named",
+      "forced_compare"
+    ],
+    "domains": [
+      "single_verdict",
+      "time_window",
+      "trend_deal",
+      "daily_fortune",
+      "deliberation",
+      "bazi",
+      "philosophical"
+    ],
+    "module_ids": [
+      "gua",
+      "liuyao",
+      "meihua",
+      "xiaoliuren",
+      "yi",
+      "cyber"
+    ],
+    "cast_methods": [
+      "coin",
+      "number",
+      "time",
+      "report",
+      "none"
+    ],
+    "output_forms": [
+      "markdown",
+      "html",
+      "share_card",
+      "docx"
+    ]
+  },
+  "output_forms": {
+    "note": "P2-3 交付形态枚举。output_form 只决定交付形态，与仲裁正交：route() 从不读 output_form 计算 arbitration_required（后者由 mode 与 domain 独立算出），arbitration_required 也不读 output_form——换形态不换仲裁。divine.py --form 可显式指定形态；未指定时取路由计划的 output_form（当前七分域与点名档计划均为 markdown）。三种可视化形态与 markdown 报告同源同一批信封（divine.py 的 build_report_payload），不重新起卦。",
+    "arbitration_independence": "硬约束：output_form 与 arbitration_required 是两个独立字段。任何把 output_form 当仲裁输入的实现都是缺陷——可视化不是仲裁的替代，也不是仲裁的开关。门禁 selftest_router.check_output_form_sync() 断言本表全部 output_form 取值在枚举内；divine.py 层断言两种形态下 arbitration_required 一致。",
+    "forms": {
+      "markdown": "六段式 markdown 报告（默认）。模板见 references/output-template.md",
+      "html": "单文件 HTML 可视化报告。模板 assets/report-template.html，渲染器 scripts/cyber_gen_report.py",
+      "share_card": "单屏分享卡（1080x1440 定尺）。模板 assets/share-card.html",
+      "docx": "真 OOXML 包（zipfile 手写五部件）。导出器 scripts/cyber_gen_docx.py；二进制产物须配 divine.py --out"
+    },
+    "cli": "python3 scripts/divine.py \"<占问句>\" --form {markdown|html|share_card|docx} [--out <路径>]"
+  },
+  "priority": [
+    "negative（负样本，不起卦）",
+    "forced_compare（强制对照）",
+    "clarify（显式灰区词，优先级高于点名：缺的是事项不是流派）",
+    "named（点名体系，仲裁照跑）",
+    "domain（七分域默认）",
+    "clarify（兜底不硬猜）"
+  ],
+  "domain_plans": {
+    "note": "七分域默认决策表。SKILL.md 正文决策表、qa/route-cases.yaml 的分域组用例、router.py 的 _auto() 三处逐项一致，由 selftest_router.check_plan_case_sync() 与包级总检第四段机器比对。",
+    "table": {
+      "single_verdict": {
+        "cast_method": "coin",
+        "modules": ["gua", "liuyao"],
+        "primary": "liuyao",
+        "speed_layer": false,
+        "output_form": "markdown"
+      },
+      "time_window": {
+        "cast_method": "coin",
+        "modules": ["gua", "liuyao"],
+        "primary": "liuyao",
+        "speed_layer": false,
+        "output_form": "markdown"
+      },
+      "trend_deal": {
+        "cast_method": "number",
+        "modules": ["gua", "meihua"],
+        "primary": "meihua",
+        "speed_layer": false,
+        "output_form": "markdown"
+      },
+      "daily_fortune": {
+        "cast_method": "number",
+        "modules": ["xiaoliuren"],
+        "primary": "xiaoliuren",
+        "speed_layer": true,
+        "output_form": "markdown"
+      },
+      "deliberation": {
+        "cast_method": "coin",
+        "modules": ["gua", "yi"],
+        "primary": "yi",
+        "speed_layer": false,
+        "output_form": "markdown"
+      },
+      "bazi": {
+        "cast_method": "none",
+        "modules": ["cyber"],
+        "primary": "cyber",
+        "speed_layer": false,
+        "output_form": "markdown"
+      },
+      "philosophical": {
+        "cast_method": "none",
+        "modules": ["yi"],
+        "primary": "yi",
+        "speed_layer": false,
+        "output_form": "markdown"
+      }
+    }
+  },
+  "named_plans": {
+    "note": "点名档各流派的对照层计划：点名谁作主判、还带哪些对照层、该流派的默认域与起卦法。未列出的流派走 default。",
+    "default": {
+      "compare": ["gua"],
+      "speed_layer": false,
+      "domain": "single_verdict",
+      "cast_method": "coin"
+    },
+    "table": {
+      "liuyao": {
+        "compare": ["gua"],
+        "speed_layer": false,
+        "domain": "single_verdict",
+        "cast_method": "coin"
+      },
+      "meihua": {
+        "compare": ["gua"],
+        "speed_layer": false,
+        "domain": "trend_deal",
+        "cast_method": "number"
+      },
+      "xiaoliuren": {
+        "compare": [],
+        "speed_layer": true,
+        "domain": "daily_fortune",
+        "cast_method": "number"
+      },
+      "yi": {
+        "compare": [],
+        "speed_layer": false,
+        "domain": "deliberation",
+        "cast_method": "coin"
+      },
+      "cyber": {
+        "compare": ["gua"],
+        "speed_layer": false,
+        "domain": "philosophical",
+        "cast_method": "report"
+      },
+      "gua": {
+        "compare": ["liuyao"],
+        "speed_layer": false,
+        "domain": "single_verdict",
+        "cast_method": "coin"
+      }
+    }
+  },
+  "receipt_visibility": {
+    "note": "P1-4 回执可见性开关。折叠与否不影响仲裁是否执行——arbitration_required 由route() 独立算出，不读本节。",
+    "default": "visible",
+    "tiers": {
+      "auto": {
+        "label": "A 静默",
+        "receipt_visible": true,
+        "behavior": "默认档。输出一行回执：起卦法 → 主判 → 对照项（未起项）。用户未点名流派，技能自选。"
+      },
+      "named": {
+        "label": "B 点名",
+        "receipt_visible": true,
+        "behavior": "用户点了某体系。回执写明按你点名的哪一派、对照层仅哪一层、哪些层本次未起。仲裁照跑。"
+      },
+      "forced_compare": {
+        "label": "C 强制对照",
+        "receipt_visible": true,
+        "behavior": "用户要跨流派分歧本身。回执列出全部参与流派，无省略。"
+      }
+    },
+    "cast_verbs": [
+      "起卦",
+      "摇卦",
+      "占一卦",
+      "算一卦",
+      "起一卦",
+      "测一卦",
+      "摇一卦"
+    ],
+    "fold_triggers": [
+      "别解释",
+      "过程省略",
+      "不用讲过程",
+      "直接给结论",
+      "跳过路由",
+      "别报过程",
+      "不用说流程"
+    ],
+    "conflict_policy": {
+      "rule": "折叠触发词必须是多字短语，且不得包含 cast_verbs 中的任何一个词，也不得是 named_keywords / clarify_keywords / forced_compare_keywords 任何词的子串。门禁 check_fold_trigger_conflicts() 逐条断言，违例判失败。",
+      "why": "Q17 待确认项的处置。冲突的真实风险是双向的：若「结论」这类两字词被当成折叠触发词，则凡句中出现「结论」就静默折叠；若折叠触发词里含起卦动词（如「不用说明起卦过程」），则用户明明要起卦却被判为折叠请求。因此本表只收「不碰起卦动词、长度 ≥ 3、指向过程说明本身」的短语。",
+      "rejected_examples": [
+        {
+          "phrase": "结论",
+          "reject_reason": "两字词过于宽泛，句中只要提到结论就折叠；且用户说「结论」时往往正是要结果，此时折叠等于把唯一要的东西也藏了。改用「直接给结论」这类带动作的短语。"
+        },
+        {
+          "phrase": "不用说明起卦过程",
+          "reject_reason": "含起卦动词「起卦」。用户既说了要起卦又要跳过过程时，本表用「过程省略」「别报过程」「不用说流程」覆盖，避免同一句里既像起卦请求又像折叠请求。"
+        },
+        {
+          "phrase": "流程",
+          "reject_reason": "两字词，会与「工作流程」「起卦流程」这类正常表述撞车。用户说「流程走完没有」时静默折叠是误伤。改用「不用说流程」这类带否定动作的短语。"
+        },
+        {
+          "phrase": "别解释卦",
+          "reject_reason": "含「卦」字且与 clarify_keywords「这卦」的前缀高度重叠，命中哪一档取决于子串长度，不可预期。"
+        }
+      ]
+    },
+    "no_effect_on_arbitration": "折叠只改 receipt 是否输出。route() 返回的 arbitration_required、modules、primary 三字段在折叠与不折叠两种输入下必须逐字相同——由 qa/route-cases.yaml 的 RC-V5 回归用例断言。"
+  },
+  "negative_keywords": [
+    "写周报",
+    "写总结",
+    "天气",
+    "气温",
+    "水电费",
+    "报销",
+    "报错",
+    "debug",
+    "单元测试",
+    "帮我改代码",
+    "审合同",
+    "翻译这段"
+  ],
+  "forced_compare_keywords": [
+    "对照",
+    "分别怎么判",
+    "各派",
+    "各流派",
+    "都不一样",
+    "分歧在哪",
+    "都算一遍",
+    "一起算"
+  ],
+  "clarify_keywords": [
+    "这卦",
+    "摇一卦看看",
+    "起一卦看看",
+    "算一卦看看",
+    "帮我起一卦"
+  ],
+  "named_keywords": {
+    "gua": [
+      "铜钱起卦",
+      "摇卦",
+      "摇一卦",
+      "金钱卦",
+      "起个卦"
+    ],
+    "liuyao": [
+      "六爻",
+      "纳甲",
+      "装卦",
+      "京房",
+      "用神",
+      "应期"
+    ],
+    "meihua": [
+      "梅花易数",
+      "梅花",
+      "体用生克",
+      "五步判级"
+    ],
+    "xiaoliuren": [
+      "小六壬",
+      "六壬",
+      "大安",
+      "留连",
+      "速喜",
+      "赤口",
+      "掌诀",
+      "报数起卦"
+    ],
+    "yi": [
+      "紫微",
+      "象辞",
+      "义理",
+      "卦辞爻辞"
+    ],
+    "cyber": [
+      "大衍之数",
+      "蓍草",
+      "赛博易经"
+    ]
+  },
+  "domain_keywords": {
+    "single_verdict": {
+      "label": "单一成败判定",
+      "keywords": [
+        "能不能通过",
+        "能不能过",
+        "能否通过",
+        "能不能拿",
+        "能不能成",
+        "成功吗",
+        "有没有戏",
+        "面试",
+        "投标",
+        "考试",
+        "录取",
+        "能不能拿到"
+      ],
+      "basis_fields": [
+        "result.shi",
+        "result.ying",
+        "result.yaos[]",
+        "result.month_branch"
+      ]
+    },
+    "time_window": {
+      "label": "时间窗口",
+      "keywords": [
+        "什么时候应验",
+        "什么时候有结果",
+        "多久",
+        "多快",
+        "何时",
+        "几时",
+        "应期",
+        "见分晓",
+        "应验",
+        "什么时候",
+        "何时能有结果"
+      ],
+      "basis_fields": [
+        "result.month_branch",
+        "result.day_ganzhi",
+        "result.xunkong"
+      ]
+    },
+    "trend_deal": {
+      "label": "趋势买卖/合作意向",
+      "keywords": [
+        "买卖",
+        "投资",
+        "这桩",
+        "该不该投",
+        "合作",
+        "意向",
+        "行情",
+        "谈判",
+        "股票",
+        "订单"
+      ],
+      "basis_fields": [
+        "result.ti_yong",
+        "result.relation",
+        "result.wangshuai"
+      ]
+    },
+    "daily_fortune": {
+      "label": "日常顺逆",
+      "keywords": [
+        "今天怎么样",
+        "今日",
+        "丢东西",
+        "丢了东西",
+        "东西丢了",
+        "找东西",
+        "东西在哪",
+        "哪个方向找",
+        "什么方向找",
+        "出门",
+        "见不见",
+        "明天"
+      ],
+      "basis_fields": [
+        "result.palaces[].gong",
+        "result.palaces[].jixiong"
+      ]
+    },
+    "deliberation": {
+      "label": "义理决策",
+      "keywords": [
+        "该不该做",
+        "要不要换",
+        "该不该换",
+        "两难",
+        "纠结",
+        "怎么选择",
+        "换工作",
+        "辞职",
+        "坚持还是",
+        "放弃还是",
+        "拿这个还是拿那个",
+        "跳槽",
+        "转行",
+        "换岗",
+        "离职",
+        "裸辞",
+        "要不要创业",
+        "该不该创业",
+        "读研",
+        "要不要考研",
+        "该不该考研",
+        "接不接",
+        "offer",
+        "买房",
+        "结婚",
+        "分手",
+        "去还是留",
+        "留还是走",
+        "二选一",
+        "选哪个",
+        "怎么选",
+        "取舍"
+      ],
+      "basis_fields": [
+        "judgment",
+        "daxiang",
+        "yaos[].text"
+      ]
+    },
+    "bazi": {
+      "label": "八字/命理/十神",
+      "keywords": [
+        "八字",
+        "生辰",
+        "出生年月日",
+        "四柱",
+        "十神",
+        "命盘",
+        "日主",
+        "用神命理"
+      ],
+      "basis_fields": [
+        "cyber.bazi.pillars",
+        "cyber.bazi.day_master"
+      ]
+    },
+    "philosophical": {
+      "label": "哲思与自我反思",
+      "keywords": [
+        "想不明白",
+        "人生",
+        "意义",
+        "反思",
+        "困惑",
+        "迷茫",
+        "自我",
+        "怎么活"
+      ],
+      "basis_fields": []
+    }
+  },
+  "named_domain_refine": {
+    "note": "点名档内部的分域细化：同一模块在不同细化词下落到不同分域。未命中细化词时用 named_domain_default。",
+    "cyber": {
+      "default": "philosophical",
+      "refine": {
+        "bazi": [
+          "八字",
+          "四柱",
+          "十神",
+          "命盘",
+          "排盘",
+          "日主",
+          "生辰",
+          "出生年月日"
+        ]
+      }
+    },
+    "yi": {
+      "default": "deliberation",
+      "refine": {
+        "philosophical": [
+          "想不明白",
+          "人生",
+          "意义",
+          "反思",
+          "困惑",
+          "迷茫",
+          "自我",
+          "怎么活"
+        ]
+      }
+    }
+  },
+  "domain_tie_break": [
+    "bazi",
+    "philosophical",
+    "daily_fortune",
+    "time_window",
+    "trend_deal",
+    "deliberation",
+    "single_verdict"
+  ],
+  "domain_tie_break_note": "同分时的裁决顺序（靠前者胜出）。设计依据：一次占问常同时命中两域（如「能不能拿，什么时候应验」同中single_verdict 与 time_window），此时更具体的窄域应胜出——bazi 与 philosophical 是独立能力（排盘/对话），daily_fortune 与 time_window 都要求时间窗口但前者限定日常速断，single_verdict 最宽故排在最后。裁决顺序固定，保证决策可复现。"
+}

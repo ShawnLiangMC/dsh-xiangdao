@@ -1,0 +1,154 @@
+{
+  "skill": "mysticism-yijing-divination",
+  "display_name": "易经起卦",
+  "version": "3.2.0",
+  "author": "小浣熊肖恩",
+  "license": "MIT-0",
+  "category": "传统文化",
+  "subcategory": "术数占卜",
+  "type": "单一技能专家路由包",
+  "entry": "scripts/divine.py",
+  "route_entry": "scripts/router.py",
+  "package": "mysticism-yijing-divination",
+  "package_role": "单一技能外壳 + 内建路由层（L1）+ 六个内部模块（L2）+ 内置仲裁与六段式（L3）",
+  "previous_version": {
+    "version": "2.2.1",
+    "form": "专家包（6 个可独立安装子技能）",
+    "note": "v3 为形态 breaking change：六个子技能下线为独立包，能力零裁剪降级为内部模块；v2 目录保留为回滚位"
+  },
+  "runtime": {
+    "python": ">=3.8",
+    "dependencies": [],
+    "offline": true,
+    "network": false
+  },
+  "layout": {
+    "form": "扁平两层",
+    "max_depth": 1,
+    "module_dirs": false,
+    "note": "包根即 skill root；平台目录门禁上限为深度 1，故不设 skills/ 或 modules/ 目录；模块归属由文件名前缀与 config/module-registry.json 表达"
+  },
+  "layers": {
+    "L0": "根级 SKILL.md frontmatter：六家触发词并集，宿主唯一选中依据",
+    "L1": "scripts/router.py：纯函数选路器，只选路不产结论；scripts/divine.py：单一入口 CLI（P1-2），调度六个引擎并拼装六段式，不改引擎行为与参数",
+    "L2": "scripts/<前缀>_*.py：六个内部模块，只算不议，各出JSON 信封",
+    "L3": "references/：三层权重 + 裁定四步 + 六段式 + 断语 + 分域 + 外应 + 措辞门禁"
+  },
+  "data": {
+    "hexagrams_full": "references/hexagrams-full.json",
+    "copies": 1,
+    "schema_version": "1.0",
+    "text_count": "448+2（64 卦辞 + 384 爻辞 + 用九/用六）",
+    "md5_baseline": "ba9f87583626aa713e61466af6e872d6",
+    "note": "v3 单副本不变量：全包 hexagrams-full.json 命中数必须 == 1，由 selftest_all.py 第五段守护；数据内容与 v2.2.1 四份副本逐字节一致，未作任何改动"
+  },
+  "modules": [
+    {
+      "id": "gua",
+      "v2_slug": "gua",
+      "display_name": "易经起卦解卦",
+      "role": "主驱动起卦层",
+      "entry": "scripts/gua_qi_gua.py",
+      "selftest": "scripts/selftest_gua.py",
+      "config": "config/module-registry.json"
+    },
+    {
+      "id": "liuyao",
+      "v2_slug": "liuyao-yijing",
+      "display_name": "周易六爻纳甲占",
+      "role": "六爻纳甲深断层",
+      "entry": "scripts/liuyao_cast_liuyao.py",
+      "selftest": "scripts/selftest_liuyao.py",
+      "config": "config/module-registry.json"
+    },
+    {
+      "id": "meihua",
+      "v2_slug": "meihua-yishu-divination",
+      "display_name": "梅花易数排盘断卦",
+      "role": "梅花体用深断层",
+      "entry": "scripts/meihua_meihua.py",
+      "selftest": "scripts/selftest_meihua.py",
+      "config": "config/module-registry.json"
+    },
+    {
+      "id": "xiaoliuren",
+      "v2_slug": "xiaoliuren",
+      "display_name": "道传小六壬占断",
+      "role": "日常速断层",
+      "entry": "scripts/xiaoliuren_xiaoliuren.py",
+      "selftest": "scripts/selftest_xiaoliuren.py",
+      "config": "config/module-registry.json"
+    },
+    {
+      "id": "yi",
+      "v2_slug": "yi",
+      "display_name": "周易智慧占断",
+      "role": "卦辞义理参考层",
+      "entry": "scripts/yi_divination.py",
+      "selftest": "scripts/selftest_yi.py",
+      "config": "config/module-registry.json"
+    },
+    {
+      "id": "cyber",
+      "v2_slug": "cyber-iching-master",
+      "display_name": "赛博易经（融合层）",
+      "role": "汇总融合与可视化承载层",
+      "entry": "scripts/cyber_core.py",
+      "selftest": "scripts/selftest_cyber.py",
+      "config": "config/module-registry.json"
+    }
+  ],
+  "compatibility": {
+    "engine_cli": "五个引擎的 CLI 参数与输出结构与 v2.2.1 逐字一致，只改脚本文件名（加模块前缀）不改参数名与信封字段",
+    "engine_version": "2.0.0（算法未改，全部不动）",
+    "schema_version": "1.0（信封结构未变，不动）",
+    "data_md5": "ba9f87583626aa713e61466af6e872d6（与 v2.2.1 一致）",
+    "v2_rollback": "mysticism-yijing-divination-v2 目录未改动，作为回滚位保留"
+  },
+  "arbitration": {
+    "tiers": [
+      "主判层（六爻用神旺衰生克 / 梅花体用生克与五步判级终级）",
+      "参考层（卦辞爻辞 / 六神神煞 / 生肖属相 / 外应）",
+      "速断层（小六壬六宫）"
+    ],
+    "steps": [
+      "比更新：限定条件更具体者为主",
+      "比事项：两判并列并按所问事项权重裁定",
+      "给不确定：当前最优 + 不确定度 + 理由",
+      "拒绝迎合：重新核查不改结论"
+    ],
+    "tableHeader": [
+      "流派",
+      "结论",
+      "依据（脚本字段）",
+      "权重层级",
+      "采纳与否",
+      "理由"
+    ],
+    "rulesDoc": "references/arbitration.md",
+    "outputTemplateDoc": "references/output-template.md",
+    "named_mode_note": "点名体系不关闭仲裁：mode == named 时 arbitration_required 恒为 True，未参与层在对照表如实填「本次未起」"
+  },
+  "selfcheck": {
+    "package_level": "scripts/selftest_all.py（七段）",
+    "router_level": "scripts/selftest_router.py（32 条路由用例 + 9 项附加校验）",
+    "trigger_level": "scripts/selftest_trigger.py（18 条两段判定 + 7 项断言）",
+    "module_level": [
+      "scripts/selftest_gua.py",
+      "scripts/selftest_liuyao.py",
+      "scripts/selftest_meihua.py",
+      "scripts/selftest_xiaoliuren.py",
+      "scripts/selftest_yi.py",
+      "scripts/selftest_cyber.py"
+    ],
+    "pytest": "tests/",
+    "data": "scripts/verify_data.py（C1 至 C6）"
+  },
+  "qa": {
+    "trigger_cases": "qa/trigger-cases.yaml",
+    "route_cases": "qa/route-cases.yaml",
+    "clarification_scripts": "references/clarification-scripts.md",
+    "migration_guide": "references/migration.md"
+  },
+  "updated": "2026-10-15"
+}

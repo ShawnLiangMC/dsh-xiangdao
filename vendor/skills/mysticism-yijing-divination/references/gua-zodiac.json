@@ -1,0 +1,825 @@
+{
+ "meta": {
+  "schema_version": "1.0",
+  "data_version": "2.2.0",
+  "generated_by": "小浣熊肖恩",
+  "license": "MIT-0",
+  "source": "公开古典规则（地支、生肖、五行、六合六冲、三合三会、六害、三刑、方位、时辰），逐条手工核定后由构造脚本生成",
+  "convention": {
+   "branch_order": "子丑寅卯辰巳午未申酉戌亥，自 1 至 12 编号",
+   "binary_note": "本文件不含爻位二进制，爻位约定见 hexagrams-full.json",
+   "hour_range": "公历 24 小时制，起点为该时辰开始时刻，子时跨日（23:00 至次日 01:00）"
+  },
+  "priority": [
+   "六合与三合优先于普通五行生克：命中六合或三合者，先论合与局，不按相克直断",
+   "三合局重于五行：同为三合局成员时先论局气，再论五行",
+   "三会为方局，用于定方位与大势，力度轻于三合",
+   "六冲最重，其次六害，再次三刑；自刑力度最轻",
+   "五行生克只在本表未命中合、冲、害、刑时作为兜底口径"
+  ],
+  "notes": [
+   "五行字段 wuxing 取生肖五行通行口径（子水丑土寅木卯木辰土巳火午火未土申金酉金戌土亥水）",
+   "丑与未在四墓（辰戌丑未属土）与方局（亥子丑会北方水、巳午未会南方火）中兼属，故另设 wuxing_hui 字段给出三会方局口径；wuxing 与 wuxing_hui 冲突时以合、局、会的关系名为准",
+   "三合局的局五行取自天干十长生水木火金四库（申子辰水、亥卯未木、寅午戌火、巳酉丑金），与 wuxing 字段是两套口径，不可混用",
+   "三刑分两类：寅巳申无恩之刑、丑戌未恃势之刑、子卯无礼之刑为互刑；辰午酉亥为自刑",
+   "数据为公开古典规则的关系表，不含任何第三方文件的数据表",
+   "本文件不存年份映射。年份换算所需农历正月初一见 references/spring-festival.json（1900 至 2100 共 201 条查表），由 zodiac.py 读取；表外年份退回天文近似并标注为近似值"
+  ]
+ },
+ "twelve": [
+  {
+   "order": 1,
+   "branch": "子",
+   "zodiac": "鼠",
+   "wuxing": "水",
+   "wuxing_hui": "北方水",
+   "direction": "正北",
+   "hour_start": "23:00",
+   "hour_end": "01:00",
+   "hour_range": "23:00-01:00",
+   "liuhe": [
+    "丑"
+   ],
+   "liuchong": [
+    "午"
+   ],
+   "sanhe": [
+    "申",
+    "辰"
+   ],
+   "sanhe_group": "申子辰合水局",
+   "sanhe_element": "水",
+   "sanhui": [
+    "亥",
+    "丑"
+   ],
+   "sanhui_group": "亥子丑会北方水",
+   "sanhui_element": "水",
+   "liuhai": [
+    "未"
+   ],
+   "xing": [
+    "卯"
+   ],
+   "xing_kind": "无礼之刑",
+   "xing_group": "子卯无礼之刑",
+   "xing_note": "礼节相伤，多主关系上的失礼与口舌"
+  },
+  {
+   "order": 2,
+   "branch": "丑",
+   "zodiac": "牛",
+   "wuxing": "土",
+   "wuxing_hui": "北方水",
+   "direction": "东北偏北",
+   "hour_start": "01:00",
+   "hour_end": "03:00",
+   "hour_range": "01:00-03:00",
+   "liuhe": [
+    "子"
+   ],
+   "liuchong": [
+    "未"
+   ],
+   "sanhe": [
+    "巳",
+    "酉"
+   ],
+   "sanhe_group": "巳酉丑合金局",
+   "sanhe_element": "金",
+   "sanhui": [
+    "亥",
+    "子"
+   ],
+   "sanhui_group": "亥子丑会北方水",
+   "sanhui_element": "水",
+   "liuhai": [
+    "午"
+   ],
+   "xing": [
+    "戌",
+    "未"
+   ],
+   "xing_kind": "恃势之刑",
+   "xing_group": "丑戌未恃势之刑",
+   "xing_note": "恃势而争，多主纠缠与内耗"
+  },
+  {
+   "order": 3,
+   "branch": "寅",
+   "zodiac": "虎",
+   "wuxing": "木",
+   "wuxing_hui": "东方木",
+   "direction": "东北偏东",
+   "hour_start": "03:00",
+   "hour_end": "05:00",
+   "hour_range": "03:00-05:00",
+   "liuhe": [
+    "亥"
+   ],
+   "liuchong": [
+    "申"
+   ],
+   "sanhe": [
+    "午",
+    "戌"
+   ],
+   "sanhe_group": "寅午戌合火局",
+   "sanhe_element": "火",
+   "sanhui": [
+    "卯",
+    "辰"
+   ],
+   "sanhui_group": "寅卯辰会东方木",
+   "sanhui_element": "木",
+   "liuhai": [
+    "巳"
+   ],
+   "xing": [
+    "巳",
+    "申"
+   ],
+   "xing_kind": "无恩之刑",
+   "xing_group": "寅巳申无恩之刑",
+   "xing_note": "三刑相恃，恩中生怨，多主反复与暗耗"
+  },
+  {
+   "order": 4,
+   "branch": "卯",
+   "zodiac": "兔",
+   "wuxing": "木",
+   "wuxing_hui": "东方木",
+   "direction": "正东",
+   "hour_start": "05:00",
+   "hour_end": "07:00",
+   "hour_range": "05:00-07:00",
+   "liuhe": [
+    "戌"
+   ],
+   "liuchong": [
+    "酉"
+   ],
+   "sanhe": [
+    "亥",
+    "未"
+   ],
+   "sanhe_group": "亥卯未合木局",
+   "sanhe_element": "木",
+   "sanhui": [
+    "寅",
+    "辰"
+   ],
+   "sanhui_group": "寅卯辰会东方木",
+   "sanhui_element": "木",
+   "liuhai": [
+    "辰"
+   ],
+   "xing": [
+    "子"
+   ],
+   "xing_kind": "无礼之刑",
+   "xing_group": "子卯无礼之刑",
+   "xing_note": "礼节相伤，多主关系上的失礼与口舌"
+  },
+  {
+   "order": 5,
+   "branch": "辰",
+   "zodiac": "龙",
+   "wuxing": "土",
+   "wuxing_hui": "东方木",
+   "direction": "东南偏东",
+   "hour_start": "07:00",
+   "hour_end": "09:00",
+   "hour_range": "07:00-09:00",
+   "liuhe": [
+    "酉"
+   ],
+   "liuchong": [
+    "戌"
+   ],
+   "sanhe": [
+    "申",
+    "子"
+   ],
+   "sanhe_group": "申子辰合水局",
+   "sanhe_element": "水",
+   "sanhui": [
+    "寅",
+    "卯"
+   ],
+   "sanhui_group": "寅卯辰会东方木",
+   "sanhui_element": "木",
+   "liuhai": [
+    "卯"
+   ],
+   "xing": [
+    "辰"
+   ],
+   "xing_kind": "自刑",
+   "xing_group": "辰辰自刑",
+   "xing_note": "自刑主自扰，多主自我消耗"
+  },
+  {
+   "order": 6,
+   "branch": "巳",
+   "zodiac": "蛇",
+   "wuxing": "火",
+   "wuxing_hui": "南方火",
+   "direction": "东南偏南",
+   "hour_start": "09:00",
+   "hour_end": "11:00",
+   "hour_range": "09:00-11:00",
+   "liuhe": [
+    "申"
+   ],
+   "liuchong": [
+    "亥"
+   ],
+   "sanhe": [
+    "酉",
+    "丑"
+   ],
+   "sanhe_group": "巳酉丑合金局",
+   "sanhe_element": "金",
+   "sanhui": [
+    "午",
+    "未"
+   ],
+   "sanhui_group": "巳午未会南方火",
+   "sanhui_element": "火",
+   "liuhai": [
+    "寅"
+   ],
+   "xing": [
+    "寅",
+    "申"
+   ],
+   "xing_kind": "无恩之刑",
+   "xing_group": "寅巳申无恩之刑",
+   "xing_note": "三刑相恃，恩中生怨，多主反复与暗耗"
+  },
+  {
+   "order": 7,
+   "branch": "午",
+   "zodiac": "马",
+   "wuxing": "火",
+   "wuxing_hui": "南方火",
+   "direction": "正南",
+   "hour_start": "11:00",
+   "hour_end": "13:00",
+   "hour_range": "11:00-13:00",
+   "liuhe": [
+    "未"
+   ],
+   "liuchong": [
+    "子"
+   ],
+   "sanhe": [
+    "寅",
+    "戌"
+   ],
+   "sanhe_group": "寅午戌合火局",
+   "sanhe_element": "火",
+   "sanhui": [
+    "巳",
+    "未"
+   ],
+   "sanhui_group": "巳午未会南方火",
+   "sanhui_element": "火",
+   "liuhai": [
+    "丑"
+   ],
+   "xing": [
+    "午"
+   ],
+   "xing_kind": "自刑",
+   "xing_group": "午午自刑",
+   "xing_note": "自刑主自扰，多主自我消耗"
+  },
+  {
+   "order": 8,
+   "branch": "未",
+   "zodiac": "羊",
+   "wuxing": "土",
+   "wuxing_hui": "南方火",
+   "direction": "西南偏南",
+   "hour_start": "13:00",
+   "hour_end": "15:00",
+   "hour_range": "13:00-15:00",
+   "liuhe": [
+    "午"
+   ],
+   "liuchong": [
+    "丑"
+   ],
+   "sanhe": [
+    "亥",
+    "卯"
+   ],
+   "sanhe_group": "亥卯未合木局",
+   "sanhe_element": "木",
+   "sanhui": [
+    "巳",
+    "午"
+   ],
+   "sanhui_group": "巳午未会南方火",
+   "sanhui_element": "火",
+   "liuhai": [
+    "子"
+   ],
+   "xing": [
+    "丑",
+    "戌"
+   ],
+   "xing_kind": "恃势之刑",
+   "xing_group": "丑戌未恃势之刑",
+   "xing_note": "恃势而争，多主纠缠与内耗"
+  },
+  {
+   "order": 9,
+   "branch": "申",
+   "zodiac": "猴",
+   "wuxing": "金",
+   "wuxing_hui": "西方金",
+   "direction": "西南偏西",
+   "hour_start": "15:00",
+   "hour_end": "17:00",
+   "hour_range": "15:00-17:00",
+   "liuhe": [
+    "巳"
+   ],
+   "liuchong": [
+    "寅"
+   ],
+   "sanhe": [
+    "子",
+    "辰"
+   ],
+   "sanhe_group": "申子辰合水局",
+   "sanhe_element": "水",
+   "sanhui": [
+    "酉",
+    "戌"
+   ],
+   "sanhui_group": "申酉戌会西方金",
+   "sanhui_element": "金",
+   "liuhai": [
+    "亥"
+   ],
+   "xing": [
+    "寅",
+    "巳"
+   ],
+   "xing_kind": "无恩之刑",
+   "xing_group": "寅巳申无恩之刑",
+   "xing_note": "三刑相恃，恩中生怨，多主反复与暗耗"
+  },
+  {
+   "order": 10,
+   "branch": "酉",
+   "zodiac": "鸡",
+   "wuxing": "金",
+   "wuxing_hui": "西方金",
+   "direction": "正西",
+   "hour_start": "17:00",
+   "hour_end": "19:00",
+   "hour_range": "17:00-19:00",
+   "liuhe": [
+    "辰"
+   ],
+   "liuchong": [
+    "卯"
+   ],
+   "sanhe": [
+    "巳",
+    "丑"
+   ],
+   "sanhe_group": "巳酉丑合金局",
+   "sanhe_element": "金",
+   "sanhui": [
+    "申",
+    "戌"
+   ],
+   "sanhui_group": "申酉戌会西方金",
+   "sanhui_element": "金",
+   "liuhai": [
+    "戌"
+   ],
+   "xing": [
+    "酉"
+   ],
+   "xing_kind": "自刑",
+   "xing_group": "酉酉自刑",
+   "xing_note": "自刑主自扰，多主自我消耗"
+  },
+  {
+   "order": 11,
+   "branch": "戌",
+   "zodiac": "狗",
+   "wuxing": "土",
+   "wuxing_hui": "西方金",
+   "direction": "西北偏西",
+   "hour_start": "19:00",
+   "hour_end": "21:00",
+   "hour_range": "19:00-21:00",
+   "liuhe": [
+    "卯"
+   ],
+   "liuchong": [
+    "辰"
+   ],
+   "sanhe": [
+    "寅",
+    "午"
+   ],
+   "sanhe_group": "寅午戌合火局",
+   "sanhe_element": "火",
+   "sanhui": [
+    "申",
+    "酉"
+   ],
+   "sanhui_group": "申酉戌会西方金",
+   "sanhui_element": "金",
+   "liuhai": [
+    "酉"
+   ],
+   "xing": [
+    "丑",
+    "未"
+   ],
+   "xing_kind": "恃势之刑",
+   "xing_group": "丑戌未恃势之刑",
+   "xing_note": "恃势而争，多主纠缠与内耗"
+  },
+  {
+   "order": 12,
+   "branch": "亥",
+   "zodiac": "猪",
+   "wuxing": "水",
+   "wuxing_hui": "北方水",
+   "direction": "西北偏北",
+   "hour_start": "21:00",
+   "hour_end": "23:00",
+   "hour_range": "21:00-23:00",
+   "liuhe": [
+    "寅"
+   ],
+   "liuchong": [
+    "巳"
+   ],
+   "sanhe": [
+    "卯",
+    "未"
+   ],
+   "sanhe_group": "亥卯未合木局",
+   "sanhe_element": "木",
+   "sanhui": [
+    "子",
+    "丑"
+   ],
+   "sanhui_group": "亥子丑会北方水",
+   "sanhui_element": "水",
+   "liuhai": [
+    "申"
+   ],
+   "xing": [
+    "亥"
+   ],
+   "xing_kind": "自刑",
+   "xing_group": "亥亥自刑",
+   "xing_note": "自刑主自扰，多主自我消耗"
+  }
+ ],
+ "relations": {
+  "liuhe": [
+   {
+    "branches": [
+     "子",
+     "丑"
+    ],
+    "name": "子丑六合"
+   },
+   {
+    "branches": [
+     "寅",
+     "亥"
+    ],
+    "name": "寅亥六合"
+   },
+   {
+    "branches": [
+     "卯",
+     "戌"
+    ],
+    "name": "卯戌六合"
+   },
+   {
+    "branches": [
+     "辰",
+     "酉"
+    ],
+    "name": "辰酉六合"
+   },
+   {
+    "branches": [
+     "巳",
+     "申"
+    ],
+    "name": "巳申六合"
+   },
+   {
+    "branches": [
+     "午",
+     "未"
+    ],
+    "name": "午未六合"
+   }
+  ],
+  "liuchong": [
+   {
+    "branches": [
+     "子",
+     "午"
+    ],
+    "name": "子午相冲"
+   },
+   {
+    "branches": [
+     "丑",
+     "未"
+    ],
+    "name": "丑未相冲"
+   },
+   {
+    "branches": [
+     "寅",
+     "申"
+    ],
+    "name": "寅申相冲"
+   },
+   {
+    "branches": [
+     "卯",
+     "酉"
+    ],
+    "name": "卯酉相冲"
+   },
+   {
+    "branches": [
+     "辰",
+     "戌"
+    ],
+    "name": "辰戌相冲"
+   },
+   {
+    "branches": [
+     "巳",
+     "亥"
+    ],
+    "name": "巳亥相冲"
+   }
+  ],
+  "liuhai": [
+   {
+    "branches": [
+     "子",
+     "未"
+    ],
+    "name": "子未相害"
+   },
+   {
+    "branches": [
+     "丑",
+     "午"
+    ],
+    "name": "丑午相害"
+   },
+   {
+    "branches": [
+     "寅",
+     "巳"
+    ],
+    "name": "寅巳相害"
+   },
+   {
+    "branches": [
+     "卯",
+     "辰"
+    ],
+    "name": "卯辰相害"
+   },
+   {
+    "branches": [
+     "申",
+     "亥"
+    ],
+    "name": "申亥相害"
+   },
+   {
+    "branches": [
+     "酉",
+     "戌"
+    ],
+    "name": "酉戌相害"
+   }
+  ],
+  "sanhe": [
+   {
+    "branches": [
+     "申",
+     "子",
+     "辰"
+    ],
+    "element": "水",
+    "name": "申子辰合水局"
+   },
+   {
+    "branches": [
+     "亥",
+     "卯",
+     "未"
+    ],
+    "element": "木",
+    "name": "亥卯未合木局"
+   },
+   {
+    "branches": [
+     "寅",
+     "午",
+     "戌"
+    ],
+    "element": "火",
+    "name": "寅午戌合火局"
+   },
+   {
+    "branches": [
+     "巳",
+     "酉",
+     "丑"
+    ],
+    "element": "金",
+    "name": "巳酉丑合金局"
+   }
+  ],
+  "sanhui": [
+   {
+    "branches": [
+     "寅",
+     "卯",
+     "辰"
+    ],
+    "element": "木",
+    "direction": "东方",
+    "name": "寅卯辰会东方木"
+   },
+   {
+    "branches": [
+     "巳",
+     "午",
+     "未"
+    ],
+    "element": "火",
+    "direction": "南方",
+    "name": "巳午未会南方火"
+   },
+   {
+    "branches": [
+     "申",
+     "酉",
+     "戌"
+    ],
+    "element": "金",
+    "direction": "西方",
+    "name": "申酉戌会西方金"
+   },
+   {
+    "branches": [
+     "亥",
+     "子",
+     "丑"
+    ],
+    "element": "水",
+    "direction": "北方",
+    "name": "亥子丑会北方水"
+   }
+  ],
+  "xing": [
+   {
+    "branches": [
+     "寅",
+     "巳",
+     "申"
+    ],
+    "kind": "无恩之刑",
+    "pair": false,
+    "name": "寅巳申无恩之刑",
+    "note": "三刑相恃，恩中生怨，多主反复与暗耗"
+   },
+   {
+    "branches": [
+     "丑",
+     "戌",
+     "未"
+    ],
+    "kind": "恃势之刑",
+    "pair": false,
+    "name": "丑戌未恃势之刑",
+    "note": "恃势而争，多主纠缠与内耗"
+   },
+   {
+    "branches": [
+     "子",
+     "卯"
+    ],
+    "kind": "无礼之刑",
+    "pair": true,
+    "name": "子卯无礼之刑",
+    "note": "礼节相伤，多主关系上的失礼与口舌"
+   },
+   {
+    "branches": [
+     "辰"
+    ],
+    "kind": "自刑",
+    "pair": false,
+    "name": "辰辰自刑",
+    "note": "自刑主自扰，多主自我消耗"
+   },
+   {
+    "branches": [
+     "午"
+    ],
+    "kind": "自刑",
+    "pair": false,
+    "name": "午午自刑",
+    "note": "自刑主自扰，多主自我消耗"
+   },
+   {
+    "branches": [
+     "酉"
+    ],
+    "kind": "自刑",
+    "pair": false,
+    "name": "酉酉自刑",
+    "note": "自刑主自扰，多主自我消耗"
+   },
+   {
+    "branches": [
+     "亥"
+    ],
+    "kind": "自刑",
+    "pair": false,
+    "name": "亥亥自刑",
+    "note": "自刑主自扰，多主自我消耗"
+   }
+  ]
+ },
+ "wuxing": {
+  "order": [
+   "木",
+   "火",
+   "土",
+   "金",
+   "水"
+  ],
+  "sheng_map": {
+   "木": "火",
+   "火": "土",
+   "土": "金",
+   "金": "水",
+   "水": "木"
+  },
+  "ke_map": {
+   "木": "土",
+   "土": "水",
+   "水": "火",
+   "火": "金",
+   "金": "木"
+  },
+  "group": {
+   "木": [
+    "寅",
+    "卯"
+   ],
+   "火": [
+    "巳",
+    "午"
+   ],
+   "土": [
+    "辰",
+    "戌",
+    "丑",
+    "未"
+   ],
+   "金": [
+    "申",
+    "酉"
+   ],
+   "水": [
+    "子",
+    "亥"
+   ]
+  },
+  "note": "五行生克链：木生火、火生土、土生金、金生水、水生木；木克土、土克水、水克火、火克金、金克木"
+ }
+}

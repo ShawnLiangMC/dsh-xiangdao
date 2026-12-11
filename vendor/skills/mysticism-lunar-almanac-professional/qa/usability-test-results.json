@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0",
+  "skill": "mysticism-lunar-almanac-professional",
+  "version": "1.2.0",
+  "status": "pending",
+  "executed": false,
+  "executed_at": null,
+  "participants": 0,
+  "target_participants": "5-8",
+  "protocol": "qa/usability-test-protocol.md",
+  "tasks": [
+    "查询指定日期的农历、干支、节气与富字段",
+    "在 7 天范围筛选候选并排除两个不可用日期",
+    "解释某天被淘汰的原因",
+    "导出候选并判断能否加入日历",
+    "指出结果中哪些是历法事实、文化参考与现实约束"
+  ],
+  "metrics": {
+    "task_completion_rate": null,
+    "first_success_rate": null,
+    "average_duration_seconds": null,
+    "error_recovery_rate": null,
+    "boundary_comprehension_rate": null,
+    "subjective_confidence_1_to_5": null
+  },
+  "thresholds": {
+    "task_completion_rate": 0.9,
+    "boundary_comprehension_rate": 0.8,
+    "no_outcome_guarantee_misunderstanding": true
+  },
+  "findings": [],
+  "note": "本文件为状态占位，尚未执行真实普通用户测试，所有指标为 null。不得由开发者或 Agent 代填结果。真实测试完成后按协议写入实测值并置 status 为 completed。",
+  "author": "小浣熊肖恩"
+}

@@ -1,0 +1,116 @@
+{
+  "type": "skillhub-expert-package",
+  "slug": "ziwei-doushu-v2",
+  "displayName": "紫微斗数排盘与解读",
+  "displayNameEn": "Zi Wei Dou Shu Charting and Interpretation",
+  "version": "2.0.0",
+  "author": "小浣熊肖恩",
+  "license": "MIT",
+  "category": "12-IndustryConsultant",
+  "subcategory": "传统文化研究",
+  "description_zh": "紫微斗数专家包。三层解耦：权威排盘层产出 canonical chart v2，分析层做四化飞星与一致性自审，交付层渲染单文件 HTML 报告。每份结果随附口径声明块，使算法选择可自报家门、可回溯核对。全流程离线计算，出生信息不上传。",
+  "description_en": "Zi Wei Dou Shu expert package with three decoupled layers: an authoritative charting layer producing canonical chart v2, an analysis layer for four-transformation fly chains and consistency audits, and a delivery layer rendering a single-file HTML report. Every result carries a calibration block so algorithm choices are self-describing and auditable. Fully offline; birth data never leaves the machine.",
+  "tags": [
+    "紫微斗数",
+    "排盘",
+    "命盘",
+    "四化",
+    "飞星",
+    "十二宫",
+    "offline",
+    "canonical-chart"
+  ],
+  "triggerKeywords": [
+    "紫微斗数",
+    "紫微排盘",
+    "紫微命盘",
+    "起盘",
+    "排盘",
+    "命盘",
+    "十二宫",
+    "命宫",
+    "四化",
+    "飞星",
+    "来因宫",
+    "大限",
+    "流年",
+    "真太阳时",
+    "子时",
+    "紫微报告",
+    "命盘图"
+  ],
+  "entry": "lib/pipeline.py",
+  "calibration": {
+    "engine": "iztro",
+    "engine_version": "2.6.2",
+    "canonical_chart_version": "2.0",
+    "default_time_policy": "early_zi",
+    "default_annual_boundary": "lunar_new_year",
+    "true_solar_time_model": "dst-1986-1991 + longitude-offset (no equation-of-time)"
+  },
+  "distribution": {
+    "third_party_origins": [
+      {
+        "source": "iztro",
+        "license": "MIT",
+        "usage": "排盘底层计算（锁定 2.6.2）"
+      }
+    ],
+    "attribution_required": true,
+    "data_sources": [
+      {
+        "source": "内置离线经度表",
+        "scope": "中国大陆地级及以上 + 港澳台主要城市",
+        "entries": 1531
+      }
+    ]
+  },
+  "modules": [
+    {
+      "layer": "fact",
+      "entry": "lib/chart-cli.js",
+      "role": "唯一权威排盘源"
+    },
+    {
+      "layer": "analysis",
+      "entry": "lib/analyze.py",
+      "role": "飞化链 / 自审 / 覆盖率"
+    },
+    {
+      "layer": "analysis",
+      "entry": "lib/confidence.py",
+      "role": "置信度评估"
+    },
+    {
+      "layer": "delivery",
+      "entry": "lib/render_report.py",
+      "role": "HTML 报告渲染"
+    },
+    {
+      "layer": "orchestration",
+      "entry": "lib/pipeline.py",
+      "role": "链路 / 档案 / 审核"
+    }
+  ],
+  "assets": {
+    "refs": [
+      "citation-index.json",
+      "school-metadata.json",
+      "confidence-rules.json",
+      "star-knowledge.json",
+      "glossary.json"
+    ],
+    "docs": [
+      "docs-source-map.md",
+      "docs-dependencies.md"
+    ],
+    "tests": [
+      "tests-golden.json",
+      "tests-trigger-cases.json",
+      "tests-calibration.js"
+    ],
+    "data": [
+      "data/longitudes.json"
+    ]
+  }
+}

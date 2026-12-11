@@ -1,0 +1,25 @@
+{
+  "name": "mysticism-lunar-almanac-professional",
+  "version": "1.2.0",
+  "description": "现实硬约束优先、可解释且诚实降级的黄历日期查询与择日辅助技能。标准档起按 Profile 门禁输出宜忌、冲煞、彭祖百忌、值神黄黑道、建除十二神、吉神凶煞、二十八宿等富字段与时辰建议。",
+  "author": "小浣熊肖恩",
+  "license": "MIT",
+  "files": ["package.json", "SKILL.md", "README.md", "CHANGELOG.md", "LICENSE", "THIRD_PARTY_NOTICES.md", "_meta.json", "AGENTS.md", "adapters", "examples", "governance", "knowledge", "playbooks", "qa", "references", "schemas", "scripts", "templates", "tests", "vendor"],
+  "dependencies": {
+    "bins": ["python3", "node"],
+    "urls": [
+      {"url": "https://github.com/6tail/lunar-typescript", "purpose": "内嵌历法内核上游仓库（MIT）", "license": "MIT", "version": "1.8.6"},
+      {"url": "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=E107EA4DE9725EDF819F33C60A44B296", "purpose": "GB/T 33661-2017 官方题录", "license": "公开标准题录", "version": "2017"},
+      {"url": "https://www.hko.gov.hk/sc/gts/astronomy/Solar_Term.htm", "purpose": "香港天文台 2026 节气分钟级数据", "license": "公开资料", "version": "2026"},
+      {"url": "https://www.farmer.com.cn/2025/07/24/wap_99993220.html", "purpose": "2025 闰六月日期报道", "license": "权威媒体报道", "version": "2025"}
+    ],
+    "binaries": [],
+    "mcp-servers": []
+  },
+  "third_party_imports": {
+    "adapters/external_api": "本包内建插件占位，非第三方导入",
+    "adapters/local_festival": "本包内建插件占位，非第三方导入",
+    "adapters/multi_calendar": "本包内建插件占位，非第三方导入",
+    "note": "adapters/ 下三个模块均为本包自有代码，仅作插件契约占位实现，无外部依赖导入。"
+  }
+}

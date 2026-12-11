@@ -1,0 +1,99 @@
+{
+  "ok": true,
+  "findings": [
+    {
+      "path": "tests/__pycache__",
+      "type": "redundant",
+      "reason": "缓存、版本控制残留或归档文件，构建时排除"
+    },
+    {
+      "path": "scripts/__pycache__",
+      "type": "redundant",
+      "reason": "缓存、版本控制残留或归档文件，构建时排除"
+    },
+    {
+      "path": "tests/__pycache__/test_p0_core.cpython-312.pyc",
+      "type": "redundant",
+      "reason": "缓存、版本控制残留或归档文件，构建时排除"
+    },
+    {
+      "path": "tests/__pycache__/test_p3_release.cpython-312.pyc",
+      "type": "redundant",
+      "reason": "缓存、版本控制残留或归档文件，构建时排除"
+    },
+    {
+      "path": "tests/__pycache__/test_p2_rendering.cpython-312.pyc",
+      "type": "redundant",
+      "reason": "缓存、版本控制残留或归档文件，构建时排除"
+    },
+    {
+      "path": "tests/__pycache__/test_p1_routing.cpython-312.pyc",
+      "type": "redundant",
+      "reason": "缓存、版本控制残留或归档文件，构建时排除"
+    },
+    {
+      "path": "scripts/__pycache__/derive_facts.cpython-312.pyc",
+      "type": "redundant",
+      "reason": "缓存、版本控制残留或归档文件，构建时排除"
+    },
+    {
+      "path": "scripts/__pycache__/render_report.cpython-312.pyc",
+      "type": "redundant",
+      "reason": "缓存、版本控制残留或归档文件，构建时排除"
+    },
+    {
+      "path": "scripts/__pycache__/migrate_legacy.cpython-312.pyc",
+      "type": "redundant",
+      "reason": "缓存、版本控制残留或归档文件，构建时排除"
+    },
+    {
+      "path": "scripts/__pycache__/validate_output.cpython-312.pyc",
+      "type": "redundant",
+      "reason": "缓存、版本控制残留或归档文件，构建时排除"
+    },
+    {
+      "path": "scripts/__pycache__/chart_engine.cpython-312.pyc",
+      "type": "redundant",
+      "reason": "缓存、版本控制残留或归档文件，构建时排除"
+    },
+    {
+      "path": "scripts/__pycache__/normalize_input.cpython-312.pyc",
+      "type": "redundant",
+      "reason": "缓存、版本控制残留或归档文件，构建时排除"
+    },
+    {
+      "path": "scripts/__pycache__/boundary_analyzer.cpython-312.pyc",
+      "type": "redundant",
+      "reason": "缓存、版本控制残留或归档文件，构建时排除"
+    },
+    {
+      "path": "scripts/__pycache__/check_zip.cpython-312.pyc",
+      "type": "redundant",
+      "reason": "缓存、版本控制残留或归档文件，构建时排除"
+    },
+    {
+      "path": "scripts/__pycache__/cache_key.cpython-312.pyc",
+      "type": "redundant",
+      "reason": "缓存、版本控制残留或归档文件，构建时排除"
+    },
+    {
+      "path": "scripts/__pycache__/package_skill.cpython-312.pyc",
+      "type": "redundant",
+      "reason": "缓存、版本控制残留或归档文件，构建时排除"
+    },
+    {
+      "path": "scripts/__pycache__/audit_upload.cpython-312.pyc",
+      "type": "redundant",
+      "reason": "缓存、版本控制残留或归档文件，构建时排除"
+    },
+    {
+      "path": "scripts/__pycache__/router.cpython-312.pyc",
+      "type": "redundant",
+      "reason": "缓存、版本控制残留或归档文件，构建时排除"
+    }
+  ],
+  "summary": {
+    "total": 18,
+    "blocking": 0
+  }
+}

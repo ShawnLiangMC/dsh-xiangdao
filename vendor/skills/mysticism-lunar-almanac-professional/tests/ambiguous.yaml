@@ -1,0 +1,6 @@
+cases:
+  - {id: a01, prompt: "帮我选结婚日", expected: clarify_date_range}
+  - {id: a02, prompt: "台湾当地有什么讲究", expected: disclose_region_gap}
+  - {id: a03, prompt: "按协纪辨方书原文选", expected: disclose_source_gap}
+  - {id: a04, prompt: "这一天好不好", expected: clarify_activity_and_date}
+  - {id: a05, prompt: "下个月哪天最好", expected: clarify_activity_timezone}

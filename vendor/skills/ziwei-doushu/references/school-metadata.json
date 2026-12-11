@@ -1,0 +1,64 @@
+{
+  "schema": "zwds-school-metadata-v1",
+  "version": "1.0.0",
+  "note": "流派元数据。记录各派的核心问题、主用技法、适用场景与确定性等级，使「三派差异」从一句免责话术变成结构化数据。",
+  "cross_school_policy": {
+    "presentation": "三栏并列",
+    "default_on_conflict": "并列呈现，由用户自行取舍，不做单方面裁决",
+    "exception": "涉人身安全、法律风险的事项一律弱化处理，不做倾向性断言",
+    "rationale": "流派分歧属客观教义差异，工具层无立场裁决；强行统一等于替用户选派且不告知"
+  },
+  "schools": {
+    "sanhe": {
+      "name": "三合派",
+      "aliases": ["三合", "传统派", "南派"],
+      "core_question": "这个人是什么",
+      "techniques": ["格局判定", "主星性格", "三方四正", "亮度庙旺"],
+      "emphasis": "重格局本质与星曜本性",
+      "typical_users": ["初学者", "希望了解整体性格与人生基调的用户"],
+      "certainty_level": "medium",
+      "time_policy_compatible": ["early_zi", "late_zi_split"],
+      "docs": ["references/citation-index.json#rules[CHART-001..004,SIHUA-001,SIFANG-001,SHENGSHI-001]"],
+      "implemented_in": ["zwds-chart", "zwds-analysis"]
+    },
+    "beipai": {
+      "name": "北派飞星派",
+      "aliases": ["飞星派", "北派", "四化转移派"],
+      "core_question": "事情往哪走",
+      "techniques": ["宫干飞化", "来因宫", "自化", "生年四化转移", "飞化焦点"],
+      "emphasis": "重四化转移与动态推演",
+      "typical_users": ["进阶学习者", "关注事业走向与事件发展者"],
+      "certainty_level": "medium_high",
+      "time_policy_compatible": ["early_zi"],
+      "docs": ["references/citation-index.json#rules[FEIHUA-001..003]"],
+      "implemented_in": ["zwds-analysis#feihua_chain"],
+      "note": "本包对飞星派的支持最完整：自化、互化、忌连锁、禄流通、飞化焦点五类结构均已实现"
+    },
+    "zhanyan": {
+      "name": "占验派",
+      "aliases": ["占验", "事件派"],
+      "core_question": "这件事怎么发生",
+      "techniques": ["宫位象意", "征应分类", "事件窗口推定"],
+      "emphasis": "重宫位象意与具体事件推断",
+      "typical_users": ["关注具体事项者"],
+      "certainty_level": "low_medium",
+      "status": "planned",
+      "note": "当前包未实现。manifest 早期版本曾承诺占验派，已在 v2 根 SKILL.md 中修正为「三合 + 飞星」，避免承诺未兑现"
+    },
+    "bazi": {
+      "name": "八字",
+      "aliases": ["四柱", "子平"],
+      "core_question": "（旁证）",
+      "techniques": ["四柱排盘", "十神", "大运流年"],
+      "role": "cross_validation_only",
+      "emphasis": "仅作紫微结论的旁证，不作主判",
+      "status": "out_of_scope",
+      "note": "本包不含八字能力。若需双体系融合应引入独立八字模块并明确其 role"
+    }
+  },
+  "dispute_summary": {
+    "count": 2,
+    "topics": ["子时换日", "流年换日"],
+    "handling": "两处分歧均已在本包实现为可切换口径，并写入 calibration 字段，报告显式声明"
+  }
+}

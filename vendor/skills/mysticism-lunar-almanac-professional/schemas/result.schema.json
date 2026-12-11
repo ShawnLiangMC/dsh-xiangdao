@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "schemas/result.schema.json",
+  "title": "黄历择吉 1.1.0 结果",
+  "type": "object",
+  "required": ["status", "intent", "mode", "layers"],
+  "properties": {
+    "status": {"enum": ["ok", "no_candidate", "error"]},
+    "intent": {"type": ["string", "null"]},
+    "mode": {"enum": ["quick", "standard", "professional"]},
+    "layers": {"type": "object", "required": ["summary", "evidence", "constraints", "guidance"], "additionalProperties": false, "properties": {"summary": {"type": "object"}, "evidence": {"type": "object"}, "constraints": {"type": "object"}, "guidance": {"type": "object"}}},
+    "decision": {"type": "object", "properties": {"activities": {"type": "array"}, "unknown_matters": {"type": "array"}, "ranking": {"type": "array"}, "trace": {"type": "array"}, "counterfactuals": {"type": "array"}, "top_recommendation": {"enum": ["highly_recommended", "recommended", "acceptable", "not_recommended"]}}, "additionalProperties": true},
+    "audit": {"type": "object"},
+    "error": {"type": "object", "required": ["code", "message"], "properties": {"code": {"type": "string"}, "message": {"type": "string"}}}
+  },
+  "additionalProperties": false
+}

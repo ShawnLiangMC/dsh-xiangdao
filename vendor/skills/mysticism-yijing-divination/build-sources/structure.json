@@ -1,0 +1,581 @@
+{
+ "description": "六十四卦结构表（seq/卦名/上下卦/八宫/卦符），源自 v1 gua HEXAGRAM_DATA（本包自有资产，古典公共知识）",
+ "hexagrams": [
+  {
+   "seq": 1,
+   "name": "乾",
+   "full_name": "乾为天",
+   "upper": "乾",
+   "lower": "乾",
+   "palace": "乾宫",
+   "symbol": "䷀"
+  },
+  {
+   "seq": 2,
+   "name": "坤",
+   "full_name": "坤为地",
+   "upper": "坤",
+   "lower": "坤",
+   "palace": "坤宫",
+   "symbol": "䷁"
+  },
+  {
+   "seq": 3,
+   "name": "屯",
+   "full_name": "水雷屯",
+   "upper": "坎",
+   "lower": "震",
+   "palace": "坎宫",
+   "symbol": "䷂"
+  },
+  {
+   "seq": 4,
+   "name": "蒙",
+   "full_name": "山水蒙",
+   "upper": "艮",
+   "lower": "坎",
+   "palace": "离宫",
+   "symbol": "䷃"
+  },
+  {
+   "seq": 5,
+   "name": "需",
+   "full_name": "水天需",
+   "upper": "坎",
+   "lower": "乾",
+   "palace": "坤宫",
+   "symbol": "䷄"
+  },
+  {
+   "seq": 6,
+   "name": "讼",
+   "full_name": "天水讼",
+   "upper": "乾",
+   "lower": "坎",
+   "palace": "离宫",
+   "symbol": "䷅"
+  },
+  {
+   "seq": 7,
+   "name": "师",
+   "full_name": "地水师",
+   "upper": "坤",
+   "lower": "坎",
+   "palace": "坎宫",
+   "symbol": "䷆"
+  },
+  {
+   "seq": 8,
+   "name": "比",
+   "full_name": "水地比",
+   "upper": "坎",
+   "lower": "坤",
+   "palace": "坤宫",
+   "symbol": "䷇"
+  },
+  {
+   "seq": 9,
+   "name": "小畜",
+   "full_name": "风天小畜",
+   "upper": "巽",
+   "lower": "乾",
+   "palace": "巽宫",
+   "symbol": "䷈"
+  },
+  {
+   "seq": 10,
+   "name": "履",
+   "full_name": "天泽履",
+   "upper": "乾",
+   "lower": "兑",
+   "palace": "艮宫",
+   "symbol": "䷉"
+  },
+  {
+   "seq": 11,
+   "name": "泰",
+   "full_name": "地天泰",
+   "upper": "坤",
+   "lower": "乾",
+   "palace": "坤宫",
+   "symbol": "䷊"
+  },
+  {
+   "seq": 12,
+   "name": "否",
+   "full_name": "天地否",
+   "upper": "乾",
+   "lower": "坤",
+   "palace": "乾宫",
+   "symbol": "䷋"
+  },
+  {
+   "seq": 13,
+   "name": "同人",
+   "full_name": "天火同人",
+   "upper": "乾",
+   "lower": "离",
+   "palace": "离宫",
+   "symbol": "䷌"
+  },
+  {
+   "seq": 14,
+   "name": "大有",
+   "full_name": "火天大有",
+   "upper": "离",
+   "lower": "乾",
+   "palace": "乾宫",
+   "symbol": "䷍"
+  },
+  {
+   "seq": 15,
+   "name": "谦",
+   "full_name": "地山谦",
+   "upper": "坤",
+   "lower": "艮",
+   "palace": "兑宫",
+   "symbol": "䷎"
+  },
+  {
+   "seq": 16,
+   "name": "豫",
+   "full_name": "雷地豫",
+   "upper": "震",
+   "lower": "坤",
+   "palace": "震宫",
+   "symbol": "䷏"
+  },
+  {
+   "seq": 17,
+   "name": "随",
+   "full_name": "泽雷随",
+   "upper": "兑",
+   "lower": "震",
+   "palace": "震宫",
+   "symbol": "䷐"
+  },
+  {
+   "seq": 18,
+   "name": "蛊",
+   "full_name": "山风蛊",
+   "upper": "艮",
+   "lower": "巽",
+   "palace": "巽宫",
+   "symbol": "䷑"
+  },
+  {
+   "seq": 19,
+   "name": "临",
+   "full_name": "地泽临",
+   "upper": "坤",
+   "lower": "兑",
+   "palace": "坤宫",
+   "symbol": "䷒"
+  },
+  {
+   "seq": 20,
+   "name": "观",
+   "full_name": "风地观",
+   "upper": "巽",
+   "lower": "坤",
+   "palace": "乾宫",
+   "symbol": "䷓"
+  },
+  {
+   "seq": 21,
+   "name": "噬嗑",
+   "full_name": "火雷噬嗑",
+   "upper": "离",
+   "lower": "震",
+   "palace": "巽宫",
+   "symbol": "䷔"
+  },
+  {
+   "seq": 22,
+   "name": "贲",
+   "full_name": "山火贲",
+   "upper": "艮",
+   "lower": "离",
+   "palace": "艮宫",
+   "symbol": "䷕"
+  },
+  {
+   "seq": 23,
+   "name": "剥",
+   "full_name": "山地剥",
+   "upper": "艮",
+   "lower": "坤",
+   "palace": "乾宫",
+   "symbol": "䷖"
+  },
+  {
+   "seq": 24,
+   "name": "复",
+   "full_name": "地雷复",
+   "upper": "坤",
+   "lower": "震",
+   "palace": "坤宫",
+   "symbol": "䷗"
+  },
+  {
+   "seq": 25,
+   "name": "无妄",
+   "full_name": "天雷无妄",
+   "upper": "乾",
+   "lower": "震",
+   "palace": "巽宫",
+   "symbol": "䷘"
+  },
+  {
+   "seq": 26,
+   "name": "大畜",
+   "full_name": "山天大畜",
+   "upper": "艮",
+   "lower": "乾",
+   "palace": "艮宫",
+   "symbol": "䷙"
+  },
+  {
+   "seq": 27,
+   "name": "颐",
+   "full_name": "山雷颐",
+   "upper": "艮",
+   "lower": "震",
+   "palace": "巽宫",
+   "symbol": "䷚"
+  },
+  {
+   "seq": 28,
+   "name": "大过",
+   "full_name": "泽风大过",
+   "upper": "兑",
+   "lower": "巽",
+   "palace": "震宫",
+   "symbol": "䷛"
+  },
+  {
+   "seq": 29,
+   "name": "坎",
+   "full_name": "坎为水",
+   "upper": "坎",
+   "lower": "坎",
+   "palace": "坎宫",
+   "symbol": "䷜"
+  },
+  {
+   "seq": 30,
+   "name": "离",
+   "full_name": "离为火",
+   "upper": "离",
+   "lower": "离",
+   "palace": "离宫",
+   "symbol": "䷝"
+  },
+  {
+   "seq": 31,
+   "name": "咸",
+   "full_name": "泽山咸",
+   "upper": "兑",
+   "lower": "艮",
+   "palace": "兑宫",
+   "symbol": "䷞"
+  },
+  {
+   "seq": 32,
+   "name": "恒",
+   "full_name": "雷风恒",
+   "upper": "震",
+   "lower": "巽",
+   "palace": "震宫",
+   "symbol": "䷟"
+  },
+  {
+   "seq": 33,
+   "name": "遯",
+   "full_name": "天山遯",
+   "upper": "乾",
+   "lower": "艮",
+   "palace": "乾宫",
+   "symbol": "䷠"
+  },
+  {
+   "seq": 34,
+   "name": "大壮",
+   "full_name": "雷天大壮",
+   "upper": "震",
+   "lower": "乾",
+   "palace": "坤宫",
+   "symbol": "䷡"
+  },
+  {
+   "seq": 35,
+   "name": "晋",
+   "full_name": "火地晋",
+   "upper": "离",
+   "lower": "坤",
+   "palace": "乾宫",
+   "symbol": "䷢"
+  },
+  {
+   "seq": 36,
+   "name": "明夷",
+   "full_name": "地火明夷",
+   "upper": "坤",
+   "lower": "离",
+   "palace": "坎宫",
+   "symbol": "䷣"
+  },
+  {
+   "seq": 37,
+   "name": "家人",
+   "full_name": "风火家人",
+   "upper": "巽",
+   "lower": "离",
+   "palace": "巽宫",
+   "symbol": "䷤"
+  },
+  {
+   "seq": 38,
+   "name": "睽",
+   "full_name": "火泽睽",
+   "upper": "离",
+   "lower": "兑",
+   "palace": "艮宫",
+   "symbol": "䷥"
+  },
+  {
+   "seq": 39,
+   "name": "蹇",
+   "full_name": "水山蹇",
+   "upper": "坎",
+   "lower": "艮",
+   "palace": "兑宫",
+   "symbol": "䷦"
+  },
+  {
+   "seq": 40,
+   "name": "解",
+   "full_name": "雷水解",
+   "upper": "震",
+   "lower": "坎",
+   "palace": "震宫",
+   "symbol": "䷧"
+  },
+  {
+   "seq": 41,
+   "name": "损",
+   "full_name": "山泽损",
+   "upper": "艮",
+   "lower": "兑",
+   "palace": "艮宫",
+   "symbol": "䷨"
+  },
+  {
+   "seq": 42,
+   "name": "益",
+   "full_name": "风雷益",
+   "upper": "巽",
+   "lower": "震",
+   "palace": "巽宫",
+   "symbol": "䷩"
+  },
+  {
+   "seq": 43,
+   "name": "夬",
+   "full_name": "泽天夬",
+   "upper": "兑",
+   "lower": "乾",
+   "palace": "坤宫",
+   "symbol": "䷪"
+  },
+  {
+   "seq": 44,
+   "name": "姤",
+   "full_name": "天风姤",
+   "upper": "乾",
+   "lower": "巽",
+   "palace": "乾宫",
+   "symbol": "䷫"
+  },
+  {
+   "seq": 45,
+   "name": "萃",
+   "full_name": "泽地萃",
+   "upper": "兑",
+   "lower": "坤",
+   "palace": "兑宫",
+   "symbol": "䷬"
+  },
+  {
+   "seq": 46,
+   "name": "升",
+   "full_name": "地风升",
+   "upper": "坤",
+   "lower": "巽",
+   "palace": "震宫",
+   "symbol": "䷭"
+  },
+  {
+   "seq": 47,
+   "name": "困",
+   "full_name": "泽水困",
+   "upper": "兑",
+   "lower": "坎",
+   "palace": "兑宫",
+   "symbol": "䷮"
+  },
+  {
+   "seq": 48,
+   "name": "井",
+   "full_name": "水风井",
+   "upper": "坎",
+   "lower": "巽",
+   "palace": "震宫",
+   "symbol": "䷯"
+  },
+  {
+   "seq": 49,
+   "name": "革",
+   "full_name": "泽火革",
+   "upper": "兑",
+   "lower": "离",
+   "palace": "坎宫",
+   "symbol": "䷰"
+  },
+  {
+   "seq": 50,
+   "name": "鼎",
+   "full_name": "火风鼎",
+   "upper": "离",
+   "lower": "巽",
+   "palace": "离宫",
+   "symbol": "䷱"
+  },
+  {
+   "seq": 51,
+   "name": "震",
+   "full_name": "震为雷",
+   "upper": "震",
+   "lower": "震",
+   "palace": "震宫",
+   "symbol": "䷲"
+  },
+  {
+   "seq": 52,
+   "name": "艮",
+   "full_name": "艮为山",
+   "upper": "艮",
+   "lower": "艮",
+   "palace": "艮宫",
+   "symbol": "䷳"
+  },
+  {
+   "seq": 53,
+   "name": "渐",
+   "full_name": "风山渐",
+   "upper": "巽",
+   "lower": "艮",
+   "palace": "艮宫",
+   "symbol": "䷴"
+  },
+  {
+   "seq": 54,
+   "name": "归妹",
+   "full_name": "雷泽归妹",
+   "upper": "震",
+   "lower": "兑",
+   "palace": "兑宫",
+   "symbol": "䷵"
+  },
+  {
+   "seq": 55,
+   "name": "丰",
+   "full_name": "雷火丰",
+   "upper": "震",
+   "lower": "离",
+   "palace": "坎宫",
+   "symbol": "䷶"
+  },
+  {
+   "seq": 56,
+   "name": "旅",
+   "full_name": "火山旅",
+   "upper": "离",
+   "lower": "艮",
+   "palace": "离宫",
+   "symbol": "䷷"
+  },
+  {
+   "seq": 57,
+   "name": "巽",
+   "full_name": "巽为风",
+   "upper": "巽",
+   "lower": "巽",
+   "palace": "巽宫",
+   "symbol": "䷸"
+  },
+  {
+   "seq": 58,
+   "name": "兑",
+   "full_name": "兑为泽",
+   "upper": "兑",
+   "lower": "兑",
+   "palace": "兑宫",
+   "symbol": "䷹"
+  },
+  {
+   "seq": 59,
+   "name": "涣",
+   "full_name": "风水涣",
+   "upper": "巽",
+   "lower": "坎",
+   "palace": "离宫",
+   "symbol": "䷺"
+  },
+  {
+   "seq": 60,
+   "name": "节",
+   "full_name": "水泽节",
+   "upper": "坎",
+   "lower": "兑",
+   "palace": "坎宫",
+   "symbol": "䷻"
+  },
+  {
+   "seq": 61,
+   "name": "中孚",
+   "full_name": "风泽中孚",
+   "upper": "巽",
+   "lower": "兑",
+   "palace": "艮宫",
+   "symbol": "䷼"
+  },
+  {
+   "seq": 62,
+   "name": "小过",
+   "full_name": "雷山小过",
+   "upper": "震",
+   "lower": "艮",
+   "palace": "兑宫",
+   "symbol": "䷽"
+  },
+  {
+   "seq": 63,
+   "name": "既济",
+   "full_name": "水火既济",
+   "upper": "坎",
+   "lower": "离",
+   "palace": "坎宫",
+   "symbol": "䷾"
+  },
+  {
+   "seq": 64,
+   "name": "未济",
+   "full_name": "火水未济",
+   "upper": "离",
+   "lower": "坎",
+   "palace": "离宫",
+   "symbol": "䷿"
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "schemas/request.schema.json",
+  "title": "黄历择吉 1.1.0 请求",
+  "oneOf": [
+    {"required": ["intent"]},
+    {"required": ["base_request", "patch"]}
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "intent": {"type": "string", "minLength": 1},
+    "mode": {"enum": ["quick", "standard", "professional"], "default": "standard"},
+    "date": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+    "date_range": {"type": "object", "required": ["start", "end"], "additionalProperties": false, "properties": {"start": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"}, "end": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"}}},
+    "timezone": {"type": "string", "default": "Asia/Shanghai"},
+    "matters": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "hard_constraints": {"type": "array", "items": {"type": "object", "required": ["type"], "additionalProperties": false, "properties": {"type": {"enum": ["exclude_dates", "required_dates", "include_weekdays", "exclude_weekdays", "not_before", "not_after"]}, "values": {"type": "array"}, "value": {"type": ["string", "integer"]}}}},
+    "soft_preferences": {"type": "array", "items": {"type": "object", "required": ["type"], "properties": {"type": {"enum": ["weekend", "weekday", "prefer_dates", "prefer_weekdays", "morning", "avoid_holiday"]}, "values": {"type": "array"}, "weight": {"type": "integer", "minimum": -50, "maximum": 50}}, "additionalProperties": false}}, 
+    "profile": {"type": "object", "required": ["status"], "properties": {"status": {"enum": ["active", "pending_review", "disabled"]}}, "additionalProperties": true},
+    "base_request": {"type": "object"},
+    "patch": {"type": "object"}
+  }
+}

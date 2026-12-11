@@ -1,0 +1,15 @@
+(c) 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'.
+
+Source font: Noto Sans SC Thin Regular
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://scripts.sil.org/OFL
+
+Derived work notice
+--------------------
+MysticFortuneSans-Regular.ttf is a subset of the source font named above,
+built by mysticism-zodiac-fortune (render/scripts/build_font.py). Only the
+glyphs used by this package were retained; glyph outlines were not modified.
+The font name was changed to "MysticFortuneSans"; the source font's own name
+(and any Reserved Font Name, where the source uses the SIL OFL) is not used
+by this derived work.
+

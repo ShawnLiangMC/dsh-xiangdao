@@ -1,0 +1,700 @@
+{
+  "_meta": {
+    "purpose": "手写内容库：场景别名、五行推导、器具、流程模板、规避与替代",
+    "version": "1.0.0",
+    "author": "小浣熊肖恩",
+    "rule": "L1 至 L2 必须指向香道包内来源；本产品新建且无原始文献依据的一律标 L3 并写明待校准；缺口项标 gap 且不得进入方案"
+  },
+  "scenes": {
+    "canonical": [
+      "香席品鉴",
+      "书房日用",
+      "卧室",
+      "厅堂与祭祀",
+      "随身佩戴",
+      "礼赠"
+    ],
+    "aliases": {
+      "静坐": "香席品鉴",
+      "研学": "香席品鉴",
+      "阅读": "书房日用",
+      "办公": "书房日用",
+      "节令": "书房日用",
+      "待客": "厅堂与祭祀",
+      "民俗香事": "厅堂与祭祀",
+      "卧房": "卧室",
+      "佩戴": "随身佩戴",
+      "礼赠": "礼赠"
+    },
+    "level": "L2",
+    "source": "knowledge/方-香方量化基准与工艺参数卡.md 三、场景浓度基准",
+    "alias_level": "L3",
+    "alias_note": "别名映射为本产品扩展，未经文献核验，待校准"
+  },
+  "wuxing": {
+    "taste": {
+      "辛": "金",
+      "苦": "火",
+      "甘": "土",
+      "酸": "木",
+      "咸": "水"
+    },
+    "meridian": {
+      "肝": "木",
+      "胆": "木",
+      "心": "火",
+      "小肠": "火",
+      "三焦": "火",
+      "心包": "火",
+      "脾": "土",
+      "胃": "土",
+      "肺": "金",
+      "大肠": "金",
+      "肾": "水",
+      "膀胱": "水"
+    },
+    "nature": {
+      "寒": "寒",
+      "微寒": "凉",
+      "凉": "凉",
+      "平": "平",
+      "微温": "温",
+      "温": "温",
+      "热": "热"
+    },
+    "trigram": {
+      "乾": "金",
+      "兑": "金",
+      "离": "火",
+      "震": "木",
+      "巽": "木",
+      "坎": "水",
+      "艮": "土",
+      "坤": "土"
+    },
+    "western_element": {
+      "fire": "火",
+      "earth": "土",
+      "air": "木",
+      "water": "水"
+    },
+    "luminary": {
+      "木": "木",
+      "火": "火",
+      "土": "土",
+      "金": "金",
+      "水": "水",
+      "日": "火",
+      "月": "水"
+    },
+    "levels": {
+      "taste": "L2",
+      "meridian": "L2",
+      "nature": "L1",
+      "trigram": "L2",
+      "western_element": "L3",
+      "luminary": "L3"
+    },
+    "sources": {
+      "taste": "五味入五脏的通行对应（辛金、苦火、甘土、酸木、咸水）",
+      "meridian": "十二经脉与五脏的通行对应；脾胃同属土，肺与大肠相表里，肝与胆、心与小肠、肾与膀胱同理",
+      "nature": "knowledge/材-香药性味与配伍角色表.md 性味归经列",
+      "trigram": "八卦五行通行分配",
+      "western_element": "本产品映射：风主动取木，待校准",
+      "luminary": "星禽七曜到五行的本产品映射，待校准；星禽七曜与地支五行是两套独立分配，不可互相套用"
+    },
+    "material_rule": {
+      "taste_weight": 0.6,
+      "meridian_weight": 0.4,
+      "level": "L3",
+      "note": "香材五行倾向由五味与归经推导。香道包内无香材五行原始记载，输出只能作倾向说明，不得断言某香补某行"
+    }
+  },
+  "tools": [
+    {
+      "id": "T-001",
+      "name": "香炉",
+      "use": "承载香灰与香材",
+      "forms": [
+        "香席隔火熏",
+        "线香",
+        "篆香",
+        "盘香"
+      ],
+      "necessity": "required",
+      "level": "L2",
+      "source": "knowledge/市-竞品归因节气器物.md 6.2 备器",
+      "status": "ok",
+      "alternatives": [
+        "香筒"
+      ],
+      "required_forms": [
+        "香席隔火熏",
+        "篆香",
+        "盘香",
+        "线香"
+      ]
+    },
+    {
+      "id": "T-002",
+      "name": "香灰",
+      "use": "铺底、控温、承香",
+      "forms": [
+        "香席隔火熏",
+        "线香",
+        "篆香",
+        "盘香"
+      ],
+      "necessity": "required",
+      "level": "L2",
+      "source": "knowledge/市-竞品归因节气器物.md 6.2 备器",
+      "status": "ok",
+      "required_forms": [
+        "香席隔火熏",
+        "篆香",
+        "盘香"
+      ]
+    },
+    {
+      "id": "T-003",
+      "name": "炭",
+      "use": "隔火熏的热源",
+      "forms": [
+        "香席隔火熏"
+      ],
+      "necessity": "required",
+      "level": "L2",
+      "source": "knowledge/市-竞品归因节气器物.md 6.2 备器",
+      "status": "ok"
+    },
+    {
+      "id": "T-004",
+      "name": "隔火片",
+      "use": "承香，不直接接触炭",
+      "forms": [
+        "香席隔火熏"
+      ],
+      "necessity": "required",
+      "level": "L2",
+      "source": "knowledge/市-竞品归因节气器物.md 6.2 置香",
+      "status": "ok"
+    },
+    {
+      "id": "T-005",
+      "name": "香盒",
+      "use": "盛放香材与香丸",
+      "forms": [
+        "香席隔火熏",
+        "篆香"
+      ],
+      "necessity": "required",
+      "level": "L2",
+      "source": "knowledge/市-竞品归因节气器物.md 6.2 备器",
+      "status": "ok"
+    },
+    {
+      "id": "T-006",
+      "name": "香匙",
+      "use": "取香、拨香",
+      "forms": [
+        "香席隔火熏",
+        "篆香"
+      ],
+      "necessity": "required",
+      "level": "L2",
+      "source": "knowledge/市-竞品归因节气器物.md 6.2 备器",
+      "status": "ok"
+    },
+    {
+      "id": "T-007",
+      "name": "博山炉",
+      "use": "配香丸，盘中贮汤增湿",
+      "forms": [
+        "香席隔火熏"
+      ],
+      "necessity": "optional",
+      "level": "L2",
+      "source": "knowledge/市-竞品归因节气器物.md 6.1 器型主脉",
+      "status": "ok"
+    },
+    {
+      "id": "T-008",
+      "name": "多足瓷炉",
+      "use": "配香丸香饼，隔火熏",
+      "forms": [
+        "香席隔火熏"
+      ],
+      "necessity": "optional",
+      "level": "L2",
+      "source": "knowledge/市-竞品归因节气器物.md 6.1 器型主脉",
+      "status": "ok"
+    },
+    {
+      "id": "T-009",
+      "name": "宣德炉",
+      "use": "配线香、香木块，可直接焚烧",
+      "forms": [
+        "线香",
+        "盘香"
+      ],
+      "necessity": "optional",
+      "level": "L2",
+      "source": "knowledge/市-竞品归因节气器物.md 6.1 器型主脉",
+      "status": "ok"
+    },
+    {
+      "id": "T-010",
+      "name": "炉瓶盒三事",
+      "use": "书斋案供标准配置",
+      "forms": [
+        "线香",
+        "香席隔火熏"
+      ],
+      "necessity": "optional",
+      "level": "L2",
+      "source": "knowledge/市-竞品归因节气器物.md 6.1 器型主脉",
+      "status": "ok"
+    },
+    {
+      "id": "T-011",
+      "name": "香筒",
+      "use": "点直立线香，烟从镂孔出",
+      "forms": [
+        "线香"
+      ],
+      "necessity": "optional",
+      "level": "L2",
+      "source": "knowledge/市-竞品归因节气器物.md 6.1 器型主脉",
+      "status": "ok"
+    },
+    {
+      "id": "T-012",
+      "name": "香箸",
+      "use": "夹取香材",
+      "forms": [
+        "香席隔火熏"
+      ],
+      "necessity": "optional",
+      "level": "L3",
+      "source": "本产品新建，香道包内检索 0 命中",
+      "status": "gap"
+    },
+    {
+      "id": "T-013",
+      "name": "灰押",
+      "use": "压平香灰",
+      "forms": [
+        "篆香",
+        "线香"
+      ],
+      "necessity": "optional",
+      "level": "L3",
+      "source": "本产品新建，香道包内检索 0 命中",
+      "status": "gap"
+    },
+    {
+      "id": "T-014",
+      "name": "篆模",
+      "use": "压印香篆",
+      "forms": [
+        "篆香"
+      ],
+      "necessity": "required",
+      "level": "L3",
+      "source": "本产品新建，香道包内检索 0 命中",
+      "status": "gap"
+    },
+    {
+      "id": "T-015",
+      "name": "香铲",
+      "use": "拨灰与取香",
+      "forms": [
+        "篆香"
+      ],
+      "necessity": "optional",
+      "level": "L3",
+      "source": "本产品新建，香道包内检索 0 命中",
+      "status": "gap"
+    }
+  ],
+  "flows": {
+    "香席隔火熏": {
+      "level": "L2",
+      "source": "knowledge/市-竞品归因节气器物.md 6.2 香席流程骨架",
+      "steps": [
+        {
+          "seq": 1,
+          "name": "备器",
+          "action": "摆好炉、灰、炭、隔火片、香盒、香匙",
+          "duration_min": 5,
+          "check": "器具齐备且干燥",
+          "fail_signal": "器具缺失或受潮"
+        },
+        {
+          "seq": 2,
+          "name": "理灰",
+          "action": "灰面平整，炭孔居中，控制温度",
+          "duration_min": 5,
+          "check": "灰面平整、炭火稳定",
+          "fail_signal": "温度过高或炭火不均"
+        },
+        {
+          "seq": 3,
+          "name": "置香",
+          "action": "隔火片承香，不直接接触炭",
+          "duration_min": 2,
+          "check": "香材不触炭",
+          "fail_signal": "香材焦糊"
+        },
+        {
+          "seq": 4,
+          "name": "品鉴",
+          "action": "先远闻后近闻，每轮不语",
+          "duration_min": 30,
+          "check": "香气层次可辨",
+          "fail_signal": "只有焦味或杂气"
+        },
+        {
+          "seq": 5,
+          "name": "记录",
+          "action": "记香气变化与个人感受",
+          "duration_min": 5,
+          "check": "有可复述的记录",
+          "fail_signal": "无记录"
+        },
+        {
+          "seq": 6,
+          "name": "收席",
+          "action": "清灰、净器、归位",
+          "duration_min": 5,
+          "check": "器具归位、灰净",
+          "fail_signal": "余炭未熄"
+        }
+      ]
+    },
+    "线香": {
+      "level": "L3",
+      "source": "本产品新建，以香席六环为骨架改写，待校准",
+      "steps": [
+        {
+          "seq": 1,
+          "name": "备器",
+          "action": "备香炉或香筒、香灰、线香",
+          "duration_min": 3,
+          "check": "器具齐备",
+          "fail_signal": "器具缺失"
+        },
+        {
+          "seq": 2,
+          "name": "理灰",
+          "action": "铺平香灰，留出插香位",
+          "duration_min": 2,
+          "check": "灰面平整",
+          "fail_signal": "灰面松动"
+        },
+        {
+          "seq": 3,
+          "name": "置香",
+          "action": "线香插立或卧放，点燃后待明火熄灭",
+          "duration_min": 2,
+          "check": "只有烟没有明火",
+          "fail_signal": "明火持续"
+        },
+        {
+          "seq": 4,
+          "name": "品鉴",
+          "action": "保持通风，远闻为主",
+          "duration_min": 30,
+          "check": "烟少而直",
+          "fail_signal": "烟呛或烟黑"
+        },
+        {
+          "seq": 5,
+          "name": "收席",
+          "action": "确认香已熄，净器归位",
+          "duration_min": 3,
+          "check": "无余火",
+          "fail_signal": "余火未熄"
+        }
+      ]
+    },
+    "篆香": {
+      "level": "L3",
+      "source": "本产品新建，待校准；器具库缺篆模，方案须标注需补",
+      "steps": [
+        {
+          "seq": 1,
+          "name": "备器",
+          "action": "备香炉、香灰、香粉、篆模、香匙",
+          "duration_min": 5,
+          "check": "器具齐备",
+          "fail_signal": "缺篆模"
+        },
+        {
+          "seq": 2,
+          "name": "理灰",
+          "action": "铺平香灰并压实",
+          "duration_min": 5,
+          "check": "灰面平整紧实",
+          "fail_signal": "灰面松散"
+        },
+        {
+          "seq": 3,
+          "name": "压篆",
+          "action": "香粉填入篆模，压实后起模",
+          "duration_min": 8,
+          "check": "纹样连续不散",
+          "fail_signal": "纹样断裂"
+        },
+        {
+          "seq": 4,
+          "name": "点燃",
+          "action": "从一端点燃，待明火熄灭",
+          "duration_min": 2,
+          "check": "燃烧连续",
+          "fail_signal": "中途熄灭"
+        },
+        {
+          "seq": 5,
+          "name": "品鉴",
+          "action": "远闻为主，保持通风",
+          "duration_min": 30,
+          "check": "烟气清透",
+          "fail_signal": "烟浊"
+        },
+        {
+          "seq": 6,
+          "name": "收席",
+          "action": "清灰净器归位",
+          "duration_min": 5,
+          "check": "无余火",
+          "fail_signal": "余火未熄"
+        }
+      ]
+    },
+    "盘香": {
+      "level": "L3",
+      "source": "本产品新建，待校准",
+      "steps": [
+        {
+          "seq": 1,
+          "name": "备器",
+          "action": "备香炉、香灰、盘香",
+          "duration_min": 3,
+          "check": "器具齐备",
+          "fail_signal": "器具缺失"
+        },
+        {
+          "seq": 2,
+          "name": "理灰",
+          "action": "铺平香灰",
+          "duration_min": 3,
+          "check": "灰面平整",
+          "fail_signal": "灰面松散"
+        },
+        {
+          "seq": 3,
+          "name": "置香",
+          "action": "盘香平放，点燃后待明火熄灭",
+          "duration_min": 2,
+          "check": "燃烧连续",
+          "fail_signal": "中途熄灭"
+        },
+        {
+          "seq": 4,
+          "name": "看护",
+          "action": "长时燃烧需有人在场，保持通风",
+          "duration_min": 60,
+          "check": "有人在场",
+          "fail_signal": "无人看护"
+        }
+      ]
+    },
+    "香囊佩香": {
+      "level": "L3",
+      "source": "本产品新建，待校准；香道包仅有形态与浓度记载，无操作流程",
+      "steps": [
+        {
+          "seq": 1,
+          "name": "装填",
+          "action": "香材装入香囊，不压实",
+          "duration_min": 3,
+          "check": "装填适度",
+          "fail_signal": "过满或受潮"
+        },
+        {
+          "seq": 2,
+          "name": "佩挂",
+          "action": "佩于衣襟或随身，避免贴身出汗处",
+          "duration_min": 1,
+          "check": "无皮肤刺激",
+          "fail_signal": "皮肤不适"
+        },
+        {
+          "seq": 3,
+          "name": "更换",
+          "action": "香气明显变淡时更换香材",
+          "duration_min": 5,
+          "check": "香气可辨",
+          "fail_signal": "香气散尽"
+        }
+      ]
+    },
+    "香牌": {
+      "level": "L3",
+      "source": "本产品新建，待校准",
+      "steps": [
+        {
+          "seq": 1,
+          "name": "佩戴",
+          "action": "佩于胸前或悬挂，避免长时间泡水",
+          "duration_min": 1,
+          "check": "无皮肤刺激",
+          "fail_signal": "皮肤不适"
+        },
+        {
+          "seq": 2,
+          "name": "养护",
+          "action": "避免高温与潮湿，定期通风",
+          "duration_min": 2,
+          "check": "无霉变",
+          "fail_signal": "受潮或串味"
+        },
+        {
+          "seq": 3,
+          "name": "收纳",
+          "action": "不佩戴时收入香盒",
+          "duration_min": 1,
+          "check": "无串味",
+          "fail_signal": "串味"
+        }
+      ]
+    },
+    "香膏": {
+      "level": "L3",
+      "source": "本产品新建，待校准",
+      "steps": [
+        {
+          "seq": 1,
+          "name": "取用",
+          "action": "以指腹或小匙取少量",
+          "duration_min": 1,
+          "check": "取量适度",
+          "fail_signal": "取量过多"
+        },
+        {
+          "seq": 2,
+          "name": "涂抹",
+          "action": "涂于手腕或耳后，避开破损皮肤",
+          "duration_min": 2,
+          "check": "无刺激",
+          "fail_signal": "皮肤不适"
+        },
+        {
+          "seq": 3,
+          "name": "收纳",
+          "action": "盖紧避光保存",
+          "duration_min": 1,
+          "check": "密封",
+          "fail_signal": "挥发或变质"
+        }
+      ]
+    }
+  },
+  "avoid": {
+    "materials": [
+      {
+        "name": "麝香（天然）",
+        "action": "block",
+        "replacement": [
+          "排草",
+          "麝香（人工）"
+        ],
+        "message": "古方原用麝香，今以排草类植物香材或人工麝香重构；不得暗示气味或功效等同",
+        "level": "L1",
+        "source": "knowledge/材-香药性味与配伍角色表.md 2.5 法规与伦理边界"
+      },
+      {
+        "name": "龙脑（天然冰片）",
+        "action": "block",
+        "replacement": [
+          "合成冰片"
+        ],
+        "message": "天然品涉保护物种，改用合成冰片并标注「合成」",
+        "level": "L1",
+        "source": "knowledge/材-香药性味与配伍角色表.md 2.5"
+      },
+      {
+        "name": "麝香（人工）",
+        "action": "warn",
+        "replacement": [],
+        "message": "合法可用，须标注「人工麝香」，用量不超过 0.5%",
+        "level": "L1",
+        "source": "knowledge/材-香药性味与配伍角色表.md 2.5"
+      },
+      {
+        "name": "苏合香",
+        "action": "warn",
+        "replacement": [],
+        "message": "进口树脂，来源须可溯",
+        "level": "L1",
+        "source": "knowledge/材-香药性味与配伍角色表.md 2.5"
+      },
+      {
+        "name": "安息香",
+        "action": "warn",
+        "replacement": [],
+        "message": "来源须可溯",
+        "level": "L1",
+        "source": "knowledge/材-香药性味与配伍角色表.md 2.5"
+      },
+      {
+        "name": "甲香",
+        "action": "warn",
+        "replacement": [],
+        "message": "动物源香材，出口阿联酋须做清真评估",
+        "level": "L2",
+        "source": "knowledge/材-香药性味与配伍角色表.md 2.4 禁忌与边界"
+      },
+      {
+        "name": "沉香",
+        "action": "note",
+        "replacement": [],
+        "message": "出口须 CITES 证明；本产品只给用香建议，不给采购与贸易指引",
+        "level": "L2",
+        "source": "香道包出口清单（具体文件待复核）",
+        "needs_source_check": true
+      }
+    ],
+    "audiences": [
+      {
+        "key": "pregnant",
+        "action": "refuse",
+        "message": "孕期用香请先咨询医生，本产品不出具体方案",
+        "level": "L1",
+        "source": "references/redlines.md 伦理第 11 条"
+      },
+      {
+        "key": "infant",
+        "action": "refuse",
+        "message": "婴幼儿照护环境用香请先咨询医生，本产品不出具体方案",
+        "level": "L1",
+        "source": "references/redlines.md 伦理第 11 条"
+      },
+      {
+        "key": "respiratory",
+        "action": "refuse",
+        "message": "呼吸道敏感人群用香请先咨询医生，本产品不出具体方案",
+        "level": "L1",
+        "source": "references/redlines.md 伦理第 11 条"
+      }
+    ],
+    "notes": [
+      {
+        "text": "香材禁忌列中的中医证候表述属传统说法，不构成医学建议",
+        "level": "L2",
+        "source": "knowledge/材-香药性味与配伍角色表.md 禁忌与边界列"
+      }
+    ]
+  }
+}

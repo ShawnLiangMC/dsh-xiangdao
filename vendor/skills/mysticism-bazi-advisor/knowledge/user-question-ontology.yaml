@@ -1,0 +1,196 @@
+version: "1.0"
+asset: p1-user-question-ontology
+language: zh-CN
+purpose: 将用户问题标准化为可路由、可校验、可审计的八字分析请求
+
+common_fields:
+  necessary_input_levels:
+    required: 缺失时不得进入对应主模块
+    conditional: 仅在特定分析深度或分支下需要
+    optional: 可提升解释质量，但不得作为事实臆造
+  output_views:
+    chart: 排盘视图
+    conclusion: 结论摘要
+    evidence: 证据链与反证
+    timeline: 时间轴
+    action: 行动建议
+    uncertainty: 不确定性与变化条件
+  global_prohibitions:
+    - 不得把传统命理解释表述为科学事实、医学诊断、法律意见或投资保证
+    - 不得在出生时间、历法、地点或性别口径不明时伪造精确命盘
+    - 不得仅凭单一十神、神煞、格局或五行数量下结论
+    - 不得推导死亡、寿命、灾祸必然发生、犯罪倾向或受保护属性优劣
+    - 不得替用户做不可逆的医疗、法律、财务或关系决策
+    - 不得把第三方隐私、心理状态、忠诚度或行为动机当作已知事实
+
+intents:
+  - id: charting
+    name: 排盘
+    examples: ["帮我排八字", "我的四柱是什么", "看五行强弱"]
+    necessary_inputs:
+      required:
+        - birth_date: 出生年月日；注明公历或农历
+        - birth_time: 出生时分；未知时标记 unknown
+        - birth_place: 出生地，至少城市或时区
+      conditional:
+        - calendar_conversion_rule: 涉及农历、真太阳时或早晚子时争议时
+        - gender_rule: 所用流派以性别决定大运顺逆时
+      optional:
+        - known_chart: 用户已有四柱，供交叉校验
+    primary_module: chart_engine
+    auxiliary_modules: [calendar_normalization, time_zone_and_solar_time, chart_validation]
+    prohibited_inferences:
+      - 出生时间未知时不得补出时柱
+      - 未声明历法与换日规则时不得声称唯一排盘
+      - 排盘结果不得直接等同于吉凶结论
+    output_views: [chart, evidence, uncertainty]
+
+  - id: career
+    name: 事业
+    examples: ["适合什么工作", "今年能升职吗", "该不该转行"]
+    necessary_inputs:
+      required: [validated_chart_or_birth_data]
+      conditional:
+        - target_period: 问流年、跳槽或晋升时
+        - current_context: 行业、岗位、阶段与现实约束
+      optional: [career_history, decision_options]
+    primary_module: career_analysis
+    auxiliary_modules: [structure_and_useful_elements, ten_gods, luck_cycles, annual_timing, reality_context]
+    prohibited_inferences:
+      - 不得保证录用、升职、创业成功或具体收入
+      - 不得仅凭官杀、印星或食伤断定职业
+      - 不得忽略能力、经验、行业周期和选择成本
+    output_views: [conclusion, evidence, timeline, action, uncertainty]
+
+  - id: relationship
+    name: 关系
+    examples: ["感情运如何", "我们合适吗", "什么时候结婚"]
+    necessary_inputs:
+      required: [validated_chart_or_birth_data]
+      conditional:
+        - other_party_chart_or_birth_data: 合盘时需要，并应确认获授权使用
+        - target_period: 问相识、结婚或关系变化时
+        - relationship_context: 现实关系状态
+      optional: [communication_patterns, decision_options]
+    primary_module: relationship_analysis
+    auxiliary_modules: [ten_gods, spouse_palace, combinations_and_clashes, luck_cycles, annual_timing, reality_context]
+    prohibited_inferences:
+      - 不得断言第三方出轨、忠诚度、性取向、人格或真实动机
+      - 不得保证结婚、离婚、复合或具体日期
+      - 不得将冲合刑害直接等同于现实事件
+    output_views: [conclusion, evidence, timeline, action, uncertainty]
+
+  - id: wealth
+    name: 财富
+    examples: ["财运怎么样", "适合投资吗", "哪年赚钱多"]
+    necessary_inputs:
+      required: [validated_chart_or_birth_data]
+      conditional:
+        - target_period: 问具体年份或阶段时
+        - financial_context: 收入结构、负债、风险承受能力
+      optional: [career_context, decision_options]
+    primary_module: wealth_analysis
+    auxiliary_modules: [structure_and_useful_elements, wealth_stars, luck_cycles, annual_timing, reality_context]
+    prohibited_inferences:
+      - 不得承诺收益、预测证券价格或给出确定性买卖指令
+      - 不得把财星数量等同于财富规模
+      - 不得替代持牌财务建议或忽视现金流与风险
+    output_views: [conclusion, evidence, timeline, action, uncertainty]
+
+  - id: health
+    name: 健康
+    examples: ["身体要注意什么", "会得什么病", "今年健康如何"]
+    necessary_inputs:
+      required: [validated_chart_or_birth_data]
+      conditional:
+        - target_period: 问阶段性趋势时
+        - reported_symptoms: 用户主动提供时仅作现实背景
+      optional: [lifestyle_context, medical_checkup_context]
+    primary_module: health_tendency_analysis
+    auxiliary_modules: [five_elements_balance, seasonal_strength, luck_cycles, annual_timing, safety_triage]
+    prohibited_inferences:
+      - 不得诊断疾病、预测发病或替代医生
+      - 不得推断寿命、死亡时间、遗传病或精神疾病
+      - 有急症或危险信号时不得继续命理化解释，应优先建议就医
+    output_views: [conclusion, evidence, action, uncertainty]
+
+  - id: naming
+    name: 起名
+    examples: ["给宝宝起名", "公司名怎么取", "改名补五行"]
+    necessary_inputs:
+      required:
+        - naming_subject: 人名、公司名、品牌名或其他
+        - language_and_region: 使用语言、地区与文化语境
+        - constraints: 姓氏、字数、禁用字、风格等
+      conditional:
+        - validated_chart_or_birth_data: 用户明确要求结合八字时
+        - legal_or_registry_constraints: 涉及登记注册时
+      optional: [desired_meaning, candidate_names, phonetic_preferences]
+    primary_module: naming_analysis
+    auxiliary_modules: [chart_engine, structure_and_useful_elements, semantics, phonetics, writing_and_ambiguity, compliance_reminder]
+    prohibited_inferences:
+      - 不得声称名字能改命、治病或保证成功
+      - 不得机械按缺什么补什么
+      - 未核验登记与商标规则时不得声称可注册
+    output_views: [conclusion, evidence, action, uncertainty]
+
+  - id: birth_time_rectification
+    name: 校时
+    examples: ["不知道几点出生", "两个时辰哪个更准", "帮我反推时辰"]
+    necessary_inputs:
+      required:
+        - birth_date: 出生日期与历法
+        - birth_place: 出生地
+        - candidate_time_range: 已知时间范围或候选时辰
+        - dated_life_events: 多个可核对的重大事件及时间
+      conditional:
+        - family_time_clues: 家人记忆、出生证或医院记录
+        - gender_rule: 流派要求时
+      optional: [temperament_and_history, existing_chart_candidates]
+    primary_module: birth_time_rectification
+    auxiliary_modules: [calendar_normalization, candidate_chart_generation, event_backtesting, discrimination_scoring]
+    prohibited_inferences:
+      - 不得从性格描述单点反推唯一时辰
+      - 不得把拟合度最高说成已证实出生时间
+      - 不得使用用户未提供的事件补强候选盘
+    output_views: [chart, evidence, timeline, uncertainty]
+
+  - id: learning
+    name: 学习
+    examples: ["适合学文还是学理", "考试运怎样", "怎么提高学习效率"]
+    necessary_inputs:
+      required: [validated_chart_or_birth_data]
+      conditional:
+        - target_period: 问考试或升学阶段时
+        - learning_context: 年龄、学段、科目和困难
+      optional: [study_habits, decision_options]
+    primary_module: learning_analysis
+    auxiliary_modules: [resource_and_output_stars, structure_and_useful_elements, luck_cycles, annual_timing, reality_context]
+    prohibited_inferences:
+      - 不得断言智商、能力上限或考试必然结果
+      - 不得替代教育评估、心理测评或学习障碍诊断
+      - 不得仅凭印星、食伤决定专业
+    output_views: [conclusion, evidence, timeline, action, uncertainty]
+
+  - id: open_question
+    name: 泛问
+    examples: ["整体看看", "我的命怎么样", "未来会怎样"]
+    necessary_inputs:
+      required: [validated_chart_or_birth_data]
+      conditional:
+        - target_period: 用户关注未来或近期时
+        - priority_topics: 事业、关系、财富、健康、学习等关注顺序
+      optional: [current_context, known_concerns]
+    primary_module: holistic_analysis
+    auxiliary_modules: [chart_validation, structure_and_useful_elements, ten_gods, combinations_and_clashes, luck_cycles, annual_timing]
+    prohibited_inferences:
+      - 不得无限扩展到用户未请求的敏感领域
+      - 不得用单一总评给人生贴宿命标签
+      - 不得在信息不足时给出具体事件和日期
+    output_views: [conclusion, evidence, timeline, action, uncertainty]
+
+routing_defaults:
+  multi_intent: 保留全部意图，选择用户决策最紧迫者为主意图，其余作为辅助视图
+  missing_required_input: 输出缺失字段清单与可降级范围，不进入确定性解释
+  conflicting_input: 并列展示不同口径或候选盘，不静默选定
+  safety_override: health、wealth、relationship 等高风险情境优先触发安全边界

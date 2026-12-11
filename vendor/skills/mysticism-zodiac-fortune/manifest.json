@@ -1,0 +1,131 @@
+{
+  "type": "skillhub-expert-package",
+  "slug": "mysticism-zodiac-fortune",
+  "displayName": "生肖星座运势",
+  "summary": "单一入口的生肖星座运势专家包。内部按意图路由到 6 条能力线（星座运势、二十八星宿、西洋本命盘与行运、每日推送、交付物渲染、术语释义），用户无需选择用哪个技能。全部免 API Key。",
+  "version": "3.5.0",
+  "author": "小浣熊肖恩",
+  "license": "MIT-0",
+  "entrySlug": "mysticism-zodiac-fortune",
+  "skillSlugs": [
+    "mysticism-zodiac-fortune"
+  ],
+  "routing": {
+    "router": "tools/route_query.py",
+    "capabilityLines": 6,
+    "primaryLines": 4,
+    "modifierLines": 2,
+    "rejectTier": true,
+    "fallback": "clarify",
+    "planOnlyFlag": "--plan-only",
+    "selfCheckFlag": "--self-check",
+    "selfCheckMinCases": 156,
+    "singleSourceOfTruth": "路由判据只以 tools/route_query.py 为准；SKILL.md 与 skillsets/ 不重复列关键词表"
+  },
+  "skillVersions": {
+    "mysticism-zodiac-fortune": "3.5.0"
+  },
+  "skills": [
+    {
+      "slug": "mysticism-zodiac-fortune",
+      "namespace": "mysticism-zodiac-fortune"
+    }
+  ],
+  "distribution": {
+    "mode": "whole-package",
+    "zipNamePattern": "mysticism-zodiac-fortune-v<MAJOR>.<MINOR>.<PATCH>.zip",
+    "innerDirRule": "zip 内顶层目录名固定为 mysticism-zodiac-fortune，不带版本号",
+    "selfContained": true,
+    "note": "v3.1.0 起 zip 为整包：内含engine/、knowledge/、render/、tools/ 与本清单，解压即可单技能安装使用，无需另行获取引擎。v3.0.0 的 zip 只含入口目录下的 11 个文档文件，入口 SKILL.md 与 references 六册引用的18 处包级路径全部悬空，已废弃。v3.1.1 起入口上提到包根，zip 内顶层目录自身即技能根。v3.2.0 补入知识资产 `knowledge/mansions/`（28 宿单人档案）与 `knowledge/zodiac-elements.json`，并新增 `tests/`（开发期自测，不随包分发）。v3.3.0 从上游原件 `28-mansions.md` 回填 28 宿的「性格与意象」六字段（关键词/性格/优势/暗面/代表意象/适合领域）到各档 §6，并修复原件 4 处编码损坏；门禁 18 增六字段与编码两条判据。 v3.4.0 修复 F 线（术语解释）产物错配：`route()` 分流里此前没有任何 `CAP_F` 分支，判定 F 之后直接落到 `ENTRY_QUICK` 拿到一张十二星座运势卡（与 v3.1.0 修掉的 B 线缺陷同构，门禁 15 只校验词条存在性、不校验产物交付是该缺陷的存活原因）。新增 `run_glossary()` 与三种形态：命中词条出定义与边界（附章节与行号出处）、未收录如实说明并列实收 16 章节、术语表级请求出目录卡。同时补齐「是指什么」族泛问句式与裸术语反查，修掉同一术语两种问法判定不一致。路由自证新增 9 条 F 线断言覆盖三形态与跨形态一致性。同轮修掉**完全同根的 D 线错配**：`route()` 分流里同样没有 `CAP_D` 分支，「每天早上推给我」此前拿到的是一张星座运势卡。新增 `run_push()` 与三种形态（开启编排 / 关闭 / 问渠道能力），每份产物都显著写明「本包没有投递实现代码，不会自动推送、不会定时发送」——省掉这句就会让用户以为装上能自动推。新增门禁 21「能力线分流覆盖」：静态要求能力线优先型（B/F/D）必须有 `capability == CAP_X` 分支，动态要求五条能力线的真实问句都产得出非空产物且只有 A 线允许出运势卡；配变异两条（摘掉 F 分支、摘掉 D 分支）均实测 effective。`knowledge/glossary.md` 补「附：术语表的已知缺口」段，记录「七政四余」「太岁」等传统天文/历法术语本包未收录、当前如实告知而非编造解释。 v3.5.0 为适配 SkillHub 单次上传 200 个文件的硬上限做依赖精简：v3.4.0 的 zip 实测 585 个条目，其中 472 个在 engine/astro/node_modules 下，成因是打包器对 node_modules 用目录级白名单、把两个依赖包整包放行。本轮按代码实际用量裁到 12 个文件（4 个运行必需 + 3 个合规必需 + 5 个说明文件），删掉 dayjs 的 locale(145)/plugin(74)/esm(224)、circular 的 dist/types(17) 以及运行时无人引用的 moment(538)/moment-timezone(21)/tz-lookup(10)。依据是 horoscope.mjs 只做一次 dayjs 构造、零 plugin 零 locale 调用，而 circular 的 dist/index.js 是自包含 bundle、内部 require() 为 0、moment 系实现已内联其中。验证方式是 C 线六组日期经纬度（含南北半球与东西经）跑本命盘，精简前后 stdout 逐字节一致。同时新增门禁 22「分发件条目数上限」，把平台上限钉成规格常量 200 并配变异（往 zip 追加条目顶过上限）实测有效。",
+    "allowedDomains": [
+      "cdn.jsdelivr.net"
+    ],
+    "allowedDomainsReason": "render/scripts/build_font.py 在渲染字体缺失时从 jsDelivr 的 Google Fonts 镜像下载 Noto Sans SC（OFL 1.1）。包内已随带该字体，此路径仅作构建期兜底，正常运行不触发。",
+    "bundledDirs": [
+      "engine",
+      "knowledge",
+      "render",
+      "skillsets",
+      "tools",
+      "docs",
+      "config",
+      "data",
+      "tests"
+    ],
+    "entryLayout": "包根即技能根：入口 SKILL.md 与 references/ 直接位于包根，skills/<slug>/ 一层已解散。平台按「一个目录 + 该目录根有 SKILL.md」识别技能，此形态与该惯例一致。",
+    "excluded": [
+      "dist",
+      "node_modules",
+      "__pycache__",
+      ".DS_Store",
+      "宿主工具工作态目录",
+      "data/profile.json"
+    ],
+    "excludedReason": {
+      "dist": "打包产物目录，属运行产物，不进包",
+      "node_modules": "整目录默认不进包；只按文件级白名单放行 12 个文件（见下方 nodeModulesPruned）。v3.5.0 前按目录整包放行，把 472 个冗余文件带进 zip",
+      "__pycache__": "编译缓存",
+      ".DS_Store": "系统垃圾文件",
+      "宿主工具工作态目录": "宿主工具的工作态目录，属环境产物而非包内容",
+      "data/profile.json": "含用户档案（生日/星座/农历），属个人信息，绝不进分发件"
+    },
+    "nodeModulesPruned": {
+      "reason": "SkillHub 单次上传的文件数上限为 200。v3.4.0 的 zip 实测 585 个条目，其中 472 个在 engine/astro/node_modules 下，超限近 3 倍，无法上传。成因是打包器对 node_modules 用目录级白名单（dayjs 与 circular-natal-horoscope-js 整包放行），而代码实际只调用其中 4 个文件。",
+      "basis": [
+        "engine/astro/horoscope.mjs 只做 `import dayjs from \"dayjs\"` 与一次 `dayjs(birthDate)` 构造，零 plugin 调用、零 locale 调用（grep 实测：文件中除该 import 与构造外无 dayjs 出现）",
+        "circular-natal-horoscope-js/dist/index.js 是 webpack 自包含单文件（796110 B），内部 require() 调用数为 0；moment 与 moment-timezone 的实现已内联进该 bundle（特征串 momentProperties / moment-timezone / America/New_York 均命中）",
+        "tz-lookup 的实现未出现在 bundle 内（特征串命中 0 次），故该包整体删除",
+        "*.d.ts 是 TypeScript 开发期类型产物，运行时（node ESM 解析 main 字段）不读取"
+      ],
+      "removed": {
+        "engine/astro/node_modules/dayjs/locale": 145,
+        "engine/astro/node_modules/dayjs/plugin": 74,
+        "engine/astro/node_modules/dayjs/esm": 224,
+        "engine/astro/node_modules/dayjs/index.d.ts": 1,
+        "engine/astro/node_modules/dayjs/locale.json": 1,
+        "engine/astro/node_modules/circular-natal-horoscope-js/dist/types": 17,
+        "engine/astro/node_modules/moment": 538,
+        "engine/astro/node_modules/moment-timezone": 21,
+        "engine/astro/node_modules/tz-lookup": 10,
+        "engine/astro/node_modules/.package-lock.json": 1,
+        "合计": 1032
+      },
+      "kept": [
+        "engine/astro/node_modules/circular-natal-horoscope-js/LICENSE",
+        "engine/astro/node_modules/circular-natal-horoscope-js/README.md",
+        "engine/astro/node_modules/circular-natal-horoscope-js/dist/index.js",
+        "engine/astro/node_modules/circular-natal-horoscope-js/package.json",
+        "engine/astro/node_modules/dayjs/.editorconfig",
+        "engine/astro/node_modules/dayjs/CHANGELOG.md",
+        "engine/astro/node_modules/dayjs/LICENSE",
+        "engine/astro/node_modules/dayjs/README.md",
+        "engine/astro/node_modules/dayjs/dayjs.min.js",
+        "engine/astro/node_modules/dayjs/package.json",
+        "engine/astro/node_modules/moment/LICENSE",
+        "engine/astro/node_modules/moment-timezone/LICENSE"
+      ],
+      "keptNote": "4 个运行必需（circular 的 dist/index.js 与 package.json、dayjs 的 dayjs.min.js 与 package.json）；3 个合规必需（circular 的 Unlicense、dayjs 的 MIT、moment 与 moment-timezone 的 MIT，后两者因实现内联进 bundle 而必须随分发保留协议原文）；5 个说明文件合计不到 100 KB。",
+      "verification": "C 线（西洋本命盘）六组日期/经纬度跑 horoscope.mjs，精简前后 stdout 逐字节一致（md5 全部相同）：1990-06-15 北京、1975-12-31 伦敦、2000-01-01 纽约、1960-07-20 东京、1985-03-03 悉尼（南半球）、1978-09-09 布宜诺斯艾利斯（南半球/西经）。",
+      "result": {
+        "filesBefore": 585,
+        "filesAfter": 125,
+        "limit": 200
+      },
+      "futureExtension": "若将来要启用 dayjs 的 plugin 或 locale，需在 engine/astro 下重新 `npm install dayjs` 取回对应文件，把它加入 tools/pack.py 的 RUNTIME_NODE_MODULE_FILES 与 tools/selftest.py 的 SPEC_DIST_NODE_MODULE_FILES，并重算 zip 条目数（门禁 22 上限 200）。"
+    },
+    "integrityGate": "tools/selftest.py 门禁 16「分发完整性」：校验 zip 内实际包含入口 SKILL.md 与 references 六册引用的全部包级路径，缺失即判红；门禁 17 逐个校验 C 线所需的 12 个 node 依赖文件；门禁 22 校验 zip 条目数不超过平台上限 200",
+    "testsNote": "tests/ 随包分发：验收要求「解包目录里测试能跑」，故不能排除。本包零第三方 Python 依赖是既定约束，故 tests/ 不依赖 pytest —— conftest.py 让同一份断言在有 pytest 时被收集、无 pytest 时以 `python3 tests/test_xxx.py` 直跑。"
+  },
+  "upstream": {
+    "note": "v2.0.0 曾由 6 个独立上游 slug 合并而来，合并前的原始出处、ownerId 与授权条款见 docs/来源与授权.md 与 docs/upstream-meta/。合并后对外只有本 slug 一个发布主体。",
+    "mergedFrom": [
+      "daily-astro",
+      "horoscope-daily",
+      "western-sun-signs",
+      "fortune-daily",
+      "aistro",
+      "star-mansion-master"
+    ],
+    "breakingChange": "v3.0.0 起统一为单一入口，原 6 个 slug 不再单独分发。已单独安装过其中任一 slug 的用户需改装本入口包。v3.1.0 不含破坏性变更：入口 slug、路由判据、引擎行为与 v3.0.0 完全一致，只改分发形态（zip 由纯文档改为整包）。"
+  }
+}

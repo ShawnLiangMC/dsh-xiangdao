@@ -1,0 +1,18 @@
+schema_version: "1.0"
+author: 小浣熊肖恩
+languages: [zh-CN, en]
+scope: 受控界面与解释词表；英文为功能性释义，不表示文化概念完全对等。
+terms:
+  - {id: almanac, zh-CN: 黄历, en: Chinese almanac}
+  - {id: date_selection, zh-CN: 择吉, en: auspicious date selection}
+  - {id: suitable, zh-CN: 宜, en: traditionally considered suitable}
+  - {id: unsuitable, zh-CN: 忌, en: traditionally considered unsuitable}
+  - {id: lunar_calendar, zh-CN: 农历, en: Chinese lunisolar calendar}
+  - {id: solar_term, zh-CN: 节气, en: solar term}
+  - {id: evidence_level, zh-CN: 证据等级, en: evidence level}
+  - {id: reference_only, zh-CN: 仅供民俗文化参考, en: for cultural and folklore reference only}
+  - {id: no_guarantee, zh-CN: 不构成结果保证, en: does not guarantee outcomes}
+translation_rules:
+  - 首次出现保留中文主词并附英文解释。
+  - 不把民俗判断翻译为科学结论或确定性预测。
+  - 地区性含义必须绑定已批准的 region_pack_id。

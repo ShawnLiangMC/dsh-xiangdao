@@ -1,0 +1,9 @@
+version: 1.0.0
+scope: 普通话规则示范，不替代方言数据集
+blocked_syllable_sequences:
+  - {sequence: si-wang, note: 易产生负面联想}
+  - {sequence: po-chan, note: 易产生财务负面联想}
+  - {sequence: bing-can, note: 易产生健康负面联想}
+policy:
+  dialect_without_dataset: unverified
+  exact_frequency_without_dataset: forbidden

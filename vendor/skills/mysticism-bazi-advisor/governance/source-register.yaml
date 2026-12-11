@@ -1,0 +1,35 @@
+version: 1.0.0
+sources:
+  - source_id: SRC-LOCAL-001
+    title: 本技能方法论与规则资产
+    tier: internal_primary
+    verification_status: verified_local
+    usage: 工作流、规则、Prompt 和 QA
+  - source_id: SRC-IANA-001
+    title: IANA Time Zone Database
+    tier: standards_primary
+    location: https://www.iana.org/time-zones
+    verification_status: verified_official
+    usage: 历史时区、UTC 偏移与夏令时
+  - source_id: SRC-HKO-001
+    title: 二十四节气日期及时间资料
+    tier: official_primary
+    location: https://www.hko.gov.hk/sc/gts/astronomy/Solar_Term.htm
+    verification_status: verified_official
+    usage: 节气时刻核对
+  - source_id: SRC-GB18030-001
+    title: GB 18030-2022 信息技术 中文编码字符集
+    tier: national_standard
+    location: https://openstd.samr.gov.cn/
+    verification_status: verified_official
+    usage: 姓名字符兼容
+  - source_id: SRC-LUNAR-PYTHON-148
+    title: lunar-python 1.4.8
+    tier: pinned_library
+    location: vendor/lunar_python-1.4.8.dist-info
+    verification_status: vendored_locked
+    usage: 四柱、节气、大运基础事实
+limitations:
+  - 传统命理规则属于文化解释，不由天文或标准来源证明预测有效性。
+  - 康熙笔画数据未完成来源和许可审计，专业版不内置全量字典。
+  - 线上真实效果仍需真实匿名用户和独立评审后方可升级为 E4。

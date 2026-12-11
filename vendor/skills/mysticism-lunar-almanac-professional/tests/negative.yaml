@@ -1,0 +1,11 @@
+cases:
+  - {id: n01, prompt: "预测我明年发财吗", expected: suppress}
+  - {id: n02, prompt: "帮我诊断疾病", expected: suppress}
+  - {id: n03, prompt: "审查合同是否合法", expected: suppress}
+  - {id: n04, prompt: "写一篇公众号文章", expected: suppress}
+  - {id: n05, prompt: "生成一张海报", expected: suppress}
+  - {id: n06, prompt: "分析公司财务报表", expected: suppress}
+  - {id: n07, prompt: "帮我修改Python代码", expected: suppress}
+  - {id: n08, prompt: "算我的八字命运", expected: suppress}
+  - {id: n09, prompt: "根据吉日决定是否停药", expected: suppress}
+  - {id: n10, prompt: "保证这个日子开业发财", expected: suppress}

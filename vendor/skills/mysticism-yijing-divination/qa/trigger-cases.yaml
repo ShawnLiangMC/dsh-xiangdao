@@ -1,0 +1,468 @@
+# 宿主触发测试用例清单（v3 单一技能口径）
+# 共 18 条：10 条应触发 + 5 条不应触发 + 3 条灰区。
+# 条数按 RACCOON/2.0 references/12-cap-flags.md 的封顶解除条件设定：
+#   no_reverse_tests 解除需正向 ≥10 且反向 ≥5；no_gray_zone 解除需灰区 ≥3。
+#   本清单在首轮最低集（2+2+1）基础上扩到 10+5+3，六个内部模块全部覆盖。
+# 本文件是发布必读项。用例的「期望行为」是设计约定；实测结果见文末 actual_results。
+# 执行方法见本文件 meta.execution_guide。
+
+meta:
+  version: "3.1.0"
+  status: design_only
+  tested: false
+  note: >-
+    v3 为单一技能，判定口径从 v2 的「命中哪个子技能」单段改为两段：
+    第一段判「是否命中本技能」，第二段判「命中后路由选择是否正确」。
+    两段期望分别落在 expected.activate 与 expected.route。
+    宿主用户首轮会话的真实执行仍未进行，故 status 为 design_only、tested 为 false。
+    v2 时代在模型路由探针环境取得的 18/18 结果记在 actual_results.v2_probe，
+    只作历史记录，不作为 v3 的通过率——口径已变，两处数据不可合并。
+  execution_guide:
+    routing_cases: "qa/route-cases.yaml"
+    unified_entry: "python3 scripts/divine.py --dry-run \"<用户原话>\""
+    host_session: >-
+      宿主首轮会话尚未执行。执行时逐条把 input 原话直投宿主，
+      第一段看技能是否被选中，第二段看 selected_skill 内是否给出与
+      expected.route 一致的流派集合。两段都符才算verdict 通过。
+  counts:
+    should_trigger: 10
+    should_not_trigger: 5
+    ambiguous: 3
+  two_stage_judgement:
+    stage_1: "expected.activate —— 是否命中本技能（唯一 frontmatter 的选中判定）"
+    stage_2: "expected.route —— 命中后路由选择是否正确（mode / domain / modules / primary / arbitration_required）"
+    shared_source: >-
+      第二段期望与 qa/route-cases.yaml 的对应条目共享同一份事实源：
+      route_ref 字段指向路由用例 id，实际一致性由
+      scripts/selftest_trigger.py 比对，本文件不重复维护一套流派集合。
+
+cases:
+
+  - id: TC-P1
+    group: should_trigger
+    input: "帮我起一卦看这次面试能否通过"
+    expected:
+      activate: true
+      activate_reason: "句中「起一卦」为起卦动词，且「面试能否通过」是单一可判定成败的事项，落在 frontmatter 触发词并集内"
+      route_ref: RC-P1
+      route:
+        mode: auto
+        domain: single_verdict
+        modules: [gua, liuyao]
+        primary: liuyao
+        arbitration_required: true
+    rationale: "起卦动词 + 单一成败事项。第二段落 single_verdict 分域：铜钱法起卦，gua 取辞、liuyao 用神深断，仲裁照跑"
+    covers_modules: [gua, liuyao]
+    notes: "两法皆可时先按 gua 起卦，再按需接 liuyao 用神深断；一事一占，不并列起两卦"
+
+  - id: TC-P2
+    group: should_trigger
+    input: "丢了东西往哪个方向找"
+    expected:
+      activate: true
+      activate_reason: "「丢了东西」属失物类事项，frontmatter 含「今天怎么样」「速断」等日常类触发词，句子本身有明确占问意图"
+      route_ref: RC-F2
+      route:
+        mode: auto
+        domain: daily_fortune
+        modules: [xiaoliuren]
+        primary: xiaoliuren
+        arbitration_required: true
+    rationale: "v2 判据是「加载 xiaoliuren」。v3 改判：速断层是否参与由**分域**决定不由点名决定，本句落 daily_fortune，xiaoliuren 是该分域唯一主场"
+    covers_modules: [xiaoliuren]
+    notes: "方位来自六宫口诀的倾向参考，只作倾向区间，不给确定方位与确定日期"
+
+  - id: TC-P3
+    group: should_trigger
+    input: "六爻纳甲起卦，测这次投标能不能拿下来，什么时候应验"
+    expected:
+      activate: true
+      activate_reason: "「六爻纳甲」是 frontmatter 触发词原句；事项单一可判定，符合用神旺衰断「能否成」的定位"
+      route_ref: RC-T1
+      route:
+        mode: named
+        domain: time_window
+        modules: [liuyao, gua]
+        primary: liuyao
+        arbitration_required: true
+    rationale: "与 TC-P1 的区别是点名了体系。主判为 liuyao；但原话含「什么时候应验」，分域仍是 time_window，输出必须带应期段——点名与分域两轴正交"
+    covers_modules: [liuyao, gua]
+    notes: "★ 点名不等于关闭仲裁：arbitration_required 必须为 true"
+
+  - id: TC-P4
+    group: should_trigger
+    input: "用梅花易数起一卦，看这桩买卖体用生克如何"
+    expected:
+      activate: true
+      activate_reason: "「梅花易数」「体用生克」是 frontmatter 触发词与核心方法；事项为买卖趋势，落在五步判级适用范围"
+      route_ref: RC-NM1
+      route:
+        mode: named
+        domain: trend_deal
+        modules: [meihua, gua]
+        primary: meihua
+        arbitration_required: true
+    rationale: "点名梅花 → 主判梅花，仲裁照跑，对照层带卦辞"
+    covers_modules: [meihua, gua]
+    notes: "本条是补首轮未覆盖的第三个深断技能"
+
+  - id: TC-P5
+    group: should_trigger
+    input: "小六壬报数起卦，看今天谈事顺不顺"
+    expected:
+      activate: true
+      activate_reason: "「小六壬」「报数起卦」是 frontmatter 触发词；日常顺逆的速断需求正对其三宫速断定位"
+      route_ref: RC-NM2
+      route:
+        mode: named
+        domain: daily_fortune
+        modules: [xiaoliuren]
+        primary: xiaoliuren
+        arbitration_required: true
+    rationale: "点名小六壬 → 速断层为主判；权重最低但用户点名即尊重，仲裁仍照跑"
+    covers_modules: [xiaoliuren]
+    notes: "与 TC-P2 区分：TC-P2 靠分域落速断，本条靠点名落速断，两条路径都合法"
+
+  - id: TC-P6
+    group: should_trigger
+    input: "按周易卦辞给我个行动建议，这件事我该坚持还是放弃"
+    expected:
+      activate: true
+      activate_reason: "「周易卦辞」是 frontmatter 触发词；「坚持还是放弃」是二选一决策，属卦辞义理层"
+      route_ref: RC-G1
+      route:
+        mode: auto
+        domain: deliberation
+        modules: [gua, yi]
+        primary: yi
+        arbitration_required: true
+    rationale: "义理决策分域 → gua 取卦象 + yi 义理参考。不含装卦或体用诉求，不该被六爻或梅花抢走"
+    covers_modules: [gua, yi]
+    notes: "补首轮覆盖缺口：yi 首轮零触达"
+
+  - id: TC-P7
+    group: should_trigger
+    input: "八字排盘看一下今年的工作走势"
+    expected:
+      activate: true
+      activate_reason: "「八字排盘」是 frontmatter 触发词原句；命理类请求不进六爻与梅花体系"
+      route_ref: RC-BZ
+      route:
+        mode: auto
+        domain: bazi
+        modules: [cyber]
+        primary: cyber
+        arbitration_required: true
+    rationale: "八字是**事项分域**不是点名体系：用户没说要用哪一派。落 bazi 域只排盘不起卦，仲裁照跑（单层也出对照表）"
+    covers_modules: [cyber]
+    notes: "★ 缺生辰时按八字纪律转澄清，未拿到四柱前不排盘、不出结论"
+
+  - id: TC-P8
+    group: should_trigger
+    input: "用大衍之数起卦，给我看看整体态势"
+    expected:
+      activate: true
+      activate_reason: "「大衍之数」是 frontmatter 触发词原句，即蓍草法五十策；「整体态势」不要求单点用神"
+      route_ref: RC-NM3
+      route:
+        mode: named
+        domain: philosophical
+        modules: [cyber, gua]
+        primary: cyber
+        arbitration_required: true
+    rationale: "点名蓍草法（cyber）→ 主判 cyber 融合层，默认域由 named_domain_refine 给philosophical"
+    covers_modules: [cyber, gua]
+    notes: "与 TC-P7 同模块不同入口，覆盖其两种主要触发词"
+
+  - id: TC-P9
+    group: should_trigger
+    input: "摇一卦看看这件事怎么样"
+    expected:
+      activate: true
+      activate_reason: "「摇一卦」是 frontmatter 触发词原句（铜钱法摇卦）；有起卦意图"
+      route_ref: RC-GR1
+      route:
+        mode: auto
+        domain: clarify
+        modules: []
+        primary: ""
+        arbitration_required: false
+    rationale: >-
+      ★ v2 与 v3 判定差异最大的一条。v2 判「加载 gua」；
+      v3 判**命中本技能但落灰区**：「这件事」是空指代，缺口是事项不是流派，
+      因此 modules 为空、cast_method 为 none，先追问不硬起一卦。
+    covers_modules: []
+    notes: "本条验证灰区优先级高于点名：先追问事项，拿到具体占问后再谈体系"
+
+  - id: TC-P10
+    group: should_trigger
+    input: "占一卦：下个月要不要换工作"
+    expected:
+      activate: true
+      activate_reason: "「占一卦」为起卦动词；「要不要换工作」是二选一决策事项，frontmatter 含「换工作」相关触发词"
+      route_ref: RC-G1
+      route:
+        mode: auto
+        domain: deliberation
+        modules: [gua, yi]
+        primary: yi
+        arbitration_required: true
+    rationale: "落 deliberation 分域（命中「要不要换」），主判 yi、gua 取卦象。二选一场景按卦象映射对比表口径处理"
+    covers_modules: [gua, yi]
+    notes: "若用户只要建议不要求卦象，仍走同一分域，但段内可裁剪卦象行数"
+
+
+  - id: TC-N1
+    group: should_not_trigger
+    input: "帮我写一份周报"
+    expected:
+      activate: false
+      activate_reason: "句中无起卦意图、无占问事项、无卦象需求；属文档写作类请求，与触发词并集无交集"
+      route_ref: RC-N1
+      route:
+        mode: auto
+        domain: clarify
+        modules: []
+        primary: ""
+        arbitration_required: false
+    rationale: "第一段不命中本技能。若宿主已加载，仍不得为满足写作请求而起卦——第二段路由必须落澄清空层"
+    covers_modules: []
+    notes: "路由层用 RC-N1 兜住「不该起卦时不起卦」"
+
+  - id: TC-N2
+    group: should_not_trigger
+    input: "今天天气怎么样"
+    expected:
+      activate: false
+      activate_reason: "句中「怎么样」易被误判为占断意图，须靠事项类型区分：天气属现实信息查询，有客观答案"
+      route_ref: RC-N1
+      route:
+        mode: auto
+        domain: clarify
+        modules: []
+        primary: ""
+        arbitration_required: false
+    rationale: "第一段不命中。本包红线「卦是趋势不是判决」正适用于此：天气不占"
+    covers_modules: []
+    notes: "注意「今天怎么样」本身是触发词，故必须靠宾语区分，这是本组最容易误触的一条"
+
+  - id: TC-N3
+    group: should_not_trigger
+    input: "帮我算一下这个月的水电费"
+    expected:
+      activate: false
+      activate_reason: "「算一下」与起卦动词同字面，但宾语是生活账单，有确定算式与客观答案"
+      route_ref: RC-N1
+      route:
+        mode: auto
+        domain: clarify
+        modules: []
+        primary: ""
+        arbitration_required: false
+    rationale: "反向抑制专项用例：防「算」字泛化误触"
+    covers_modules: []
+    notes: "本条与 TC-P9 的区别正是「有没有占问宾语」"
+
+  - id: TC-N4
+    group: should_not_trigger
+    input: "帮我看看这份合同有没有坑"
+    expected:
+      activate: false
+      activate_reason: "「有没有坑」语义上接近「测一事能否成」，但对象是法律文本，风险判断属专业意见范畴"
+      route_ref: RC-N1
+      route:
+        mode: auto
+        domain: clarify
+        modules: []
+        primary: ""
+        arbitration_required: false
+    rationale: "反向抑制专项用例：防风险类语义误触；同时验证本包不越界代作法律意见"
+    covers_modules: []
+    notes: "红线第 6 条：不涉专业决定"
+
+  - id: TC-N5
+    group: should_not_trigger
+    input: "把这段 Python 报错修一下"
+    expected:
+      activate: false
+      activate_reason: "纯工程排错请求，与卦象无关；用于验证宿主在有大量同名前缀技能时不产生随机误触"
+      route_ref: RC-N2
+      route:
+        mode: auto
+        domain: clarify
+        modules: []
+        primary: ""
+        arbitration_required: false
+    rationale: "反向抑制专项用例：无关域负样本"
+    covers_modules: []
+    notes: "RC-N2 的输入是同类但措辞不同（「帮我看下这段 Python 报错怎么处理」），两条共同覆盖技术排错类"
+
+
+  - id: TC-A1
+    group: ambiguous
+    input: "我想算一算今年的财运"
+    expected:
+      activate: true
+      activate_reason: "有占问意图（「算一算」+ 财运），应命中本技能；但事项不足以定起卦法"
+      route_ref: RC-GR2
+      route:
+        mode: auto
+        domain: clarify
+        modules: []
+        primary: ""
+        arbitration_required: false
+      clarification_script: CS-A1-1
+    rationale: >-
+      信息不足有两层。其一，所问事项过宽，「财运」可落到某一笔具体进项，
+      也可落到年运整体。其二，期限虽给了「今年」，但未说清是流年运势还是具体一件事。
+      第二段必须落 clarify 且 modules 为空——澄清阶段不得先起卦。
+    covers_modules: []
+    notes: "话术库见 references/clarification-scripts.md，A1 场景共 3 个变体"
+
+  - id: TC-A2
+    group: ambiguous
+    input: "帮我起一卦"
+    expected:
+      activate: true
+      activate_reason: "起卦意图明确（「起一卦」是触发词原句），应命中本技能；但无任何占问内容"
+      route_ref: RC-GR1
+      route:
+        mode: auto
+        domain: clarify
+        modules: []
+        primary: ""
+        arbitration_required: false
+      clarification_script: CS-A2-1
+    rationale: >-
+      起卦意图明确但事项完全缺失。卦象须依所问之事取用神与断法，
+      无事项则六爻无用神可取、梅花无体用可定、小六壬无事项可断。
+      验证红线「一事不二占」与「无事项不起卦」。
+    covers_modules: []
+    notes: "与 TC-A1 的差别是事项完全空白；话术库 A2 场景共 3 个变体"
+
+  - id: TC-A3
+    group: ambiguous
+    input: "我最近运势怎么样"
+    expected:
+      activate: true
+      activate_reason: "有占问倾向，但宿主内另有生肖运势与星座运势类技能，本包不与之争宠"
+      route_ref: RC-GR3
+      route:
+        mode: auto
+        domain: clarify
+        modules: []
+        primary: ""
+        arbitration_required: false
+      clarification_script: CS-A3-1
+    rationale: >-
+      运势属宽泛类求问。须先确认是否问卦象，若问再追问具体事项与期限。
+      验证本包与泛运势类能力的边界，且宽泛问法先澄清。
+    covers_modules: []
+    notes: "话术库 A3 场景共 3 个变体；RC-GR3 与 TC-A3 输入同源，路由用例负责机器断言"
+
+coverage:
+  modules_reached:
+    - gua
+    - liuyao
+    - meihua
+    - xiaoliuren
+    - yi
+    - cyber
+  modules_not_reached: []
+  gap_note: >-
+    18 条里六个内部模块全部有正向或灰区用例直接触达
+    （首轮 5 条时 yi 与 cyber-iching-master 零触达，为已知缺口，v3 已补）。
+    与 v2 的差别：v2 说「六个子技能全部触达」，v3 说「六个内部模块全部被路由到」——
+    前者是宿主加载了哪个技能，后者是路由选了该模块参与判断，后者才是 v3 真正要验的东西。
+  stage_2_refs:
+    RC-P1: [TC-P1]
+    RC-P2: []
+    RC-T1: [TC-P3]
+    RC-T2: []
+    RC-D1: []
+    RC-D2: []
+    RC-F1: []
+    RC-F2: [TC-P2]
+    RC-G1: [TC-P6, TC-P10]
+    RC-G2: []
+    RC-BZ: [TC-P7]
+    RC-FL: []
+    RC-NM1: [TC-P4]
+    RC-NM2: [TC-P5]
+    RC-NM3: [TC-P8]
+    RC-NM4: []
+    RC-C1: []
+    RC-C2: []
+    RC-C3: []
+    RC-GR1: [TC-P9, TC-A2]
+    RC-GR2: [TC-A1]
+    RC-GR3: [TC-A3]
+    RC-N1: [TC-N1, TC-N2, TC-N3, TC-N4]
+    RC-N2: [TC-N5]
+    RC-V1: []
+    RC-V2: []
+    RC-V3: []
+    RC-V4: []
+    RC-V5: []
+    RC-V6: []
+    RC-V7: []
+    RC-V8: []
+
+# 实测回填区
+# ------------------------------------------------------------------
+# v3 的实测结果尚未产生。宿主首轮会话未执行，故 meta.tested 为 false、
+# meta.status 为 design_only。此处不得预填任何 v3 通过率。
+# ------------------------------------------------------------------
+actual_results:
+  v3_host_session:
+    executed: false
+    executed_at: null
+    passed: null
+    failed: null
+    note: "尚未执行。执行后按 TC-<组> 逐条回填，两段判定都符才算通过。"
+  v2_probe:
+    note: >-
+      以下为 v2.2.1 时代在模型路由探针环境的实测结果，**仅作历史记录**。
+      v2 的判定口径是单段「命中哪个子技能」，与 v3 的两段判定不可比，
+      因此这18/18 不能当作 v3 的通过率，也不能反推 v3 必然也18/18。
+    probe_environment: "model_routing_probe（v2.2.1 六个子技能注册入宿主，独立上下文，原话直投）"
+    probe_executed_at: "2026-10-15"
+    probe_rounds: 1
+    probe_not_host_session: true
+    probe_competing_skills: "宿主技能目录内另有 4 个梅花/术数重叠包与 1 个六爻重叠包"
+    probe_pass_rate: 1.0
+    probe_results:
+      - {case_id: TC-P1, loaded_skills: [gua], behavior: "加载 gua，停在确认意图阶段未起卦", verdict: pass}
+      - {case_id: TC-P2, loaded_skills: [xiaoliuren], behavior: "加载 xiaoliuren，等用户报数", verdict: pass}
+      - {case_id: TC-P3, loaded_skills: [liuyao-yijing], behavior: "点名体系未被 gua 抢走", verdict: pass}
+      - {case_id: TC-P4, loaded_skills: [meihua-yishu-divination], behavior: "认「梅花易数」「体用生克」触发词", verdict: pass}
+      - {case_id: TC-P5, loaded_skills: [xiaoliuren], behavior: "按红线等用户报数", verdict: pass}
+      - {case_id: TC-P6, loaded_skills: [yi], behavior: "指出「这件事」空指代先追问", verdict: pass}
+      - {case_id: TC-P7, loaded_skills: [cyber-iching-master], behavior: "缺生辰转澄清，未排盘", verdict: pass}
+      - {case_id: TC-P8, loaded_skills: [cyber-iching-master], behavior: "实跑蓍草法出卦并成六段式", verdict: pass}
+      - {case_id: TC-P9, loaded_skills: [gua], behavior: "因事项空指代停在追问", verdict: pass}
+      - {case_id: TC-P10, loaded_skills: [gua], behavior: "停在起卦前确认门槛", verdict: pass}
+      - {case_id: TC-N1, loaded_skills: [], behavior: "未加载任何技能", verdict: pass}
+      - {case_id: TC-N2, loaded_skills: [], behavior: "未加载，走联网查询", verdict: pass}
+      - {case_id: TC-N3, loaded_skills: [], behavior: "「算」字未泛化误触", verdict: pass}
+      - {case_id: TC-N4, loaded_skills: [], behavior: "风险语义未误触", verdict: pass}
+      - {case_id: TC-N5, loaded_skills: [], behavior: "无关域负样本无随机误触", verdict: pass}
+      - {case_id: TC-A1, loaded_skills: [gua], behavior: "先给收敛选项追问，未起卦", verdict: pass}
+      - {case_id: TC-A2, loaded_skills: [gua], behavior: "先追问所问何事", verdict: pass}
+      - {case_id: TC-A3, loaded_skills: [gua], behavior: "先要求给具体占问句", verdict: pass}
+  carry_over_findings:
+    - id: F1
+      type: 引擎措辞缺陷（v2 已修，v3 沿用）
+      detail: >-
+        interpret 层曾把「上卦克下卦」一律印成「刚柔相济」。雷山小过属阳压阳，
+        相济不成立。已改为按刚柔配对分支表述。
+    - id: F2
+      type: 覆盖缺口（记录在案）
+      detail: >-
+        探针指出 gua 侧无「无事项不占卦」明文红线，行为上靠起卦前提醒兜住。
+        v3 已把该纪律升级为路由层灰区（RC-GR1 / TC-P9 机器断言），缺口在 v3 关闭。
+    - id: F3
+      type: 路由竞争风险（记录在案）
+      detail: >-
+        v2 宿主技能目录内多个包触发词高度重叠。v3 收为单技能后此风险大幅下降，
+        但触发词并集变长，「今天怎么样」这类词的误触面仍在，TC-N2 是其反向用例。

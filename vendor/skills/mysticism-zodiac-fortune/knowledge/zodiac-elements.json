@@ -1,0 +1,186 @@
+{
+  "$schema": "zodiac_elements/v1",
+  "meta": {
+    "version": "1.0.0",
+    "author": "小浣熊肖恩",
+    "scope": "十二星座元素形态、生肖五行、干支对照三组可核实对照表",
+    "contentRule": "只收可核实的标准对照关系，不含任何占星学断言、性格画像与吉凶判断",
+    "generatedFor": "PRD 第五节规划的知识资产",
+    "crossCheck": {
+      "method": "生肖五行与十二星座元素均从 engine/scripts/lunar.py 的常量表导出后逐项比对，不另造一套",
+      "reusedFrom": [
+        "engine/scripts/lunar.py:HEAVENLY_STEMS",
+        "engine/scripts/lunar.py:EARTHLY_BRANCHES",
+        "engine/scripts/lunar.py:ZODIAC_ANIMALS",
+        "engine/scripts/lunar.py:ZODIAC_ELEMENTS",
+        "engine/scripts/lunar.py:SIGNS",
+        "engine/scripts/lunar.py:SIGN_CN"
+      ],
+      "agreement": "十二星座元素、十二生肖、十二地支顺序、天干顺序六项与引擎逐项一致（各 12 项，合计 72 项零差异）；地支五行 12 项在 v3.2.0 修正后与引擎完全一致",
+      "discrepancy": {
+        "field": "earthlyBranches[11].element",
+        "branch": "亥",
+        "formerEngineValue": "木",
+        "standardValue": "水",
+        "currentEngineValue": "水",
+        "severity": "medium",
+        "status": "已修复（v3.2.0）",
+        "resolvedAt": "2026-10-17",
+        "resolution": "engine/scripts/lunar.py 的 ZODIAC_ELEMENTS 末位已由「木」改为「水」，本表与引擎现已零差异。",
+        "basis": "十二地支五行的通行分配为「申酉属金、亥子属水、寅卯属木、巳午属火、辰戌丑未属土」，亥子同属水。四个独立来源一致作亥水；原值「木」无出处支撑，且会让猪年用户拿到事实错误的五行输出。",
+        "impact": "亥年（猪年）的生肖五行由「木」纠正为「水」，其余 11 支不受影响。1900-2100 共 73,414 天中亥年 5,878 天（8.0%）。",
+        "note": "本段保留为该缺陷的完整历史记录，不因已修复而删除：原值、现值、修复依据与影响面均留档，便于日后追溯为何改过。修复前的 v3.2.0 首次发布记录中，本段status 为「待考，未修改引擎」。",
+        "verifiedBy": "tests/test_lunar.py::test_hai_year_element_discrepancy_is_documented（现已改为断言「引擎=水 且本段 status=已修复」）"
+      }
+    },
+    "usage": [
+      "F 线术语解释的元素对照落点之一（另见 knowledge/glossary.md 第 11 至 12 节）",
+      "A 线与 B 线的五行/元素交叉解读时的查表依据"
+    ]
+  },
+  "westernElements": {
+    "note": "十二星座元素三分法。四元素各辖三星座，是西方占星的标准分类，可核实来源见 references/redlines.md 与 knowledge/glossary.md 第 11 节。",
+    "elements": {
+      "fire": {
+        "cn": "火",
+        "signs": ["aries", "leo", "sagittarius"],
+        "signsCn": ["白羊座", "狮子座", "射手座"],
+        "temperament": "火象",
+        "source": "十二星座元素三分法（通行标准）"
+      },
+      "earth": {
+        "cn": "土",
+        "signs": ["taurus", "virgo", "capricorn"],
+        "signsCn": ["金牛座", "处女座", "摩羯座"],
+        "temperament": "土象",
+        "source": "十二星座元素三分法（通行标准）"
+      },
+      "air": {
+        "cn": "风",
+        "signs": ["gemini", "libra", "aquarius"],
+        "signsCn": ["双子座", "天秤座", "水瓶座"],
+        "temperament": "风象",
+        "source": "十二星座元素三分法（通行标准）"
+      },
+      "water": {
+        "cn": "水",
+        "signs": ["cancer", "scorpio", "pisces"],
+        "signsCn": ["巨蟹座", "天蝎座", "双鱼座"],
+        "temperament": "水象",
+        "source": "十二星座元素三分法（通行标准）"
+      }
+    },
+    "modalities": {
+      "note": "十二星座形态三分法（正位/固定/变动），与元素三分法是两套独立分类。",
+      "cardinal": {
+        "cn": "本位",
+        "signs": ["aries", "cancer", "libra", "capricorn"],
+        "signsCn": ["白羊座", "巨蟹座", "天秤座", "摩羯座"]
+      },
+      "fixed": {
+        "cn": "固定",
+        "signs": ["taurus", "leo", "scorpio", "aquarius"],
+        "signsCn": ["金牛座", "狮子座", "天蝎座", "水瓶座"]
+      },
+      "mutable": {
+        "cn": "变动",
+        "signs": ["gemini", "virgo", "sagittarius", "pisces"],
+        "signsCn": ["双子座", "处女座", "射手座", "双鱼座"]
+      }
+    }
+  },
+  "signs": {
+    "note": "十二星座逐项：起始日期、元素、形态、守护星。前四项取自 engine/scripts/lunar.py:SIGNS，本表只做落盘便于查表，不改引擎。",
+    "count": 12,
+    "items": [
+      {"key": "aries", "cn": "白羊座", "startMonth": 3, "startDay": 21, "element": "fire", "elementCn": "火", "modality": "cardinal", "modalityCn": "本位", "ruler": "mars"},
+      {"key": "taurus", "cn": "金牛座", "startMonth": 4, "startDay": 20, "element": "earth", "elementCn": "土", "modality": "fixed", "modalityCn": "固定", "ruler": "venus"},
+      {"key": "gemini", "cn": "双子座", "startMonth": 5, "startDay": 21, "element": "air", "elementCn": "风", "modality": "mutable", "modalityCn": "变动", "ruler": "mercury"},
+      {"key": "cancer", "cn": "巨蟹座", "startMonth": 6, "startDay": 22, "element": "water", "elementCn": "水", "modality": "cardinal", "modalityCn": "本位", "ruler": "moon"},
+      {"key": "leo", "cn": "狮子座", "startMonth": 7, "startDay": 23, "element": "fire", "elementCn": "火", "modality": "fixed", "modalityCn": "固定", "ruler": "sun"},
+      {"key": "virgo", "cn": "处女座", "startMonth": 8, "startDay": 23, "element": "earth", "elementCn": "土", "modality": "mutable", "modalityCn": "变动", "ruler": "mercury"},
+      {"key": "libra", "cn": "天秤座", "startMonth": 9, "startDay": 23, "element": "air", "elementCn": "风", "modality": "cardinal", "modalityCn": "本位", "ruler": "venus"},
+      {"key": "scorpio", "cn": "天蝎座", "startMonth": 10, "startDay": 24, "element": "water", "elementCn": "水", "modality": "fixed", "modalityCn": "固定", "ruler": "pluto"},
+      {"key": "sagittarius", "cn": "射手座", "startMonth": 11, "startDay": 23, "element": "fire", "elementCn": "火", "modality": "mutable", "modalityCn": "变动", "ruler": "jupiter"},
+      {"key": "capricorn", "cn": "摩羯座", "startMonth": 12, "startDay": 22, "element": "earth", "elementCn": "土", "modality": "cardinal", "modalityCn": "本位", "ruler": "saturn"},
+      {"key": "aquarius", "cn": "水瓶座", "startMonth": 1, "startDay": 20, "element": "air", "elementCn": "风", "modality": "fixed", "modalityCn": "固定", "ruler": "saturn"},
+      {"key": "pisces", "cn": "双鱼座", "startMonth": 2, "startDay": 19, "element": "water", "elementCn": "水", "modality": "mutable", "modalityCn": "变动", "ruler": "jupiter"}
+    ]
+  },
+  "chineseElements": {
+    "note": "十二生肖五行。五行由地支决定，生肖亦由地支决定，故二者同源。本表的地支与生肖顺序逐项取自 engine/scripts/lunar.py，五行采用通行标准。",
+    "count": 12,
+    "source": "十二地支五行（通行标准：子水丑土寅木卯木辰土巳火午火未土申金酉金戌土亥水）",
+    "items": [
+      {"index": 0, "branch": "子", "branchPinyin": "zǐ", "animal": "鼠", "element": "水", "yinYang": "阳", "direction": "北", "season": "冬"},
+      {"index": 1, "branch": "丑", "branchPinyin": "chǒu", "animal": "牛", "element": "土", "yinYang": "阴", "direction": "东北", "season": "冬"},
+      {"index": 2, "branch": "寅", "branchPinyin": "yín", "animal": "虎", "element": "木", "yinYang": "阳", "direction": "东北", "season": "春"},
+      {"index": 3, "branch": "卯", "branchPinyin": "mǎo", "animal": "兔", "element": "木", "yinYang": "阴", "direction": "东", "season": "春"},
+      {"index": 4, "branch": "辰", "branchPinyin": "chén", "animal": "龙", "element": "土", "yinYang": "阳", "direction": "东南", "season": "春"},
+      {"index": 5, "branch": "巳", "branchPinyin": "sì", "animal": "蛇", "element": "火", "yinYang": "阴", "direction": "东南", "season": "夏"},
+      {"index": 6, "branch": "午", "branchPinyin": "wǔ", "animal": "马", "element": "火", "yinYang": "阳", "direction": "南", "season": "夏"},
+      {"index": 7, "branch": "未", "branchPinyin": "wèi", "animal": "羊", "element": "土", "yinYang": "阴", "direction": "西南", "season": "夏"},
+      {"index": 8, "branch": "申", "branchPinyin": "shēn", "animal": "猴", "element": "金", "yinYang": "阳", "direction": "西南", "season": "秋"},
+      {"index": 9, "branch": "酉", "branchPinyin": "yǒu", "animal": "鸡", "element": "金", "yinYang": "阴", "direction": "西", "season": "秋"},
+      {"index": 10, "branch": "戌", "branchPinyin": "xū", "animal": "狗", "element": "土", "yinYang": "阳", "direction": "西北", "season": "秋"},
+      {"index": 11, "branch": "亥", "branchPinyin": "hài", "animal": "猪", "element": "水", "yinYang": "阴", "direction": "西北", "season": "冬", "resolvedDiscrepancy": "v3.2.0 前engine/scripts/lunar.py 的 ZODIAC_ELEMENTS 末位作「木」，与本表的「水」不一致；已修正引擎，现两侧一致。修复记录见 meta.crossCheck.discrepancy"}
+    ]
+  },
+  "ganzhi": {
+    "note": "干支对照。天干、地支各自五行，天干十项属「阳干/阴干」两类、地支十二项属「阳支/阴支」两类。天干五行表引擎未提供，本表按通行标准（M《三命通会》天干五行：甲乙木、丙丁火、戊己土、庚辛金、壬癸水）新编，已在下方标注来源差异。",
+    "heavenlyStems": {
+      "count": 10,
+      "source": "天干五行（通行标准）",
+      "items": [
+        {"index": 0, "stem": "甲", "pinyin": "jiǎ", "element": "木", "yinYang": "阳"},
+        {"index": 1, "stem": "乙", "pinyin": "yǐ", "element": "木", "yinYang": "阴"},
+        {"index": 2, "stem": "丙", "pinyin": "bǐng", "element": "火", "yinYang": "阳"},
+        {"index": 3, "stem": "丁", "pinyin": "dīng", "element": "火", "yinYang": "阴"},
+        {"index": 4, "stem": "戊", "pinyin": "wù", "element": "土", "yinYang": "阳"},
+        {"index": 5, "stem": "己", "pinyin": "jǐ", "element": "土", "yinYang": "阴"},
+        {"index": 6, "stem": "庚", "pinyin": "gēng", "element": "金", "yinYang": "阳"},
+        {"index": 7, "stem": "辛", "pinyin": "xīn", "element": "金", "yinYang": "阴"},
+        {"index": 8, "stem": "壬", "pinyin": "rén", "element": "水", "yinYang": "阳"},
+        {"index": 9, "stem": "癸", "pinyin": "guǐ", "element": "水", "yinYang": "阴"}
+      ]
+    },
+    "sixtyJiaZi": {
+      "note": "六十甲子由天干十与地支十二依次相配而得，共60 组。循环周期 lcm(10,12)=60。序号 n（0 起）对应天干 n mod 10、地支 n mod 12。本表给出前 12 组作为抽样锚点，完整 60 组由上述两表推导，不逐条落盘。",
+      "period": 60,
+      "derivation": "stem = n mod 10；branch = n mod 12",
+      "firstTwelve": [
+        {"n": 0, "name": "甲子", "stem": "甲", "branch": "子"},
+        {"n": 1, "name": "乙丑", "stem": "乙", "branch": "丑"},
+        {"n": 2, "name": "丙寅", "stem": "丙", "branch": "寅"},
+        {"n": 3, "name": "丁卯", "stem": "丁", "branch": "卯"},
+        {"n": 4, "name": "戊辰", "stem": "戊", "branch": "辰"},
+        {"n": 5, "name": "己巳", "stem": "己", "branch": "巳"},
+        {"n": 6, "name": "庚午", "stem": "庚", "branch": "午"},
+        {"n": 7, "name": "辛未", "stem": "辛", "branch": "未"},
+        {"n": 8, "name": "壬申", "stem": "壬", "branch": "申"},
+        {"n": 9, "name": "癸酉", "stem": "癸", "branch": "酉"},
+        {"n": 10, "name": "甲戌", "stem": "甲", "branch": "戌"},
+        {"n": 11, "name": "乙亥", "stem": "乙", "branch": "亥"}
+      ]
+    },
+    "elementRelations": {
+      "note": "五行生克关系，出处为 knowledge/glossary.md 第 7 节「五行相生相克」。本表只列生克次序，不含任何吉凶推断。",
+      "generating": {"cn": "相生", "order": ["木", "火", "土", "金", "水"], "cycle": "木生火、火生土、土生金、金生水、水生木"},
+      "controlling": {"cn": "相克", "order": ["木", "土", "水", "火", "金", "木"], "cycle": "木克土、土克水、水克火、火克金、金克木"}
+    }
+  },
+  "mansionXingQin": {
+    "note": "二十八宿星禽的七曜与禽兽，供 B 线查表时的元素对照用。逐宿档案见 knowledge/mansions/。禽名一列取自《云笈七签》卷二十四所载星禽体系。本表只做元素侧汇总，不含禽兽性格描述。",
+    "sevenLuminaries": ["木", "金", "土", "日", "月", "火", "水"],
+    "note2": "星禽七曜与地支五行是**两套独立分配**，同一宿的两者在文献中本就不一致，不可互相套用。",
+    "byLuminary": {
+      "木": ["角木蛟", "斗木獬", "奎木狼", "井木犴"],
+      "金": ["亢金龙", "牛金牛", "娄金狗", "鬼金羊"],
+      "土": ["氐土貉", "女土蝠", "胃土雉", "柳土獐"],
+      "日": ["房日兔", "虚日鼠", "昴日鸡", "星日马"],
+      "月": ["心月狐", "危月燕", "毕月乌", "张月鹿"],
+      "火": ["尾火虎", "室火猪", "觜火猴", "翼火蛇"],
+      "水": ["箕水豹", "壁水貐", "参水猿", "轸水蚓"]
+    }
+  }
+}

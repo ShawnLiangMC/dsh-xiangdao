@@ -1,0 +1,52 @@
+{
+  "type": "skillhub-skill",
+  "slug": "mysticism-yijing-divination",
+  "displayName": "易经起卦",
+  "version": "3.2.0",
+  "summary": "单一技能专家路由包。用户用自然语言提出占问，技能自判用哪种起卦法、是否深断、是否跨流派对照，产出有据可查、可复核、分层可对照的六段式结论。内置铜钱起卦与七种变爻取辞、京房纳甲六爻深断、梅花易数体用判级、小六壬日常速断、周易卦辞义理决策、大衍之数与八字十神排盘六个引擎，以及跨流派仲裁层（三层权重 + 裁定四步 + 六列对照表 + 六段式模板 + 40 条断语 + 八类分域 + 外应）。v3.0.0 为形态 breaking change：v2.2.1 的六个可独立安装子技能全部下线为内部模块，能力零裁剪，对外仅一个技能实体；仲裁层由外挂目录搬入唯一 SKILL.md 可达的 references/，消除悬空。",
+  "author": "小浣熊肖恩",
+  "license": "MIT-0",
+  "entry": "scripts/divine.py",
+  "routeEntry": "scripts/router.py",
+  "entryNote": "entry 指向唯一调度入口 scripts/divine.py（一句自然语言 → 路由 → 起卦 → 仲裁 → 六段式）；scripts/router.py 作为纯函数路由器保留单独可调，六个模块的原 CLI 亦全部保留。",
+  "packageNote": "slug 沿用 v2.2.1 的 mysticism-yijing-divination。能否复用同一 slug 需作者上传时向平台确认，此处如实标注为待确认。",
+  "layout": {
+    "form": "扁平两层",
+    "max_depth": 1,
+    "module_dirs": false,
+    "note": "包根即skill root；平台目录深度门禁上限为 1，故不设 skills/ 或 modules/ 目录，模块归属由文件名前缀与 config/module-registry.json 表达"
+  },
+  "layers": {
+    "L0": "根级 SKILL.md frontmatter：六家触发词并集，宿主唯一选中依据",
+    "L1": "scripts/router.py：纯函数选路器，只选路不产结论；scripts/divine.py：单一入口 CLI，负责调度与六段式拼装，不改引擎行为",
+    "L2": "scripts/<前缀>_*.py：六个内部模块，只算不议，各出 JSON 信封",
+    "L3": "references/：三层权重 + 裁定四步 + 六段式 + 断语 + 分域 + 外应 + 措辞门禁"
+  },
+  "modules": [
+    { "id": "gua", "displayName": "易经起卦解卦", "entry": "scripts/gua_qi_gua.py", "role": "primary_cast" },
+    { "id": "liuyao", "displayName": "周易六爻纳甲占", "entry": "scripts/liuyao_cast_liuyao.py", "role": "primary_judgement" },
+    { "id": "meihua", "displayName": "梅花易数排盘断卦", "entry": "scripts/meihua_meihua.py", "role": "primary_judgement" },
+    { "id": "xiaoliuren", "displayName": "道传小六壬占断", "entry": "scripts/xiaoliuren_xiaoliuren.py", "role": "speed_layer" },
+    { "id": "yi", "displayName": "周易智慧占断", "entry": "scripts/yi_divination.py", "role": "reference_layer" },
+    { "id": "cyber", "displayName": "赛博易经（融合层）", "entry": "scripts/cyber_core.py", "role": "fusion_layer" }
+  ],
+  "dataBase": {
+    "path": "references/hexagrams-full.json",
+    "copies": 1,
+    "md5": "ba9f87583626aa713e61466af6e872d6",
+    "note": "v3 单副本不变量；md5 与 v2.2.1 四份副本逐字节一致，内容未作任何改动"
+  },
+  "runtime": {
+    "python": ">=3.8",
+    "dependencies": [],
+    "offline": true,
+    "network": false
+  },
+  "compatibility": {
+    "engineCli": "五个引擎的 CLI 参数与输出结构与 v2.2.1 逐字一致，只改脚本文件名（加模块前缀）",
+    "engineVersion": "2.0.0（算法未改）",
+    "schemaVersion": "1.0（信封结构未变）",
+    "previousVersion": "2.2.1",
+    "breakingChange": "六个可独立安装子技能下线为内部模块；对外仅一个技能实体"
+  }
+}

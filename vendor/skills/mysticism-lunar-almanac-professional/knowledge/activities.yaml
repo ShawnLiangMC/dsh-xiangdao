@@ -1,0 +1,196 @@
+# 黄历择吉 P1 事项本体（含子类型）
+
+# 作者：小浣熊肖恩
+# 1.2.0 起按四步筛选法拆分事项子类型：一定事项、二圈现实、三排候选、四权衡。
+# 本资产只描述现实输入、硬约束与软偏好，不收录或断言古籍规则。
+# traditional_rule_policy: default_citation_status=pending_review，不允许未核验规则作为事实。
+subtype_policy:
+  clarify_first: 事项仅给类名时，先追问子事项；无法追问则按父类处理并声明未覆盖
+  separation_required: 结婚登记与婚礼仪式必须分开择日
+  inheritance: 子类型默认继承父类 required_inputs，可覆盖 hard_constraints 与 soft_preferences
+
+activities:
+  - id: wedding
+    name: 婚礼
+    aliases: [结婚, 婚宴, 领证]
+    required_inputs: [date_range]
+    hard_constraints: [venue_available, key_people_available, legal_ready]
+    soft_preferences: [weekend, avoid_holiday]
+    subtypes:
+      - id: wedding_registration
+        name: 结婚登记
+        aliases: [领证, 登记结婚, 办结婚证]
+        hard_constraints: [office_open, parties_available, documents_ready]
+        soft_preferences: [weekday, morning]
+        priority_look: [成日, 开日, 定日, 黄道日]
+        avoid: [月破, 岁破, 四离四绝]
+        reality_note: 登记机关放号时间与双方到场永远排第一
+      - id: wedding_ceremony
+        name: 婚礼仪式
+        aliases: [办婚礼, 迎亲, 婚庆]
+        hard_constraints: [venue_available, supplier_available, fire_safety]
+        soft_preferences: [weekend, weather]
+        priority_look: [成日, 开日, 黄道日]
+        avoid: [破日, 闭日]
+        reality_note: 场地档期、供应商与亲友时间先于民俗偏好
+  - id: contract_signing
+    name: 签约
+    aliases: [签合同, 合同签署, 签署]
+    required_inputs: [date_range]
+    hard_constraints: [parties_available, legal_review_complete]
+    soft_preferences: [weekday, morning]
+    subtypes:
+      - id: contract_draft
+        name: 文本确认
+        aliases: [条款确认, 定稿]
+        hard_constraints: [parties_available]
+        soft_preferences: [weekday]
+      - id: contract_execution
+        name: 授权签署
+        aliases: [正式签署, 盖章]
+        hard_constraints: [signatories_available, legal_review_complete]
+        soft_preferences: [weekday, morning]
+      - id: contract_effective
+        name: 付款生效
+        aliases: [付款, 生效]
+        hard_constraints: [payment_ready, compliance_ready]
+        soft_preferences: [weekday]
+  - id: opening
+    name: 开业
+    aliases: [开张, 开店, 营业启动]
+    required_inputs: [date_range]
+    hard_constraints: [license_ready, venue_available, staff_available]
+    soft_preferences: [weekend, morning]
+    subtypes:
+      - id: license_effective
+        name: 证照生效
+        aliases: [执照生效]
+        hard_constraints: [license_ready, compliance_ready]
+        soft_preferences: [weekday]
+      - id: soft_opening
+        name: 试营业
+        aliases: [试业, 预热]
+        hard_constraints: [license_ready, staff_available]
+        soft_preferences: [weekday]
+      - id: grand_opening
+        name: 正式营业
+        aliases: [正式开业]
+        hard_constraints: [license_ready, venue_available, staff_available]
+        soft_preferences: [weekend, morning]
+  - id: moving
+    name: 搬家
+    aliases: [乔迁, 入宅, 搬迁]
+    required_inputs: [date_range]
+    hard_constraints: [property_access, movers_available]
+    soft_preferences: [weekend, avoid_holiday]
+    subtypes:
+      - id: moving_transport
+        name: 搬运
+        aliases: [搬东西, 搬运]
+        hard_constraints: [movers_available, property_access]
+        soft_preferences: [weekday]
+      - id: moving_handover
+        name: 交接
+        aliases: [交房, 交接]
+        hard_constraints: [property_ready, parties_available]
+        soft_preferences: [weekday]
+      - id: moving_move_in
+        name: 正式入住
+        aliases: [入住, 入宅]
+        hard_constraints: [property_ready, utilities_ready]
+        soft_preferences: [weekend, avoid_holiday]
+  - id: travel
+    name: 出行
+    aliases: [旅行, 出差, 启程]
+    required_inputs: [date_range]
+    hard_constraints: [transport_available, traveler_available]
+    soft_preferences: [weekday, avoid_holiday]
+    subtypes:
+      - id: travel_short
+        name: 短途出行
+        aliases: [短途, 当天往返]
+        hard_constraints: [transport_available]
+        soft_preferences: [weekday]
+      - id: travel_long
+        name: 长途出行
+        aliases: [长途, 跨城]
+        hard_constraints: [transport_available, documents_valid, traveler_available]
+        soft_preferences: [weekday]
+      - id: travel_cross_border
+        name: 跨境出行
+        aliases: [出境, 出国]
+        hard_constraints: [documents_valid, destination_accessible]
+        soft_preferences: [weekday]
+  - id: renovation
+    name: 装修开工
+    aliases: [动工, 开工, 装修]
+    required_inputs: [date_range]
+    hard_constraints: [permit_ready, contractor_available, site_access]
+    soft_preferences: [weekday, morning]
+    subtypes:
+      - id: renovation_ceremony
+        name: 开工仪式
+        aliases: [奠基, 开工仪式]
+        hard_constraints: [permit_ready, site_access]
+        soft_preferences: [weekend]
+      - id: renovation_work
+        name: 实际施工
+        aliases: [施工, 装修开工]
+        hard_constraints: [permit_ready, contractor_available, site_access]
+        soft_preferences: [weekday]
+      - id: renovation_hazardous
+        name: 高危作业
+        aliases: [拆改, 拆除]
+        hard_constraints: [safety_plan_ready, permit_ready]
+        soft_preferences: [weekday]
+  - id: relocation_office
+    name: 办公搬迁
+    aliases: [迁址, 公司搬家, 办公室搬迁]
+    required_inputs: [date_range]
+    hard_constraints: [site_ready, network_ready, staff_available]
+    soft_preferences: [weekend, avoid_holiday]
+    subtypes:
+      - id: office_handover
+        name: 旧址交接
+        aliases: [交接, 退租]
+        hard_constraints: [site_ready, parties_available]
+        soft_preferences: [weekday]
+      - id: office_activation
+        name: 新址启用
+        aliases: [启用, 入驻]
+        hard_constraints: [site_ready, network_ready, staff_available]
+        soft_preferences: [weekend]
+  - id: launch
+    name: 产品发布
+    aliases: [上线, 发布会, 产品上线]
+    required_inputs: [date_range]
+    hard_constraints: [release_ready, support_ready]
+    soft_preferences: [weekday, morning]
+    subtypes:
+      - id: launch_internal
+        name: 内部上线
+        aliases: [内测, 灰度]
+        hard_constraints: [release_ready]
+        soft_preferences: [weekday]
+      - id: launch_public
+        name: 公开发布
+        aliases: [正式发布, 发布会]
+        hard_constraints: [release_ready, support_ready]
+        soft_preferences: [weekday, morning]
+  - id: meeting
+    name: 重要会议
+    aliases: [会议, 路演, 评审会]
+    required_inputs: [date_range]
+    hard_constraints: [attendees_available, venue_available]
+    soft_preferences: [weekday, morning]
+    subtypes:
+      - id: meeting_internal
+        name: 内部评审
+        aliases: [评审, 内部会]
+        hard_constraints: [attendees_available]
+        soft_preferences: [weekday, morning]
+      - id: meeting_external
+        name: 对外路演
+        aliases: [路演, 对外会议]
+        hard_constraints: [attendees_available, venue_available]
+        soft_preferences: [weekday, morning]

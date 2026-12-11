@@ -1,0 +1,16 @@
+version: 1.1.0
+author: 小浣熊肖恩
+default_school_profile: wangshuai_fuyi
+max_knowledge_assets_per_task: 3
+max_rewrite_rounds: 2
+default_output_view: quick
+experimental_plugins_enabled: false
+privacy:
+  default_mode: anonymous
+  collect_name_only_for: [naming, wuge_only]
+calculation:
+  canonical_engine: lunar-python-1.4.8-adapter-1.0.0
+  dependency_mode: vendored_locked
+  timezone_database: IANA-zoneinfo
+  missing_location_policy: civil_time_only
+  unknown_hour_policy: candidate_or_three_pillars

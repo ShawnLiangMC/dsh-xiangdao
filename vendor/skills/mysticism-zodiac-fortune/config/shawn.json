@@ -1,0 +1,56 @@
+{
+  "schema": "expert_package_meta/v1",
+  "name": "生肖星座运势",
+  "slug": "mysticism-zodiac-fortune",
+  "displayName": "生肖星座运势",
+  "version": "3.1.0",
+  "previousVersion": "3.0.0",
+  "author": "小浣熊肖恩",
+  "license": "MIT-0",
+  "summary": "单一入口的生肖星座运势专家包。内部按意图路由到 6 条能力线（星座运势、二十八星宿、西洋本命盘与行运、每日推送、交付物渲染、术语释义），用户无需选择用哪个技能。全部免 API Key。",
+  "language": "zh-CN",
+  "timezone": "Asia/Shanghai",
+  "runtime": {
+    "python": ">=3.9",
+    "thirdPartyDeps": [],
+    "network": true,
+    "nodeDeps": [
+      "circular-natal-horoscope-js",
+      "dayjs"
+    ],
+    "networkPoints": [
+      "render/scripts/build_font.py:329 从 cdn.jsdelivr.net 下载源字体以重建字体子集；随包已内置字体子集，正常使用不触发",
+      "engine/scripts/install.py 的 npm ci/install/audit 连 npm 仓库，仅在 C 线 node 依赖缺失或需复核依赖时触发；v3.1.0 已内置依赖，正常使用不触发"
+    ],
+    "networkNote": "引擎层纯标准库、零第三方 Python 依赖。A/B/D/E/F 五条能力线完全不出网；上述两点仅服务 C 线依赖与字体重建。",
+    "note": "引擎层纯标准库、零第三方 Python 依赖。Node 依赖仅服务 C 线（西洋本命盘），v3.1.0 起随 zip一起发布，解压即可用；未装 node 或依赖不完整时如实降级并在 degradedReason 标明原因。逐条外部请求路径见 networkPoints。"
+  },
+  "skillSlugs": [
+    "mysticism-zodiac-fortune"
+  ],
+  "skillVersions": {
+    "mysticism-zodiac-fortune": "3.1.0"
+  },
+  "engine": {
+    "mansion_compat": "engine/scripts/mansion_compat.py",
+    "lunar": "engine/scripts/lunar.py",
+    "astro": "engine/scripts/astro.py",
+    "thermo": "engine/scripts/thermo.py",
+    "compliance_check": "engine/scripts/compliance_check.py",
+    "install": "engine/scripts/install.py"
+  },
+  "packaging": {
+    "mode": "whole-package",
+    "zipNamePattern": "<skill-name>-v<MAJOR>.<MINOR>.<PATCH>.zip",
+    "versionSource": "SKILL.md frontmatter version 字段（自动读取，禁止手填）",
+    "innerDirHasNoVersion": true,
+    "metadataFile": "config/shawn.json",
+    "selfContained": true,
+    "note": "v3.1.0 起 zip 为整包：内含 engine/、knowledge/、render/、tools/、skillsets/ 与本清单，解压即可单技能安装使用。"
+  },
+  "backwardCompat": {
+    "slugsUnchanged": false,
+    "skillCount": 1,
+    "note": "v3.0.0 起合并为单一入口，原 6 个 slug（daily-astro / horoscope-daily / western-sun-signs / fortune-daily / aistro / star-mansion-master）已于 M4 删除，不再单独分发。v3.1.0 不含破坏性变更，只改分发形态。"
+  }
+}

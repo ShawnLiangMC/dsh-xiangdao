@@ -1,0 +1,54 @@
+%% 生肖星座运势 · 单一技能专家路由包升级 v3.0.0
+%% 合并前后结构对比（详见 docs/单技能路由包升级方案-v3.md §2.4）
+
+graph TB
+  subgraph BEFORE["当前 v2.0.0 · 多技能组合包"]
+    direction TB
+    P1["平台侧展示 6 个 Skill<br/>用户/模型需自选"]
+    P1 --> S1["horoscope-daily<br/>SKILL.md 409行"]
+    P1 --> S2["fortune-daily<br/>SKILL.md 255行"]
+    P1 --> S3["western-sun-signs<br/>SKILL.md 89行"]
+    P1 --> S4["star-mansion-master<br/>SKILL.md 220行"]
+    P1 --> S5["aistro<br/>SKILL.md 185行"]
+    P1 --> S6["daily-astro<br/>SKILL.md 138行"]
+
+    RQ["tools/route_query.py<br/>三入口路由<br/>【实测：零引用任何 skill slug】"]
+    S1 -.散文引用.-> RQ
+    S6 -.散文引用.-> RQ
+    RQ --> E1["engine/ 引擎层<br/>12MB 含 node_modules11M"]
+    RQ --> R1["render/ 渲染层"]
+
+    S3 -.zip 内缺失引擎.-> E1
+    S6 -.zip 内缺失渲染层.-> R1
+
+    M1["manifest.json<br/>skillSlugs: 6 个<br/>type: skillhub-expert-package<br/>6 份 _meta.json ownerId 各不相同"]
+    P1 --- M1
+  end
+
+  subgraph AFTER["目标 v3.0.0 · 单一技能专家路由包"]
+    direction TB
+    P2["平台侧仅展示 1 个 Skill<br/>mysticism-zodiac-fortune"]
+    P2 --> SK["入口 SKILL.md ~350行<br/>description 承载全部六类触发词<br/>+ 能力线路由表<br/>+ 两个卡点<br/>+ 凭据与合规红线"]
+
+    SK --> RF["references/ 按需加载"]
+    RF --> R1b["capability-fortune.md<br/>A 星座运势"]
+    RF --> R2b["capability-mansion.md<br/>B 28 星宿"]
+    RF --> R3b["capability-natal.md<br/>C 本命盘"]
+    RF --> R4b["capability-push.md<br/>D 推送编排"]
+    RF --> R5b["capability-delivery.md<br/>E 交付物修饰符"]
+    RF --> R6b["redlines.md<br/>合规与安全细则"]
+
+    SK --> RQ2["tools/route_query.py<br/>两维路由：能力线 × 深度<br/>【代码级引用 capability 常量】"]
+    RQ2 --> E2["engine/ 引擎层<br/>零改动"]
+    RQ2 --> R2["render/ 渲染层<br/>零改动"]
+    RQ2 --> K2["knowledge/ 知识库<br/>零改动"]
+    RQ2 --> PU["push/ 推送编排<br/>【自 skills/daily-astro 迁出】"]
+
+    SK --> G1["tools/selftest.py<br/>12 道内容门禁 + 24 条变异<br/>零改动"]
+    SK --> G2["新增 2 道文档结构门禁<br/>入口行数 ≤400 / references 齐全"]
+
+    M2["manifest.json<br/>skillSlugs: 1 个<br/>entrySlug + routing<br/>type 不变 / version 3.0.0"]
+    P2 --- M2
+  end
+
+  BEFORE ==>|合并归并<br/>M1 补能力线路由 → M2 写入口文档<br/>→ M3 切 manifest → M4 清理| AFTER

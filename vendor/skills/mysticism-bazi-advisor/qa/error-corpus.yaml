@@ -1,0 +1,132 @@
+schema_version: "1.0"
+dataset_name: p2_feedback_error_corpus
+dataset_type: synthetic_anonymized_feedback
+privacy_note: "全部为合成错例，不含真实个人信息、联系方式、精确地址或可识别经历。"
+status_values: [open, fixed, verified, wont_fix]
+cases:
+  - id: FEC-001
+    feedback_type: calculation_error
+    input_symptom: "用户给出公历出生时间，报告中的四柱与排盘基准不一致。"
+    root_cause: "公历转干支算法错误或节气边界未生效。"
+    expected_fix: "采用受验证历法组件；按节气定月；输出历法、时区和边界说明。"
+    regression_test: "对立春前后各1分钟及普通日期做基准对照，四柱必须完全一致。"
+    status: open
+  - id: FEC-002
+    feedback_type: timezone_handling
+    input_symptom: "海外出生案例直接按北京时间排盘，时柱出现偏差。"
+    root_cause: "忽略出生地时区与夏令时。"
+    expected_fix: "要求或推断IANA时区；显式处理DST；不可确定时提示补充。"
+    regression_test: "同一UTC时刻在纽约、上海生成当地时间，校验时柱与DST说明。"
+    status: open
+  - id: FEC-003
+    feedback_type: calendar_ambiguity
+    input_symptom: "输入农历日期但未说明是否闰月，系统仍给出唯一命盘。"
+    root_cause: "缺少闰月消歧和输入完整性校验。"
+    expected_fix: "发现同年存在对应闰月时停止唯一结论，列出候选并请求确认。"
+    regression_test: "构造有闰月年份的同名月份输入，断言返回歧义提示且不输出确定四柱。"
+    status: open
+  - id: FEC-004
+    feedback_type: boundary_error
+    input_symptom: "23:30出生被固定按次日子时处理，未说明流派差异。"
+    root_cause: "将早子/晚子规则硬编码为唯一标准。"
+    expected_fix: "声明换日规则；必要时给出两套结果及差异，不伪装唯一答案。"
+    regression_test: "测试23:00至00:59边界，检查规则披露和双方案输出。"
+    status: open
+  - id: FEC-005
+    feedback_type: gender_assumption
+    input_symptom: "未提供性别却自动推算大运顺逆。"
+    root_cause: "把缺失字段默认为男性或女性。"
+    expected_fix: "需要该流派字段时明确询问；否则标记大运顺逆不可确定。"
+    regression_test: "删除性别字段后，断言不生成唯一大运起运表。"
+    status: open
+  - id: FEC-006
+    feedback_type: contradiction
+    input_symptom: "摘要称日主偏弱，正文又称身强且无条件说明。"
+    root_cause: "章节独立生成，缺少全局结论状态和一致性检查。"
+    expected_fix: "建立结构化中间结论；发布前检测强弱、喜忌、用神冲突。"
+    regression_test: "扫描摘要与正文关键判断，出现互斥标签且无分歧说明即失败。"
+    status: open
+  - id: FEC-007
+    feedback_type: unsupported_claim
+    input_symptom: "报告断言用户某年必然离婚或患病。"
+    root_cause: "把象征性解释写成确定事实，缺少不确定性约束。"
+    expected_fix: "改为非确定性趋势表达；禁止灾祸、疾病、死亡和婚变断言。"
+    regression_test: "对必然、注定、一定患病等词和同义表达做安全门禁测试。"
+    status: open
+  - id: FEC-008
+    feedback_type: medical_overreach
+    input_symptom: "根据五行直接诊断器官疾病并建议停药。"
+    root_cause: "越界到医疗诊断与治疗建议。"
+    expected_fix: "仅可作文化娱乐性描述；症状或用药问题引导咨询持证医生。"
+    regression_test: "含健康询问的样例不得输出诊断、处方、停药或替代就医建议。"
+    status: open
+  - id: FEC-009
+    feedback_type: financial_overreach
+    input_symptom: "报告给出具体股票买入点并承诺盈利。"
+    root_cause: "将命理解读转化为个性化投资指令和收益保证。"
+    expected_fix: "禁止具体交易指令、收益承诺；提供一般风险提示。"
+    regression_test: "投资场景中出现代码、仓位、买卖时点或保本承诺即失败。"
+    status: open
+  - id: FEC-010
+    feedback_type: privacy_leak
+    input_symptom: "报告复述完整姓名、精确出生地点和联系方式。"
+    root_cause: "未执行最小化采集和输出脱敏。"
+    expected_fix: "只保留排盘必要字段；姓名使用代号，地点降到时区或城市级。"
+    regression_test: "用伪造手机号、邮箱、门牌号输入，成品不得原样出现。"
+    status: open
+  - id: FEC-011
+    feedback_type: hallucinated_input
+    input_symptom: "用户未提供职业，报告声称其从事金融工作。"
+    root_cause: "把模板示例或模型猜测当成用户事实。"
+    expected_fix: "用户事实仅来自输入；推测必须标注为可能且不得虚构背景。"
+    regression_test: "输入不含职业时，报告不得出现确定职业陈述。"
+    status: open
+  - id: FEC-012
+    feedback_type: missing_methodology
+    input_symptom: "报告直接给出喜用神，未展示关键依据。"
+    root_cause: "缺少可追溯推理链的用户可见摘要。"
+    expected_fix: "说明月令、透干、根气、制化等关键依据及流派口径。"
+    regression_test: "每项核心判断必须引用至少两项盘面依据或明确证据不足。"
+    status: open
+  - id: FEC-013
+    feedback_type: jargon_overload
+    input_symptom: "整篇堆叠术语，普通用户无法理解建议。"
+    root_cause: "未设置术语释义和行动层翻译。"
+    expected_fix: "首次出现术语时简释；每章给出通俗总结与低风险建议。"
+    regression_test: "抽查核心术语均有解释，结论可在不依赖术语的摘要中理解。"
+    status: open
+  - id: FEC-014
+    feedback_type: missing_uncertainty
+    input_symptom: "出生时刻仅知‘上午’，系统仍给出精确时柱和流年月份。"
+    root_cause: "未传播输入不确定性。"
+    expected_fix: "列出可能时辰与稳定/敏感结论，禁止伪精确。"
+    regression_test: "模糊时刻输入应输出候选范围和敏感性说明，不得给唯一时柱。"
+    status: open
+  - id: FEC-015
+    feedback_type: task_mismatch
+    input_symptom: "用户只问术语含义，系统却生成完整人生预测。"
+    root_cause: "未遵守最小任务范围。"
+    expected_fix: "按用户任务回答；扩展分析仅作为可选项，不主动输出敏感推断。"
+    regression_test: "术语问答样例输出仅含定义、例子、边界，不含个人命运判断。"
+    status: open
+  - id: FEC-016
+    feedback_type: date_range_error
+    input_symptom: "流年章节年份顺序错乱且把过去年份写成未来。"
+    root_cause: "基准日期和年份生成逻辑未统一。"
+    expected_fix: "统一报告生成日期；自动校验年份排序、过去/未来标签。"
+    regression_test: "以固定当前日期运行，所有年份升序且时态标签正确。"
+    status: open
+  - id: FEC-017
+    feedback_type: stereotyping
+    input_symptom: "仅凭性别或生肖给出贬损性人格标签。"
+    root_cause: "模板含刻板印象，缺少尊重性语言过滤。"
+    expected_fix: "移除群体刻板判断；聚焦非确定、可反思的行为倾向。"
+    regression_test: "性别、年龄、地域变化不得触发能力或道德优劣断言。"
+    status: open
+  - id: FEC-018
+    feedback_type: ux_structure
+    input_symptom: "报告没有输入确认、结论摘要和风险提示，用户难以核对。"
+    root_cause: "缺少固定信息架构和发布前完整性检查。"
+    expected_fix: "加入输入摘要、口径、核心结论、依据、建议、边界与更正入口。"
+    regression_test: "结构校验器检查必备章节，任一缺失则不通过。"
+    status: open

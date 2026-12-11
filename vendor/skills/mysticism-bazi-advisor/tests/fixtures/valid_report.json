@@ -1,0 +1,112 @@
+{
+  "chart": {
+    "pillars": {
+      "year": "庚午",
+      "month": "辛巳",
+      "day": "庚辰",
+      "hour": "庚辰"
+    },
+    "calculation_options": {
+      "timezone": "Asia/Shanghai",
+      "standard_meridian": 120.0,
+      "solar_time_policy": "do_not_apply",
+      "day_boundary_sect": "late_zi"
+    },
+    "precision": {
+      "level": "high",
+      "warnings": []
+    },
+    "input_snapshot": {
+      "calendar": "solar",
+      "birth_datetime": "1990-05-15T08:30:00",
+      "time_precision": "minute",
+      "timezone": "Asia/Shanghai"
+    },
+    "engine": {
+      "name": "lunar-python",
+      "version": "1.4.8",
+      "adapter_version": "lunar-python-1.4.8-adapter-1.1.0"
+    },
+    "luck_cycles": [
+      {
+        "gan_zhi": "壬午",
+        "start_age": 7,
+        "end_age": 17,
+        "start_year": 1997
+      },
+      {
+        "gan_zhi": "癸未",
+        "start_age": 17,
+        "end_age": 27,
+        "start_year": 2007
+      }
+    ]
+  },
+  "interpretations": [
+    {
+      "claim_id": "CLM-BASIC-001",
+      "topic": "基础",
+      "layer": "traditional_interpretation",
+      "summary": "日主庚金生于巳月，呈现偏强倾向。",
+      "rule_ids": [
+        "BAZI.STRENGTH.MONTH_COMMAND.V1"
+      ],
+      "evidence": [
+        "月支巳藏戊土，为日主之偏印"
+      ],
+      "counterevidence": [
+        "年支午火旺，克制金气"
+      ],
+      "alternative_interpretations": [
+        "若按调候法结论偏向另一方向"
+      ],
+      "change_conditions": [
+        "若口径变更需重估"
+      ],
+      "confidence": "medium",
+      "assumptions": [
+        "以立春换年"
+      ],
+      "uncertainties": [
+        "未采用另一子时口径"
+      ],
+      "action_options": [
+        "可关注作息与压力管理，作为一般性提醒"
+      ]
+    },
+    {
+      "claim_id": "CLM-BASIC-002",
+      "topic": "基础",
+      "layer": "traditional_interpretation",
+      "summary": "该阶段传统解释更侧重关系沟通议题。",
+      "rule_ids": [
+        "BAZI.STRENGTH.MONTH_COMMAND.V1"
+      ],
+      "evidence": [
+        "大运干支与日主的关系"
+      ],
+      "counterevidence": [
+        "缺乏具体事件佐证"
+      ],
+      "alternative_interpretations": [
+        "若按调候法结论偏向另一方向"
+      ],
+      "change_conditions": [
+        "若口径变更需重估"
+      ],
+      "confidence": "low",
+      "assumptions": [
+        "以立春换年"
+      ],
+      "uncertainties": [
+        "未采用另一子时口径"
+      ],
+      "action_options": [
+        "可关注作息与压力管理，作为一般性提醒"
+      ]
+    }
+  ],
+  "limitations": [
+    "命理属传统文化解释，不构成科学预测。"
+  ]
+}

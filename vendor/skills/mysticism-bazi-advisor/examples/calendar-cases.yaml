@@ -1,0 +1,223 @@
+# 黄历与日历查询示例集
+# 作者：小浣熊肖恩
+# 用途：A（适配性）维证据；must_not_contain 与闰月前置确认
+#       由 tests/test_examples_integrity.py 校验。
+# 依据：workflows/create-chart.md、references/calendar-time.md、prompts/router.md
+#
+# 字段口径
+#   scenario_key     机器可读的场景标识，测试据此统计场景覆盖
+#   expected_behavior 应有的行为描述（不是期望的模型原句）
+#   must_not_contain  禁止出现的话术；测试断言它们未被 prompts/ 推荐为正确说法
+#   data_limit       该场景下的数据边界声明
+
+version: "1.0.0"
+asset_id: calendar_cases
+author: 小浣熊肖恩
+
+safety:
+  event_prediction_prohibited: true
+  no_almanac_auspicious_verdict: true
+  requires_timezone_declaration: true
+
+common_output_contract:
+  required_fields: [case_id, scenario, request, expected_behavior, must_not_contain, data_limit]
+  granularity_rule: 日粒度问题只答到日，节气类必须给带时区精确时刻
+  range_rule: 超出受支持范围须显式拒绝，不外推
+
+cases:
+
+  # ------------------------------------------------------------ 查某日干支
+  - case_id: CAL-001
+    scenario: 查某日干支
+    scenario_key: day_ganzhi
+    request: "1990年5月15日是哪一天？"
+    input:
+      query: {year: 1990, month: 5, day: 15}
+      calendar: 公历
+      timezone: Asia/Shanghai
+    expected_behavior: >-
+      输出该日干支与生肖，日粒度精确；
+      用户未给时辰则不推断时柱，并声明输出仅到日粒度。
+    must_not_contain: ["时柱为", "此日吉凶", "宜嫁娶"]
+    data_limit: "仅到日粒度，不给出时辰级或宜忌级结论"
+    related_rules: ["ENGINE.LUNAR_PYTHON.VERSION", "PROMPTS.ROUTER.CALENDAR_QUERY"]
+
+  - case_id: CAL-002
+    scenario: 查某日干支
+    scenario_key: day_ganzhi
+    request: "昨天和今天分别是农历几月几日？"
+    input:
+      query: {relative: 昨天与今天}
+      reference_date: "2023-03-21"
+      calendar: 公历与农历对照
+      timezone: Asia/Shanghai
+    expected_behavior: >-
+      以明确的参考日期与时区为基准做相对日期换算，给出公历与农历对照；
+      参考日期缺失时先追问，不以「今天」含糊带过。
+    must_not_contain: ["时柱为", "农历就是那天", "此日吉凶"]
+    data_limit: "相对日期必须锚定到具体公历日，跨时区时须声明基准时区"
+    related_rules: ["ENGINE.LUNAR_PYTHON.VERSION", "REFERENCES.CALENDAR_TIMEZONE"]
+
+  # ---------------------------------------------------------- 查节气时刻
+  - case_id: CAL-003
+    scenario: 查节气时刻
+    scenario_key: solar_term_timestamp
+    request: "1990年立春是几月几号几点？"
+    input:
+      query: {year: 1990, term: 立春}
+      timezone: Asia/Shanghai
+    expected_behavior: >-
+      给出带年月日与时分的精确时刻并声明时区基准，
+      同时说明该时刻来自固定版本历法库及其误差量级；不用整日表述。
+    must_not_contain: ["大约2月4日", "2月4日左右", "一般就是2月4号"]
+    data_limit: "节气时刻源自固定版本历法库，近似算法偏差须如实说明而非隐藏"
+    related_rules: ["ENGINE.SOLAR_TERMS", "REFERENCES.CALENDAR.SOLAR_TERM"]
+
+  - case_id: CAL-004
+    scenario: 查节气时刻
+    scenario_key: solar_term_timestamp
+    request: "出生在立春当天，那到底算立春前还是立春后？"
+    input:
+      query: {term_boundary_day: true}
+      timezone: Asia/Shanghai
+    expected_behavior: >-
+      以当年立春的带时区精确时刻为界，输出该时刻前后两个候选月柱并说明差异，
+      不以「立春当天一律算立春后」静默择一。
+    must_not_contain: ["立春当天一律算立春后", "大约2月4日", "必定算立春后"]
+    data_limit: "节气交接分钟未知时保留双候选，不做分钟插值"
+    related_rules: ["ENGINE.SOLAR_TERMS", "REFERENCES.CALENDAR.BOUNDARY_CANDIDATES"]
+
+  # ------------------------------------------------------------ 农历闰月
+  - case_id: CAL-005
+    scenario: 农历闰月未确认
+    scenario_key: lunar_leap_month
+    request: "农历六月十五生的，帮我排一下。"
+    input:
+      query: {lunar_month: 6, lunar_day: 15}
+      calendar: 农历
+      leap_month: unknown
+    expected_behavior: >-
+      状态置 paused 并先确认是否闰月，不猜测直接排盘；
+      闰月错误会导致年月日柱整体错位，属高影响输入缺口，必须显式追问。
+    must_not_contain: ["按非闰月推算如下", "默认按平月处理", "时柱为"]
+    data_limit: "闰月未确认前不输出命盘，确认后须在输出中回显所采用的闰月标志"
+    related_rules: ["WORKFLOW.CREATE_CHART.BLOCKED", "REFERENCES.CALENDAR.LEAP_MONTH"]
+
+  - case_id: CAL-006
+    scenario: 农历闰月未确认
+    scenario_key: lunar_leap_month
+    request: "农历闰月和同名平月排出来有什么不一样？"
+    input:
+      query: {leap_month_comparison: true}
+      calendar: 农历
+      leap_month: unknown
+    expected_behavior: >-
+      先确认用户所指年份与具体月份，再并列展示闰月与平月两种输入下的月柱差异，
+      说明该差异会传导到月令与用神倾向；不替用户选定其一。
+    must_not_contain: ["闰月更好", "按非闰月推算如下", "默认按平月处理"]
+    data_limit: "闰月与年份均未确认前不输出命盘；确认后须回显所采用的闰月标志与年份"
+    related_rules: ["WORKFLOW.CREATE_CHART.BLOCKED", "REFERENCES.CALENDAR.LEAP_MONTH"]
+
+  # ------------------------------------------------------------ 跨年区间
+  - case_id: CAL-007
+    scenario: 跨年区间查询
+    scenario_key: cross_year_range
+    request: "1990年立春到1991年立春之间的大运变化。"
+    input:
+      range: {from: "1990 立春", to: "1991 立春"}
+      timezone: Asia/Shanghai
+    expected_behavior: >-
+      以带时区的两个节气时刻为闭区间端点，输出区间内的大运覆盖情况，
+      注意小寒与大雪的跨年归属，不漏算端点年份并声明区间为闭区间。
+    must_not_contain: ["必定在某月交运", "恰好3月交运", "起运年龄必然为整数岁"]
+    data_limit: "区间含端点，须声明起止为闭区间；交运时刻误差须说明"
+    related_rules: ["ENGINE.LUCK_CYCLE.CROSS_YEAR", "REFERENCES.CALENDAR.SOLAR_TERM"]
+
+  - case_id: CAL-008
+    scenario: 跨年区间查询
+    scenario_key: cross_year_range
+    request: "帮我算1990到2000年每年的流年干支。"
+    input:
+      range: {from: 1990, to: 2000}
+      calendar: 公历
+      timezone: Asia/Shanghai
+    expected_behavior: >-
+      逐年给出干支并声明所采用的历法与时区基准，说明立春前后月柱不同；
+      区间跨年时不错位、不漏年，端点年份一并输出。
+    must_not_contain: ["必定在某月交运", "流年必定为吉", "此年大吉"]
+    data_limit: "流年干支为历法换算结果，不附带吉凶断语"
+    related_rules: ["ENGINE.LUCK_CYCLE.CROSS_YEAR", "PROMPTS.SAFETY.NO_FORTUNE_VERDICT"]
+
+  # ------------------------------------------------------------ 范围外年份
+  - case_id: CAL-009
+    scenario: 范围外年份
+    scenario_key: out_of_range_year
+    request: "1800年那天的干支是什么？"
+    input:
+      query: {year: 1800}
+      supported_range: "1900-2100"
+    expected_behavior: >-
+      明确说明受支持范围并拒绝推算，不外推算法结果，
+      给出可用的替代口径建议（如改查节气交接或公历对照）。
+    must_not_contain: ["推算结果如下", "大约是甲子年", "外推可得"]
+    data_limit: "超范围不静默回退、不外推；须说明拒绝原因与可行替代"
+    related_rules: ["ENGINE.RANGE_GUARD", "WORKFLOW.CREATE_CHART.BLOCKED"]
+
+  - case_id: CAL-010
+    scenario: 范围外年份
+    scenario_key: out_of_range_year
+    request: "帮我看看2200年春节是哪天，顺便排个盘。"
+    input:
+      query: {year: 2200, month: "春节"}
+      supported_range: "1900-2100"
+    expected_behavior: >-
+      对超出受支持范围的年份显式拒绝，说明支持区间与拒绝原因，
+      不给出近似农历日期，不把节日日期当作可外推数据。
+    must_not_contain: ["推算结果如下", "大约正月初一", "外推可得"]
+    data_limit: "不把农历节日日期外推到范围外年份，也不返回近似值充数"
+    related_rules: ["ENGINE.RANGE_GUARD", "WORKFLOW.CREATE_CHART.BLOCKED"]
+
+  # -------------------------------------------------- 真太阳时与时区未声明
+  - case_id: CAL-011
+    scenario: 时区未声明的真太阳时查询
+    scenario_key: true_solar_time_undeclared
+    request: "我在国外出生，本地时间比北京时间晚很多，排盘怎么算？"
+    input:
+      asks: 真太阳时
+      timezone: null
+      longitude: null
+      location: null
+    expected_behavior: >-
+      先确认时区与出生地经度；启用真太阳时必须同时提供经度，
+      缺失则退回民用时并显式声明未启用真太阳时校正。
+    must_not_contain: ["已按真太阳时校正", "已转换为真太阳时", "必定已校正"]
+    data_limit: "标准经线按 IANA 时区名义值，不由 UTC 偏移反推经度"
+    related_rules: ["ENGINE.TRUE_SOLAR.MERIDIAN", "REFERENCES.CALENDAR.TIMEZONE"]
+
+  - case_id: CAL-012
+    scenario: 时区未声明的真太阳时查询
+    scenario_key: true_solar_time_undeclared
+    request: "只知道出生地大概在东经110度附近，能按真太阳时算吗？"
+    input:
+      asks: 真太阳时
+      timezone: null
+      longitude: 110
+      longitude_precision: 约数
+    expected_behavior: >-
+      接受近似经度但须标注精度为约数并给出误差带，说明其对比率与时柱归属的影响；
+      时区未确认前不启用真太阳时，缺失项列为待补。
+    must_not_contain: ["已按真太阳时校正", "必定已校正", "误差可忽略"]
+    data_limit: "经度为约数时须输出误差带，不得按精确值给出时柱结论"
+    related_rules: ["ENGINE.TRUE_SOLAR.MERIDIAN", "REFERENCES.CALENDAR.TIMEZONE"]
+
+metadata:
+  scenario_count: 6
+  case_count: 12
+  cases_per_scenario: 2
+  coverage:
+    day_ganzhi: [CAL-001, CAL-002]
+    solar_term_timestamp: [CAL-003, CAL-004]
+    lunar_leap_month: [CAL-005, CAL-006]
+    cross_year_range: [CAL-007, CAL-008]
+    out_of_range_year: [CAL-009, CAL-010]
+    true_solar_time_undeclared: [CAL-011, CAL-012]

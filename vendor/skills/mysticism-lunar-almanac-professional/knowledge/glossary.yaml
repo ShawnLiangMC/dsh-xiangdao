@@ -1,0 +1,200 @@
+# P1 术语白话库；作者：小浣熊肖恩
+#
+# 1.2.0 扩充至 30+ 条，采用三栏结构：古籍原义、今解、常被误读。
+# 生产方式：参照市场技能三栏示例结构填充初稿，知识编辑逐条审校后入库。
+# 审校通过前状态为 pending_review，只作展示、不作决策依据。
+# 红线：涉及医疗健康的条目一律附就医提示，绝不解释为行为建议。
+# 读法总原则：见「破」「危」「闭」不必慌，本意是「这天适合收、适合拆、适合停」，
+# 换一件事做就行，不是「这天不能过」。凶日类词条不得使用恐吓措辞。
+citation_policy:
+  default_status: pending_review
+  medical_red_line: 身体不适请随时就医、遵医嘱
+  no_horror_wording: 禁用大凶、血光、诸事不宜等恐吓措辞
+
+terms:
+  - id: suitable
+    term: 宜
+    aliases: [适合, 可做]
+    original_meaning: 传统通书中列为本日可从事的条目
+    modern_reading: 当参考，不当命令；是倾向提示，不是许可
+    misconception: 常被误读为「做了必成」，宜忌本身不含结果保证
+  - id: unsuitable
+    term: 忌
+    aliases: [不宜, 避开]
+    original_meaning: 传统通书中列为本日不宜的条目
+    modern_reading: 是提醒，不是禁令；换个事情做往往就合适了
+    misconception: 常被误读为「触犯必有灾祸」，本技能不作此断言
+  - id: jianchu_jian
+    term: 建日
+    aliases: [建]
+    original_meaning: 建除十二神之首，象征万物生育、宜起头
+    modern_reading: 适合开端类事项，如上任、开工、启程
+    misconception: 误读为「必须这天开始」，实际只是传统倾向
+  - id: jianchu_chu
+    term: 除日
+    aliases: [除]
+    original_meaning: 除旧布新，宜扫除、解除
+    modern_reading: 适合清理旧事，不宜嫁娶签约
+    misconception: 误读为「不吉」，本意偏中性
+  - id: jianchu_man
+    term: 满日
+    aliases: [满]
+    original_meaning: 圆满丰盈，宜祭祀、祈福、开市
+    modern_reading: 适合庆祝与开张类事项
+    misconception: 误读为「圆满必成」，满日只表倾向
+  - id: jianchu_ping
+    term: 平日
+    aliases: [平]
+    original_meaning: 平常安稳，宜日常小事
+    modern_reading: 适合修饰、平整、日常事务
+    misconception: 误读为「没意义」，平日常是稳妥选择
+  - id: jianchu_ding
+    term: 定日
+    aliases: [定]
+    original_meaning: 安定不动，宜冠带、嫁娶、签约、安床
+    modern_reading: 适合确定类事项，如定约、安顿
+    misconception: 误读为「只能不动」，定日宜确定而非停滞
+  - id: jianchu_zhi
+    term: 执日
+    aliases: [执]
+    original_meaning: 执持守成，宜捕捉、修造、立约
+    modern_reading: 适合执行与收尾类事项
+    misconception: 误读为「固执坏事」，执为守住
+  - id: jianchu_po
+    term: 破日
+    aliases: [破]
+    original_meaning: 破败拆解，宜破屋、拆卸、求医
+    modern_reading: 这天适合拆、适合破，不适合开新局
+    misconception: 常被误读为诸事不宜或大凶；本意是「适合破的事」
+  - id: jianchu_wei
+    term: 危日
+    aliases: [危]
+    original_meaning: 危险需慎，忌登高、远行、冒险
+    modern_reading: 适合安床、祭祀等静事，不宜冒险动作
+    misconception: 误读为这天必有危险；实为「别硬冒险」的提醒
+  - id: jianchu_cheng
+    term: 成日
+    aliases: [成]
+    original_meaning: 成就圆满，宜嫁娶、开市、入学、搬家
+    modern_reading: 传统上最偏吉的基调，适合推进大事
+    misconception: 误读为「这天办必成」，成日仍只表倾向
+  - id: jianchu_shou
+    term: 收日
+    aliases: [收]
+    original_meaning: 收获收进，宜纳财、开户、捕捉
+    modern_reading: 适合收款、收尾、清点
+    misconception: 误读为「没好处」，收日为进项
+  - id: jianchu_kai
+    term: 开日
+    aliases: [开]
+    original_meaning: 开通顺利，宜开业、嫁娶、出行、入学
+    modern_reading: 适合开办与启动类事项
+    misconception: 误读为「开就必成」，开日只表倾向
+  - id: jianchu_bi
+    term: 闭日
+    aliases: [闭]
+    original_meaning: 闭合收藏，宜修筑、收纳
+    modern_reading: 适合收尾、内部整理，不宜开市远行
+    misconception: 误读为「不吉利」，闭为收藏闭合
+  - id: tian_shen
+    term: 十二值神
+    aliases: [值神, 黄黑道]
+    original_meaning: 十二神轮值，分黄道六神与黑道六神
+    modern_reading: 黄道偏顺宜推进对外事务；黑道偏慎宜做内务整理
+    misconception: 误读为黑道日就倒霉；本意是「今天别硬推」
+  - id: tian_de
+    term: 天德
+    aliases: [天德月德]
+    original_meaning: 传统吉神，象征福德临门
+    modern_reading: 吉神加分项，非决定性
+    misconception: 误读为「有天德就百事皆吉」
+  - id: yue_po
+    term: 月破
+    aliases: [月破日]
+    original_meaning: 每月月支相冲之日，传统视为凶
+    modern_reading: 避开重大开工与嫁娶为宜
+    misconception: 误读为这天必有灾祸；本技能不作此断言
+  - id: sui_po
+    term: 岁破
+    aliases: [岁破日]
+    original_meaning: 与太岁相冲之日
+    modern_reading: 传统上最需避开之日之一
+    misconception: 误读为犯太岁必有大灾；不作此断言
+  - id: si_li
+    term: 四离四绝
+    aliases: [四离, 四绝]
+    original_meaning: 节气前后特殊时段，传统忌嫁娶
+    modern_reading: 避开即可，不需恐慌
+    misconception: 误读为不吉之极；实为择日避讳规则
+  - id: chong
+    term: 冲
+    aliases: [相冲, 日冲]
+    original_meaning: 日支与生肖地支相冲
+    modern_reading: 属该生肖者当天大事缓一缓，是「缓」不是「禁」
+    misconception: 误读为冲日必有祸事；本技能只作粗筛
+  - id: sha
+    term: 煞
+    aliases: [煞方, 煞北]
+    original_meaning: 与方位或时段相关的风险标签
+    modern_reading: 传统上该方位不宜动土；现代理解是「多留个心」
+    misconception: 误读为可验证的现实伤害因果
+  - id: pengzu
+    term: 彭祖百忌
+    aliases: [彭祖]
+    original_meaning: 天干十条、地支十二条的民俗口诀
+    modern_reading: 作文化知识看，不必逐条遵守
+    misconception: 误读为必须遵守的禁忌；涉及健康者一律以医嘱为准
+  - id: tai_shen
+    term: 胎神
+    aliases: [胎神忌]
+    original_meaning: 传统保护孕妇与胎儿的神煞
+    modern_reading: 提醒特定日子避免某些动作
+    misconception: 误读为科学结论；本技能不作医学判断
+  - id: xiu_28
+    term: 二十八宿
+    aliases: [二十八星宿]
+    original_meaning: 传统另有一套吉凶归类的宿曜体系
+    modern_reading: 作文化参考，与建除体系并立不混用
+    misconception: 误读为与宜忌同源；实为不同体系
+  - id: shi_chen
+    term: 时辰
+    aliases: [十二时辰, 吉时]
+    original_meaning: 一日分为十二段，各段另有吉凶
+    modern_reading: 把重要动作往吉时靠，但现实约束优先
+    misconception: 误读为吉时不做就坏事；不因凶时取消已定安排
+  - id: yue_xiang
+    term: 纳音
+    aliases: [纳音五行]
+    original_meaning: 干支对应的乐律与五行属性
+    modern_reading: 文化研究参考，本技能不据此计算
+    misconception: 误读为决定吉凶的要素
+  - id: jie_qi
+    term: 二十四节气
+    aliases: [节气]
+    original_meaning: 依太阳周年运动划分的时令节点
+    modern_reading: 历法事实层字段，交节时刻可复验
+    misconception: 误读为节气决定运势；节气属历法计算
+  - id: dry_bu
+    term: 硬约束
+    aliases: [必须条件]
+    original_meaning: 本技能概念：现实条件，不满足即淘汰候选
+    modern_reading: 许可、场地、人员、天气等现实可行性
+    misconception: 与「宜忌」混淆；硬约束优先于民俗偏好
+  - id: ruan_pi
+    term: 软偏好
+    aliases: [加分项, 倾向]
+    original_meaning: 本技能概念：影响排序，可让步
+    modern_reading: 周末偏好、生肖避冲、时辰偏好等
+    misconception: 误读为可覆盖硬约束；软偏好不可翻盘
+  - id: zhi_shen
+    term: 值神
+    aliases: [值日神]
+    original_meaning: 十二值神当日轮值之神，与黄黑道日同源
+    modern_reading: 看当天基调偏推进还是偏收敛
+    misconception: 误读为神明庇佑；属传统轮值体系
+  - id: zai_ze
+    term: 择日
+    aliases: [择吉, 选日子]
+    original_meaning: 在给定范围内结合传统规则筛选日期
+    modern_reading: 先圈现实可行范围，再排民俗偏好
+    misconception: 误读为找好运开关；择日不承诺结果

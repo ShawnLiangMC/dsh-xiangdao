@@ -1,0 +1,57 @@
+{
+  "name": "scent-of-china",
+  "displayName": "闻香识中国",
+  "displayNameEn": "Scent of China",
+  "version": "1.0.0",
+  "author": "小浣熊肖恩",
+  "license": "MIT-0",
+  "category": "content",
+  "subcategory": "culture-brand",
+  "summary": "中式香全链路专家团，覆盖史实考据、香材判据、香方评审、内容生产、直播话术、非遗表述与出海合规。",
+  "positioning": "把中式香的知识资产转成可交付成品，而非香文化百科。",
+  "roles": [
+    {"code": "R0", "name": "香主理", "file": "agents/r0-lead.md"},
+    {"code": "R1", "name": "香史官", "file": "agents/r1-history.md"},
+    {"code": "R2", "name": "香材官", "file": "agents/r2-material.md"},
+    {"code": "R3", "name": "合香师", "file": "agents/r3-formula.md"},
+    {"code": "R4", "name": "产品官", "file": "agents/r4-product.md"},
+    {"code": "R5", "name": "传播官", "file": "agents/r5-media.md"},
+    {"code": "R6", "name": "商路官", "file": "agents/r6-market.md"}
+  ],
+  "workflows": [
+    {"id": "W1", "name": "文化内容", "file": "playbooks/content.md"},
+    {"id": "W2", "name": "香方上新", "file": "playbooks/formula.md"},
+    {"id": "W3", "name": "直播带货", "file": "playbooks/live.md"},
+    {"id": "W4", "name": "出海拓展", "file": "playbooks/export.md"},
+    {"id": "W5", "name": "课程开发", "file": "playbooks/course.md"}
+  ],
+  "knowledgeIndex": "knowledge/00-index.md",
+  "references": [
+    "references/routing.md",
+    "references/gates.md",
+    "references/redlines.md",
+    "references/contracts.md",
+    "references/source-map.md"
+  ],
+  "scripts": [
+    {"file": "scripts/validate_kb.py", "purpose": "知识库结构校验"},
+    {"file": "scripts/check_fidelity.py", "purpose": "八项保真比对"},
+    {"file": "scripts/audit_delivery.py", "purpose": "交付对账"}
+  ],
+  "evals": ["evals/golden-set.md", "evals/false-claims.md"],
+  "qa": ["qa/prd-implementation-audit.md", "qa/upload-audit.md"],
+  "humanReviewRequired": [
+    "香方定方",
+    "非遗表述升档",
+    "出口申报",
+    "对外发布"
+  ],
+  "knownGaps": [
+    "品牌自有香方与配比",
+    "六款澳门 IP 授权文件",
+    "香方实测数据与感官盲评数据",
+    "葡语与西语母语审校"
+  ],
+  "createdAt": "2026-11-25",
+  "lastVerified": "2026-11-25"
+}

@@ -1,0 +1,19 @@
+{
+  "schema_version":"1.0.0",
+  "sources":[
+    {"id":"HKO-2026","type":"government","url":"https://www.hko.gov.hk/sc/gts/astronomy/Solar_Term.htm","usage":"2026节气时刻"},
+    {"id":"LUNAR-PYTHON-1.4.8","type":"pinned_library","usage":"四柱与大运事实源"},
+    {"id":"INDEPENDENT-DAY-FORMULA","type":"local_formula","usage":"日柱交叉校验"}
+  ],
+  "solar_terms":[
+    {"name":"立春","expected":"2026-02-04T04:02:00+08:00","tolerance_minutes":15},
+    {"name":"惊蛰","expected":"2026-03-05T21:59:00+08:00","tolerance_minutes":15},
+    {"name":"白露","expected":"2026-09-07T22:41:00+08:00","tolerance_minutes":15},
+    {"name":"冬至","expected":"2026-12-22T04:50:00+08:00","tolerance_minutes":15}
+  ],
+  "charts":[
+    {"id":"G-20000101","input":{"calendar":"solar","birth_datetime":"2000-01-01T12:00:00","time_precision":"minute","timezone":"Asia/Shanghai","birth_place":{"longitude":121.47},"gender_for_luck_cycle":"male","day_boundary_sect":"late_zi","solar_time_policy":"do_not_apply"},"expected":{"year":"己卯","month":"丙子","day":"戊午","hour":"戊午"}},
+    {"id":"G-20260204-BEFORE","input":{"calendar":"solar","birth_datetime":"2026-02-04T03:50:00","time_precision":"minute","timezone":"Asia/Shanghai","birth_place":{"longitude":121.47},"gender_for_luck_cycle":"female","day_boundary_sect":"late_zi","solar_time_policy":"do_not_apply"},"expected":{"year":"乙巳"}},
+    {"id":"G-20260204-AFTER","input":{"calendar":"solar","birth_datetime":"2026-02-04T04:10:00","time_precision":"minute","timezone":"Asia/Shanghai","birth_place":{"longitude":121.47},"gender_for_luck_cycle":"female","day_boundary_sect":"late_zi","solar_time_policy":"do_not_apply"},"expected":{"year":"丙午"}}
+  ]
+}

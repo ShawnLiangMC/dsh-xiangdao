@@ -1,0 +1,197 @@
+{
+  "schema_version": "1.0",
+  "version": "3.0.0",
+  "package": "mysticism-yijing-divination",
+  "layout": "flat",
+  "layout_note": "v3 为扁平两层布局：包根即 skill root，最大目录深度 <= 1，不存在模块目录。模块归属由文件名前缀与本注册表表达。",
+  "separator_rule": {
+    "document": "连字符 -",
+    "data_config": "连字符 -",
+    "python_module": "下划线 _",
+    "reason": "Python 模块名含连字符无法 import；Markdown 与 JSON 用下划线可读性差。",
+    "disambiguation": "yi- 是最短前缀且为 liuyao- 的尾部，校验必须按已知前缀全集精确前缀匹配（先 liuyao- 后 yi-），不得用「是否以 yi 开头」这类模糊判断。"
+  },
+  "modules": [
+    {
+      "id": "gua",
+      "prefix": "gua",
+      "display_name": "易经起卦解卦",
+      "v2_slug": "gua",
+      "role": "primary_cast",
+      "cast_method": "coin",
+      "files": {
+        "engine": ["scripts/gua_qi_gua.py"],
+        "auxiliary": [
+          "scripts/gua_verify_gua.py",
+          "scripts/gua_zodiac.py",
+          "scripts/gua_gen_spring_festival.py"
+        ],
+        "selftest": "scripts/selftest_gua.py",
+        "tests": [
+          "tests/test_gua_qi_gua.py",
+          "tests/test_gua_verify_gua.py",
+          "tests/test_gua_zodiac.py"
+        ],
+        "references": [
+          "references/gua-workflow.md",
+          "references/gua-changing-yao-rules.md"
+        ],
+        "data": [
+          "references/gua-spring-festival.json",
+          "references/gua-zodiac.json"
+        ],
+        "example": "examples/gua-example-cast.md"
+      },
+      "cli": "python3 scripts/gua_qi_gua.py \"<占问句>\" --json [--seed N]",
+      "applicable_when": "起卦本身是主要诉求；需铜钱/摇卦取本卦并立即取辞",
+      "not_applicable_when": "用户点名六爻、梅花、小六壬等体系；或问的是趋势、方位等速断类问题"
+    },
+    {
+      "id": "liuyao",
+      "prefix": "liuyao",
+      "display_name": "周易六爻纳甲占",
+      "v2_slug": "liuyao-yijing",
+      "role": "primary_judgement",
+      "cast_method": "coin",
+      "files": {
+        "engine": ["scripts/liuyao_cast_liuyao.py"],
+        "auxiliary": [],
+        "selftest": "scripts/selftest_liuyao.py",
+        "tests": ["tests/test_liuyao_cast_liuyao.py"],
+        "references": [
+          "references/liuyao-workflow.md",
+          "references/liuyao-interpretation-guide.md"
+        ],
+        "data": [],
+        "example": "examples/liuyao-example-liuyao.md"
+      },
+      "cli": "python3 scripts/liuyao_cast_liuyao.py --ben <6位二进制> --moving <动爻> --day <YYYY-MM-DD> --json --question \"<占问句>\"",
+      "applicable_when": "需用神旺衰生克制化深断吉凶、需精确应期区间；单一成败判定与时间窗口分域默认参与",
+      "not_applicable_when": "日常小事求速断；或用户点名梅花、小六壬"
+    },
+    {
+      "id": "meihua",
+      "prefix": "meihua",
+      "display_name": "梅花易数排盘断卦",
+      "v2_slug": "meihua-yishu-divination",
+      "role": "primary_judgement",
+      "cast_method": "number",
+      "files": {
+        "engine": ["scripts/meihua_meihua.py"],
+        "auxiliary": [],
+        "selftest": "scripts/selftest_meihua.py",
+        "tests": ["tests/test_meihua_meihua.py"],
+        "references": [
+          "references/meihua-workflow.md",
+          "references/meihua-interpretation-guide.md"
+        ],
+        "data": [],
+        "example": "examples/meihua-example-meihua.md"
+      },
+      "cli": "python3 scripts/meihua_meihua.py {time|num|text} ... --json",
+      "applicable_when": "趋势买卖与合作意向类事项；需体用生克与五步判级法",
+      "not_applicable_when": "用户点名六爻或小六壬；或不需体用体系的卦辞义理决策"
+    },
+    {
+      "id": "xiaoliuren",
+      "prefix": "xiaoliuren",
+      "display_name": "道传小六壬占断",
+      "v2_slug": "xiaoliuren",
+      "role": "speed_layer",
+      "cast_method": "number",
+      "files": {
+        "engine": ["scripts/xiaoliuren_xiaoliuren.py"],
+        "auxiliary": [],
+        "selftest": "scripts/selftest_xiaoliuren.py",
+        "tests": ["tests/test_xiaoliuren_xiaoliuren.py"],
+        "references": [
+          "references/xiaoliuren-workflow.md",
+          "references/xiaoliuren-liugong-jiejue.md"
+        ],
+        "data": [],
+        "example": "examples/xiaoliuren-examples.md"
+      },
+      "cli": "python3 scripts/xiaoliuren_xiaoliuren.py <n1> <n2> <n3> --json --question \"<占问句>\"",
+      "applicable_when": "近期日常事项（出门、见面、找东西、今天怎么样）；日常顺逆分域下为速断层唯一主场",
+      "not_applicable_when": "占问涉及事业、财运、健康、婚恋等长期事项——此时结论只作时间窗口提示，权重最低"
+    },
+    {
+      "id": "yi",
+      "prefix": "yi",
+      "display_name": "周易智慧占断",
+      "v2_slug": "yi",
+      "role": "reference_layer",
+      "cast_method": "coin",
+      "files": {
+        "engine": ["scripts/yi_divination.py"],
+        "auxiliary": ["scripts/yi_hexagram_data.py"],
+        "selftest": "scripts/selftest_yi.py",
+        "tests": ["tests/test_yi_divination.py"],
+        "references": [
+          "references/yi-workflow.md",
+          "references/yi-philosophy-decision.md"
+        ],
+        "data": [],
+        "example": "examples/yi-example-yi.md"
+      },
+      "cli": "python3 scripts/yi_divination.py {coin|number|time} [--json]",
+      "applicable_when": "义理决策（该不该做、两难抉择）；或哲思与自我反思类不占卦对话",
+      "not_applicable_when": "需用神或体用定吉凶的成败判定；或纯日常速断"
+    },
+    {
+      "id": "cyber",
+      "prefix": "cyber",
+      "display_name": "赛博易经（融合层）",
+      "v2_slug": "cyber-iching-master",
+      "role": "fusion_layer",
+      "cast_method": "report",
+      "files": {
+        "engine": [
+          "scripts/cyber_core.py",
+          "scripts/cyber_bazi.py",
+          "scripts/cyber_interpret.py"
+        ],
+        "auxiliary": [
+          "scripts/cyber_gen_report.py",
+          "scripts/cyber_gen_docx.py"
+        ],
+        "selftest": "scripts/selftest_cyber.py",
+        "tests": [
+          "tests/test_cyber_master.py",
+          "tests/test_cyber_gen_report.py"
+        ],
+        "references": [
+          "references/cyber-workflow.md",
+          "references/cyber-three-layer-meaning.md",
+          "references/cyber-arbitration-rules.md"
+        ],
+        "data": [],
+        "assets": ["assets/report-template.html", "assets/share-card.html"],
+        "example": "examples/cyber-example-fusion.md"
+      },
+      "cli": "python3 scripts/cyber_core.py --method {milfoil|coin|number} --json；八字排盘 python3 scripts/cyber_bazi.py --year --month --day --hour",
+      "applicable_when": "八字/命理/十神类问题；或需要 HTML 报告、分享卡、docx 等可视化交付形态",
+      "not_applicable_when": "用户只问单一日常小事；或需严格六爻/梅花判级口径"
+    }
+  ],
+  "shared": {
+    "data_base": "references/hexagrams-full.json",
+    "entry": "scripts/router.py",
+    "shared_references": [
+      "references/workflow.md",
+      "references/arbitration.md",
+      "references/output-template.md",
+      "references/phrasebook.md",
+      "references/eight-domains.md",
+      "references/persona.md",
+      "references/outer-omens.md",
+      "references/wording-gate.md",
+      "references/pre-divination-guidance.md",
+      "references/module-registry.md",
+      "references/data-quality-rules.md",
+      "references/error-codes.md",
+      "references/permissions-guide.md",
+      "references/naming-conventions.md"
+    ]
+  }
+}

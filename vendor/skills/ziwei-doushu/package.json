@@ -1,0 +1,64 @@
+{
+  "name": "ziwei-doushu",
+  "version": "2.0.0",
+  "displayName": "紫微排盘核心",
+  "displayNameEn": "Ziwei Chart Core",
+  "description_zh": "紫微斗数权威排盘层。由出生信息产出 canonical chart v2 结构化命盘，含十二宫、十四主星、辅煞杂曜、四化、大限小限与流年。内置三档子时口径策略、真太阳时校正与离线经度表，每次排盘均随附口径声明块，使结果可自报家门、可回溯核对。",
+  "description_en": "Authoritative charting layer for Zi Wei Dou Shu. Produces a canonical chart v2 from birth input, covering twelve palaces, fourteen major stars, auxiliaries, four transformations, decade and annual cycles. Ships three zi-hour policies, true-solar-time correction and an offline longitude table; every chart carries a calibration block so results are self-describing and auditable.",
+  "license": "MIT",
+  "author": "小浣熊肖恩",
+  "keywords": [
+    "紫微斗数",
+    "排盘",
+    "命盘",
+    "十二宫",
+    "四化",
+    "大限",
+    "流年",
+    "真太阳时",
+    "子时"
+  ],
+  "tags": [
+    "ziwei",
+    "charting",
+    "deterministic",
+    "offline",
+    "canonical-chart"
+  ],
+  "entry": "src/index.js",
+  "category": "12-IndustryConsultant",
+  "subcategory": "传统文化研究",
+  "triggerKeywords": [
+    "紫微斗数",
+    "排盘",
+    "起盘",
+    "命盘",
+    "十二宫",
+    "命宫",
+    "四化",
+    "大限",
+    "流年",
+    "真太阳时",
+    "子时"
+  ],
+  "runtimes": {
+    "node": ">=18",
+    "os": [
+      "darwin",
+      "linux",
+      "win32"
+    ]
+  },
+  "scripts": {
+    "chart": "node scripts/run-chart.js",
+    "selftest": "node scripts/run-chart.js --selftest",
+    "test": "node --test test/"
+  },
+  "dependencies": {
+    "iztro": "2.6.2"
+  },
+  "description": "紫微斗数排盘与分析：离线确定性排盘产出 canonical chart v2，四化飞星链路分析，一致性自审与置信度评估，单文件 HTML 报告渲染。",
+  "engines": {
+    "node": ">=18"
+  }
+}

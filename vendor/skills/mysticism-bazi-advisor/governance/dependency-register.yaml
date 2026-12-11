@@ -1,0 +1,15 @@
+version: 1.0.0
+dependencies:
+  - name: lunar-python
+    version: 1.4.8
+    mode: vendored
+    source: PyPI sdist/wheel
+    wheel_sha256: c4a0988c0fe200fa86d92fc9ad8fd17e73d27536c429cdf395609f60999b1030
+    license_file: vendor/lunar_python-1.4.8.dist-info/licenses/LICENSE
+    usage: 公历/农历转换、四柱、节气、大运基础事实
+    update_policy: 主动评审后升级；升级必须重跑黄金基准和全量回归
+security_notes:
+  - 不允许运行时自动安装依赖。
+  - vendor 仅允许 lunar_python 与对应 dist-info，打包白名单校验。
+  - RECORD/REQUESTED/INSTALLER 不进入发布 ZIP。
+  - ShouXingUtil.py 高熵常量为压缩天文数据，人工复核见 governance/vendor-security-review.md。

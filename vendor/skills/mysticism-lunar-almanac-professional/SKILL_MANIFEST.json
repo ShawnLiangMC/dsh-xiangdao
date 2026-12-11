@@ -1,0 +1,35 @@
+{
+  "tool": "pack-skill",
+  "schema_version": "1.0",
+  "generated_at": "2026-10-13T10:09:34.452171+00:00",
+  "name": "mysticism-lunar-almanac-professional",
+  "version": "1.2.0",
+  "conclusion": "pass",
+  "coverage": {
+    "implemented": [
+      "P0-1",
+      "P0-2",
+      "P0-3",
+      "P0-4",
+      "P1-1",
+      "P1-2",
+      "P1-3",
+      "P1-4",
+      "P1-5",
+      "P1-6",
+      "P2-1",
+      "P2-2",
+      "P2-3",
+      "P2-4"
+    ],
+    "total": 14,
+    "unimplemented": []
+  },
+  "findings": [],
+  "warnings": [],
+  "signoff": null,
+  "sha256": "c43c6df18dc78d95ec02ae4678a8788d2fe91242fbb1348e4d324dda085c1ecd",
+  "sha256_scope": "zip 内除 SKILL_MANIFEST.json 之外的全部成员（按路径排序，路径+内容）",
+  "files_count": 91,
+  "author": "小浣熊肖恩"
+}

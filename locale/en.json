@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Xiangdao · incense ritual advisor",
+    "description": "Plans a traditional Chinese incense session from birth chart, almanac, I Ching and zodiac inputs, using the bundled Python kernel and six divination skill packages. Provides chat, one-shot plan, auspicious date picking and report export."
+  }
+}

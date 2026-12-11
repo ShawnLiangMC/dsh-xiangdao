@@ -1,0 +1,6 @@
+# dsh-xiangdao bundle patch：把司香（香道历法用香方案智能体）作为工具插件插入插件树。
+# 机器相关的路径（内核目录、技能包目录、解释器）不要写在这里：
+# 用户在自己的 profile cordis.patch.yml 里按 id: xiangdao 覆盖 config，或用环境变量。
+- insert:
+    - id: xiangdao
+      name: dsh-xiangdao

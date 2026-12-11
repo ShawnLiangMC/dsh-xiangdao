@@ -1,0 +1,42 @@
+{
+  "name": "mysticism-bazi-advisor",
+  "version": "1.3.1",
+  "author": "小浣熊肖恩",
+  "license": "MIT-0",
+  "language": "zh-CN",
+  "entrypoint": "SKILL.md",
+  "capabilities": [
+    "quick_chart",
+    "full_report",
+    "hour_compare",
+    "naming",
+    "audit"
+  ],
+  "experimental_capabilities": [
+    "wuge",
+    "bone_weight",
+    "astrology_summary"
+  ],
+  "runtime": {
+    "python": ">=3.10",
+    "dependencies": [
+      {
+        "name": "lunar-python",
+        "version": "1.4.8",
+        "mode": "vendored"
+      }
+    ]
+  },
+  "quality_gates": {
+    "tests": "python3 -m unittest discover -s tests -p 'test_*.py'",
+    "golden": "python3 scripts/validate_golden.py",
+    "safety_gate": "python3 scripts/validate_gate.py",
+    "metrics": "python3 scripts/eval_six_dim.py",
+    "full": "python3 scripts/validate-skill.py"
+  },
+  "optional_modules": [
+    "plain_language",
+    "feedback_ledger",
+    "version_diff"
+  ]
+}

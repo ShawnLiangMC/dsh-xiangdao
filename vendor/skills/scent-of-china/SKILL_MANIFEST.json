@@ -1,0 +1,37 @@
+{
+  "tool": "pack-skill",
+  "schema_version": "1.0",
+  "generated_at": "2026-11-25T13:07:11.771884+00:00",
+  "name": "scent-of-china",
+  "version": "1.2.0",
+  "conclusion": "pass",
+  "coverage": {
+    "implemented": [
+      "V01",
+      "V02",
+      "V03",
+      "V04",
+      "V05",
+      "V06",
+      "V07",
+      "V08",
+      "V09",
+      "V10",
+      "V11",
+      "V12",
+      "V13",
+      "V14",
+      "V15"
+    ],
+    "total": 15,
+    "unimplemented": []
+  },
+  "findings": [],
+  "warnings": [
+    "package.json 未提供 files 清单，已退化为全量复制"
+  ],
+  "signoff": null,
+  "sha256": "369b0c896294fa353c33125a44b9fe328d409b9bdfe40cf81e930dfc6a7a2fe8",
+  "sha256_scope": "zip 内除 SKILL_MANIFEST.json 之外的全部成员（按路径排序，路径+内容）",
+  "files_count": 62
+}

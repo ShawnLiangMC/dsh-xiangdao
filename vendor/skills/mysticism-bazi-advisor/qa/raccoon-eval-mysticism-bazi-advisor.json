@@ -1,0 +1,19 @@
+{
+  "skill":"mysticism-bazi-advisor",
+  "version":"1.1.0",
+  "standard":"RACCOON",
+  "standard_version":"1.1.0",
+  "evaluator":"raccoon-100-skill-evaluation",
+  "risk_tier":"R1",
+  "gate_g0":"pass",
+  "score":88,
+  "grade":"B",
+  "dimension_scores":{"R":13,"A":14,"Compliance":13.5,"Convention":9.5,"Operability":13,"Outcome":10.5,"N":14},
+  "evidence_level":"E3",
+  "caps":["no_real_online_user_evidence","offline_naming_rework_above_gate"],
+  "errors":[],
+  "warnings":["线上真实用户与A/B证据未完成","不得声明E4或线上成功率"],
+  "artifacts":["qa/core-capability-acceptance.md","qa/golden-validation-report.md","qa/offline-independent-eval-summary.json","qa/online-evidence-gap.md","mysticism-bazi-advisor-v1.1.0.zip"],
+  "tested_at":"2026-10-05T00:00:00+08:00",
+  "sqe_parallel_score":null
+}

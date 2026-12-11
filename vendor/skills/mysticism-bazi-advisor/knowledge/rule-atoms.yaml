@@ -1,0 +1,198 @@
+schema_version: "0.1.0"
+asset_id: "BAZI.P0.RULE_ATOMS"
+updated_at: "2026-10-05"
+language: "zh-CN"
+
+id_schema:
+  pattern: "^BAZI\\.(CAL|STEM|BRANCH|HIDDEN|TEN_GOD|VOID|MONTH|REL|META)\\.[A-Z0-9_]+\\.V[0-9]+$"
+  format: "BAZI.<DOMAIN>.<RULE_NAME>.V<MAJOR>"
+  stability: "同一语义不改 ID；语义改变升主版本；文字澄清不改主版本"
+
+rule_levels:
+  - code: FACT
+    meaning: "历法、时区或天文可核验事实"
+  - code: CANONICAL
+    meaning: "主流基础映射；仍须声明采用的命理体系"
+  - code: SCHOOL
+    meaning: "流派规则，必须配置，不得伪装唯一标准"
+  - code: DERIVED
+    meaning: "由已声明基础规则确定性计算"
+  - code: DISPUTED
+    meaning: "存在显著异说；必须保留候选与来源"
+
+heavenly_stems:
+  rule_id: BAZI.STEM.FIVE_ELEMENT_YINYANG.V1
+  level: CANONICAL
+  items:
+    甲: {index: 1, element: 木, polarity: 阳}
+    乙: {index: 2, element: 木, polarity: 阴}
+    丙: {index: 3, element: 火, polarity: 阳}
+    丁: {index: 4, element: 火, polarity: 阴}
+    戊: {index: 5, element: 土, polarity: 阳}
+    己: {index: 6, element: 土, polarity: 阴}
+    庚: {index: 7, element: 金, polarity: 阳}
+    辛: {index: 8, element: 金, polarity: 阴}
+    壬: {index: 9, element: 水, polarity: 阳}
+    癸: {index: 10, element: 水, polarity: 阴}
+
+five_element_cycles:
+  rule_id: BAZI.META.FIVE_ELEMENT_CYCLES.V1
+  level: CANONICAL
+  generates: {木: 火, 火: 土, 土: 金, 金: 水, 水: 木}
+  controls: {木: 土, 土: 水, 水: 火, 火: 金, 金: 木}
+
+terrestrial_branches:
+  rule_id: BAZI.BRANCH.BASE_MAPPING.V1
+  level: CANONICAL
+  items:
+    子: {index: 1, element: 水, polarity: 阳, zodiac: 鼠}
+    丑: {index: 2, element: 土, polarity: 阴, zodiac: 牛}
+    寅: {index: 3, element: 木, polarity: 阳, zodiac: 虎}
+    卯: {index: 4, element: 木, polarity: 阴, zodiac: 兔}
+    辰: {index: 5, element: 土, polarity: 阳, zodiac: 龙}
+    巳: {index: 6, element: 火, polarity: 阴, zodiac: 蛇}
+    午: {index: 7, element: 火, polarity: 阳, zodiac: 马}
+    未: {index: 8, element: 土, polarity: 阴, zodiac: 羊}
+    申: {index: 9, element: 金, polarity: 阳, zodiac: 猴}
+    酉: {index: 10, element: 金, polarity: 阴, zodiac: 鸡}
+    戌: {index: 11, element: 土, polarity: 阳, zodiac: 狗}
+    亥: {index: 12, element: 水, polarity: 阴, zodiac: 猪}
+  note: "地支阴阳存在按藏干/季节等重释的异说；P0 采用通行奇偶序列映射。"
+
+hidden_stems:
+  rule_id: BAZI.HIDDEN.STEM_MEMBERSHIP.V1
+  level: CANONICAL
+  semantics: "仅定义藏干成员及通行主次顺序，不定义权重。"
+  items:
+    子: [癸]
+    丑: [己, 癸, 辛]
+    寅: [甲, 丙, 戊]
+    卯: [乙]
+    辰: [戊, 乙, 癸]
+    巳: [丙, 戊, 庚]
+    午: [丁, 己]
+    未: [己, 丁, 乙]
+    申: [庚, 壬, 戊]
+    酉: [辛]
+    戌: [戊, 辛, 丁]
+    亥: [壬, 甲]
+  weights:
+    rule_id: BAZI.HIDDEN.WEIGHTS_UNSTANDARDIZED.V1
+    level: DISPUTED
+    status: forbidden_as_universal_default
+    policy: "藏干比例、司令天数、余中本气权重各派不一；若启用，必须以 school_profile + source + normalized_weights 独立配置，禁止把 60/30/10 等比例标成统一标准。"
+
+relations_to_day_master:
+  rule_id: BAZI.TEN_GOD.MAPPING_PRINCIPLE.V1
+  level: DERIVED
+  perspective: "以日干为我；目标天干或藏干相对日干判定。"
+  principle:
+    same_element: {same_polarity: 比肩, opposite_polarity: 劫财}
+    i_generate: {same_polarity: 食神, opposite_polarity: 伤官}
+    i_control: {same_polarity: 偏财, opposite_polarity: 正财}
+    controls_me: {same_polarity: 七杀, opposite_polarity: 正官}
+    generates_me: {same_polarity: 偏印, opposite_polarity: 正印}
+  validation: "先判五行生克方向，再判阴阳同异；不得只按名称查表。"
+
+sexagenary_cycle:
+  rule_id: BAZI.META.SEXAGENARY_PAIRING.V1
+  level: DERIVED
+  principle: "天干索引与地支索引同奇偶配对，按各自循环递进形成六十甲子。"
+
+xun_void:
+  rule_id: BAZI.VOID.XUNKONG_CALCULATION.V1
+  level: DERIVED
+  aliases: [旬空, 空亡]
+  principle: "每旬十个干支，十二地支中未在该旬配到天干的两个地支为旬空。"
+  algorithm:
+    - "将目标柱定位到六十甲子序号 n（甲子=0，癸亥=59）。"
+    - "旬首 q=floor(n/10)*10；列出 q..q+9 的十个地支。"
+    - "十二支全集减去该十支，所得两支即旬空。"
+  lookup:
+    甲子旬: [戌, 亥]
+    甲戌旬: [申, 酉]
+    甲申旬: [午, 未]
+    甲午旬: [辰, 巳]
+    甲辰旬: [寅, 卯]
+    甲寅旬: [子, 丑]
+  scope_note: "以哪一柱（常见为日柱，也有年柱等用法）观察空亡属于 SCHOOL 配置。"
+
+month_builders:
+  rule_id: BAZI.MONTH.JIE_MONTH_BUILDERS.V1
+  level: SCHOOL
+  boundary_policy: "以十二节的精确交接瞬间换月，不以农历初一或固定公历日替代。"
+  items:
+    - {jie: 立春, solar_longitude_deg: 315, branch: 寅, month_order: 1}
+    - {jie: 惊蛰, solar_longitude_deg: 345, branch: 卯, month_order: 2}
+    - {jie: 清明, solar_longitude_deg: 15, branch: 辰, month_order: 3}
+    - {jie: 立夏, solar_longitude_deg: 45, branch: 巳, month_order: 4}
+    - {jie: 芒种, solar_longitude_deg: 75, branch: 午, month_order: 5}
+    - {jie: 小暑, solar_longitude_deg: 105, branch: 未, month_order: 6}
+    - {jie: 立秋, solar_longitude_deg: 135, branch: 申, month_order: 7}
+    - {jie: 白露, solar_longitude_deg: 165, branch: 酉, month_order: 8}
+    - {jie: 寒露, solar_longitude_deg: 195, branch: 戌, month_order: 9}
+    - {jie: 立冬, solar_longitude_deg: 225, branch: 亥, month_order: 10}
+    - {jie: 大雪, solar_longitude_deg: 255, branch: 子, month_order: 11}
+    - {jie: 小寒, solar_longitude_deg: 285, branch: 丑, month_order: 12}
+  note: "太阳黄经是天文事实；用十二节划分八字月柱是命理约定。年柱是否立春换年另行配置。"
+
+branch_relations:
+  six_combinations:
+    rule_id: BAZI.REL.BRANCH_SIX_COMBINATIONS.V1
+    level: CANONICAL
+    pairs: [[子, 丑], [寅, 亥], [卯, 戌], [辰, 酉], [巳, 申], [午, 未]]
+    transform_elements: {子丑: 土, 寅亥: 木, 卯戌: 火, 辰酉: 金, 巳申: 水, 午未: "土或日月合等异说"}
+    transform_policy: "合不等于必化；化气条件与午未归类属于 SCHOOL/DISPUTED。"
+  six_clashes:
+    rule_id: BAZI.REL.BRANCH_SIX_CLASHES.V1
+    level: CANONICAL
+    pairs: [[子, 午], [丑, 未], [寅, 申], [卯, 酉], [辰, 戌], [巳, 亥]]
+  six_harms:
+    rule_id: BAZI.REL.BRANCH_SIX_HARMS.V1
+    level: CANONICAL
+    pairs: [[子, 未], [丑, 午], [寅, 巳], [卯, 辰], [申, 亥], [酉, 戌]]
+  punishments:
+    rule_id: BAZI.REL.BRANCH_PUNISHMENTS.V1
+    level: SCHOOL
+    groups:
+      - {members: [寅, 巳, 申], label: 无恩之刑}
+      - {members: [丑, 未, 戌], label: 恃势之刑}
+      - {members: [子, 卯], label: 无礼之刑}
+      - {members: [辰], label: 自刑}
+      - {members: [午], label: 自刑}
+      - {members: [酉], label: 自刑}
+      - {members: [亥], label: 自刑}
+    dispute_policy: "三刑是否必须三支俱全、两支是否构成、顺逆与自刑触发条件，各派不同；只登记关系，不自动断吉凶。"
+  three_combinations:
+    rule_id: BAZI.REL.BRANCH_THREE_COMBINATIONS.V1
+    level: CANONICAL
+    groups:
+      - {members: [申, 子, 辰], element: 水}
+      - {members: [亥, 卯, 未], element: 木}
+      - {members: [寅, 午, 戌], element: 火}
+      - {members: [巳, 酉, 丑], element: 金}
+    transform_policy: "成局、半合、拱合及是否化气须另行 SCHOOL 配置。"
+  three_meetings:
+    rule_id: BAZI.REL.BRANCH_THREE_MEETINGS.V1
+    level: CANONICAL
+    groups:
+      - {members: [寅, 卯, 辰], element: 木}
+      - {members: [巳, 午, 未], element: 火}
+      - {members: [申, 酉, 戌], element: 金}
+      - {members: [亥, 子, 丑], element: 水}
+  break_relations:
+    rule_id: BAZI.REL.BRANCH_BREAKS.V1
+    level: SCHOOL
+    pairs: [[子, 酉], [卯, 午], [辰, 丑], [未, 戌], [寅, 亥], [巳, 申]]
+    note: "地支破的重视程度、配对解释和断法存在流派差异。"
+
+interpretation_guardrails:
+  - rule_id: BAZI.META.NO_AUTOMATIC_AUSPICIOUSNESS.V1
+    level: CANONICAL
+    text: "合、冲、刑、害仅为结构关系，不自动等价于吉凶；须结合旺衰、透藏、位置、时序及所选体系。"
+  - rule_id: BAZI.META.SHENSHA_NONSTANDARD.V1
+    level: DISPUTED
+    text: "神煞数量、口诀、起法与优先级差异巨大；P0 不内置为统一规则。新增神煞必须单独记录原典/版本、起法、适用柱和冲突策略。"
+  - rule_id: BAZI.META.PROVENANCE_REQUIRED.V1
+    level: CANONICAL
+    text: "所有 SCHOOL 或 DISPUTED 规则必须携带 school_profile、source、version；未配置时不得静默启用。"

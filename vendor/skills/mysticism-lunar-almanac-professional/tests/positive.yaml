@@ -1,0 +1,11 @@
+cases:
+  - {id: p01, prompt: "查2026-10-06是星期几", expected: trigger}
+  - {id: p02, prompt: "本周哪天适合搬家", expected: trigger}
+  - {id: p03, prompt: "比较这三个候选日期", expected: trigger}
+  - {id: p04, prompt: "为什么没有选10月3日", expected: trigger}
+  - {id: p05, prompt: "导出候选为ICS", expected: trigger}
+  - {id: p06, prompt: "按周末偏好选开业日期", expected: trigger}
+  - {id: p07, prompt: "查指定日期的公历和可用黄历字段", expected: trigger}
+  - {id: p08, prompt: "给签约筛选工作日", expected: trigger}
+  - {id: p09, prompt: "用专业模式输出决策轨迹", expected: trigger}
+  - {id: p10, prompt: "修改上次条件，排除周一", expected: trigger}

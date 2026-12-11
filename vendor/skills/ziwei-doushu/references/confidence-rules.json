@@ -1,0 +1,98 @@
+{
+  "schema": "zwds-confidence-v1",
+  "version": "1.0.0",
+  "note": "置信度三级判定规范。核心原则：主动暴露不确定性比声称全知更可信。signals 为同向共振信号数；含负向信号至少降一档；命中流派分歧强制标「低」。",
+  "levels": {
+    "high": { "label": "高", "min_signals": 3, "description": "三条以上独立依据同向共振，且无负向信号" },
+    "medium": { "label": "中", "min_signals": 2, "description": "两条依据共振，或三条中有一条存疑" },
+    "low": { "label": "低", "min_signals": 1, "description": "仅一条依据，或存在负向信号，或命中流派分歧" }
+  },
+  "signals": {
+    "pattern_confirmed": {
+      "weight": 1.0,
+      "label": "格局成立",
+      "desc": "命格经规则化判定成立（未触发减格条件）",
+      "source": "pattern_detector 规则"
+    },
+    "sanfang_lit": {
+      "weight": 1.0,
+      "label": "三方四正同论",
+      "desc": "本宫主星在对宫、财帛位或官禄位同时出现同类意象",
+      "source": "palaces 三方四正"
+    },
+    "sihua_lands": {
+      "weight": 1.0,
+      "label": "生年四化入本宫",
+      "desc": "生年四化之一落于该宫",
+      "source": "chart.palaces[].major_stars[].mutagen"
+    },
+    "brightness_strong": {
+      "weight": 0.5,
+      "label": "星曜得地",
+      "desc": "主星处庙旺位，未落陷",
+      "source": "chart.palaces[].major_stars[].brightness"
+    },
+    "feihua_flows_in": {
+      "weight": 0.5,
+      "label": "飞化入宫",
+      "desc": "他宫宫干四化飞入本宫",
+      "source": "analysis.feihua_chain"
+    },
+    "focus_palace": {
+      "weight": 0.5,
+      "label": "飞化焦点",
+      "desc": "本宫为多宫飞化所汇",
+      "source": "analysis.feihua_chain.focus_palace"
+    },
+    "negative_sha": {
+      "weight": -1.0,
+      "label": "见煞",
+      "desc": "本宫见六煞（擎羊陀罗火铃空劫）",
+      "source": "SHA_STARS",
+      "is_negative": true
+    },
+    "negative_fallen": {
+      "weight": -1.0,
+      "label": "主星落陷",
+      "desc": "主星处陷位",
+      "source": "brightness in (陷, 不)",
+      "is_negative": true
+    },
+    "negative_ji": {
+      "weight": -0.5,
+      "label": "化忌入宫",
+      "desc": "本宫见化忌",
+      "source": "mutagen == 忌",
+      "is_negative": true
+    },
+    "negative_empty": {
+      "weight": -0.5,
+      "label": "空宫",
+      "desc": "命宫无主星，需借对宫论，格局判断基础较弱",
+      "source": "major_stars 为空",
+      "is_negative": true
+    }
+  },
+  "rules": {
+    "compute": [
+      "1. 统计同向正信号数 positive_count（不含负信号）",
+      "2. 统计负信号数 negative_count",
+      "3. 基准等级由 positive_count 决定：>=3 高 / ==2 中 / <=1 低",
+      "4. 若 negative_count >= 1，等级降一档（高→中，中→低，低→低）",
+      "5. 若命中 dispute_points 中的任一主题，等级强制为「低」并标注「（流派分歧）」",
+      "6. 输出须携带 basis（判定依据的自然语言说明）与 signals 明细"
+    ],
+    "downgrade_reason_required": true,
+    "forbidden": [
+      "禁止在无 signals 依据时给出「高」置信度",
+      "禁止将流派立场包装成盘面事实",
+      "禁止跨体系断言（本包仅紫微内部推演，不与八字混判）"
+    ]
+  },
+  "dispute_points": [
+    "子时换日",
+    "流年换日",
+    "大限起运年龄",
+    "格局成败判定标准"
+  ]
+}

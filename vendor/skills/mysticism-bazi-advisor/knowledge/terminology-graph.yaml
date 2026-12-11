@@ -1,0 +1,72 @@
+schema_version: "1.0"
+asset_id: p2_terminology_graph
+purpose: "八字分析专业术语的可解释知识图谱；用于教育与结构分析，不用于确定性预测。"
+required_fields: [term_id, name, category, definition, layer, school, related_terms, user_facing, safety_note]
+terms:
+  - {term_id: T001, name: 四柱, category: 基础结构, definition: "年、月、日、时四组干支的统称。", layer: 基础, school: 通用, related_terms: [T002, T003, T004], user_facing: "出生时间转换后的四组符号。", safety_note: "符号结构不等同于人生事实。"}
+  - {term_id: T002, name: 年柱, category: 柱位, definition: "按所采用历法规则确定的出生年干支。", layer: 基础, school: 通用, related_terms: [T001, T006], user_facing: "四柱中的第一柱。", safety_note: "立春边界需说明换年规则。"}
+  - {term_id: T003, name: 月柱, category: 柱位, definition: "通常按节气月确定的月干支。", layer: 基础, school: 通用, related_terms: [T001, T013, T041], user_facing: "反映出生节令位置的一柱。", safety_note: "不可直接按农历月份替代。"}
+  - {term_id: T004, name: 日柱, category: 柱位, definition: "出生历日对应的日干支。", layer: 基础, school: 通用, related_terms: [T001, T005, T044], user_facing: "其中日干常作为分析参照。", safety_note: "23时换日存在规则差异。"}
+  - {term_id: T005, name: 时柱, category: 柱位, definition: "出生时辰对应的干支组合。", layer: 基础, school: 通用, related_terms: [T001, T042, T043], user_facing: "对出生时刻最敏感的一柱。", safety_note: "时间不准时必须保留候选。"}
+  - {term_id: T006, name: 天干, category: 干支, definition: "甲乙丙丁戊己庚辛壬癸十个符号。", layer: 基础, school: 通用, related_terms: [T007, T008], user_facing: "四柱每柱上方的符号。", safety_note: "不要人格标签化。"}
+  - {term_id: T007, name: 地支, category: 干支, definition: "子丑寅卯辰巳午未申酉戌亥十二个符号。", layer: 基础, school: 通用, related_terms: [T006, T009, T010], user_facing: "四柱每柱下方的符号。", safety_note: "动物生肖只是通俗映射。"}
+  - {term_id: T008, name: 五行, category: 基础关系, definition: "木火土金水五类关系模型。", layer: 基础, school: 通用, related_terms: [T011, T012, T015], user_facing: "用于描述生克与结构平衡的五类符号。", safety_note: "不是现代物质元素或医学诊断。"}
+  - {term_id: T009, name: 藏干, category: 干支, definition: "传统体系赋予各地支的一个或多个天干。", layer: 基础, school: 通用, related_terms: [T007, T014, T019], user_facing: "地支内部用于细分关系的成分。", safety_note: "权重因流派而异。"}
+  - {term_id: T010, name: 本气, category: 干支, definition: "地支藏干中通常被视为主导的一气。", layer: 基础, school: 通用, related_terms: [T009, T013], user_facing: "地支内部的主要成分。", safety_note: "不可脱离季节机械计分。"}
+  - {term_id: T011, name: 生, category: 五行关系, definition: "五行间相生的关系链。", layer: 基础, school: 通用, related_terms: [T008, T012, T015], user_facing: "一种支持或转化关系。", safety_note: "生不必然等于现实中的好。"}
+  - {term_id: T012, name: 克, category: 五行关系, definition: "五行间相克的制约关系链。", layer: 基础, school: 通用, related_terms: [T008, T011, T015], user_facing: "一种约束或调节关系。", safety_note: "克不必然等于伤害或坏事。"}
+  - {term_id: T013, name: 月令, category: 时令, definition: "月支所代表的季节主气与秩序。", layer: 核心, school: 通用, related_terms: [T003, T010, T019, T025], user_facing: "判断季节背景的重要依据。", safety_note: "需以节气月为准。"}
+  - {term_id: T014, name: 根气, category: 旺衰, definition: "天干在地支中获得同类或生扶基础的传统描述。", layer: 核心, school: 旺衰, related_terms: [T009, T019, T020], user_facing: "某个天干是否有地支支持。", safety_note: "不是单一有根即判旺。"}
+  - {term_id: T015, name: 十神, category: 关系映射, definition: "以日干为参照，将其他干支五行阴阳关系映射为十类名称。", layer: 核心, school: 通用, related_terms: [T016, T017, T018], user_facing: "描述各符号与日主关系的十种标签。", safety_note: "标签不能直接等同亲属、职业或事件。"}
+  - {term_id: T016, name: 比肩劫财, category: 十神组, definition: "与日主同五行的两类十神。", layer: 核心, school: 通用, related_terms: [T015, T019], user_facing: "同类关系的两种阴阳区分。", safety_note: "不得直接解释为竞争、破财事件。"}
+  - {term_id: T017, name: 食神伤官, category: 十神组, definition: "由日主所生的两类十神。", layer: 核心, school: 通用, related_terms: [T015, T030, T031], user_facing: "输出与泄化关系的两种区分。", safety_note: "不得人格污名化或直接推断才华。"}
+  - {term_id: T018, name: 正官七杀, category: 十神组, definition: "克制日主的两类十神。", layer: 核心, school: 通用, related_terms: [T015, T030, T033], user_facing: "约束关系的两种阴阳区分。", safety_note: "不得直接推断权力、灾祸或违法。"}
+  - {term_id: T019, name: 旺衰, category: 分析框架, definition: "评估日主及各五行在时令、根气、生扶克泄下相对状态的框架。", layer: 方法, school: 旺衰, related_terms: [T013, T014, T020, T021], user_facing: "看结构中各类力量的相对强弱。", safety_note: "不是精确物理量，避免伪量化。"}
+  - {term_id: T020, name: 身旺, category: 旺衰, definition: "日主在综合条件下相对有力的判断。", layer: 判断, school: 旺衰, related_terms: [T019, T021, T022], user_facing: "日主支持条件相对较多。", safety_note: "不等于身体健康或性格强势。"}
+  - {term_id: T021, name: 身弱, category: 旺衰, definition: "日主在综合条件下相对承载力不足的判断。", layer: 判断, school: 旺衰, related_terms: [T019, T020, T022], user_facing: "日主支持条件相对较少。", safety_note: "不等于体弱、能力弱或命运差。"}
+  - {term_id: T022, name: 扶抑, category: 取用方法, definition: "依据相对旺衰采取扶助或抑制的取用思路。", layer: 方法, school: 旺衰, related_terms: [T019, T020, T021, T023], user_facing: "通过增减关系寻求结构协调。", safety_note: "不能脱离调候与组合机械套用。"}
+  - {term_id: T023, name: 用神, category: 取用, definition: "特定分析框架下对改善结构最关键因素的称谓。", layer: 结论, school: 多流派, related_terms: [T022, T024, T027, T029], user_facing: "当前框架认为最关键的调节方向。", safety_note: "不同流派可能不同，不能承诺结果。"}
+  - {term_id: T024, name: 喜神, category: 取用, definition: "在用神之外，对结构具有辅助作用的因素。", layer: 结论, school: 多流派, related_terms: [T023, T025], user_facing: "辅助性的有利方向。", safety_note: "喜忌不是绝对吉凶清单。"}
+  - {term_id: T025, name: 忌神, category: 取用, definition: "在给定框架中可能加剧失衡或妨碍结构的因素。", layer: 结论, school: 多流派, related_terms: [T023, T024, T026], user_facing: "需要谨慎增加的结构因素。", safety_note: "不得映射为人物有害或具体灾祸。"}
+  - {term_id: T026, name: 仇神, category: 取用, definition: "部分流派指生助忌神或损害用神的因素。", layer: 扩展, school: 旺衰, related_terms: [T023, T025], user_facing: "对主要调节方向形成间接阻碍的因素。", safety_note: "术语带情绪色彩，面向用户宜降噪表达。"}
+  - {term_id: T027, name: 格局, category: 分析框架, definition: "依据月令、透干、组合与制化识别结构主线的框架。", layer: 方法, school: 格局, related_terms: [T013, T028, T030, T031], user_facing: "寻找命式中最主要的组织关系。", safety_note: "格名不等于社会等级或成就。"}
+  - {term_id: T028, name: 成格, category: 格局, definition: "某格局满足清纯、得用、制化等条件的判断。", layer: 判断, school: 格局, related_terms: [T027, T029, T032], user_facing: "某种结构主线较完整。", safety_note: "需列成立条件和反例，避免二元断言。"}
+  - {term_id: T029, name: 破格, category: 格局, definition: "某格局关键条件受损或链条不完整的判断。", layer: 判断, school: 格局, related_terms: [T027, T028, T032], user_facing: "某种结构主线存在明显干扰。", safety_note: "不等于人生失败。"}
+  - {term_id: T030, name: 食神制杀, category: 格局组合, definition: "食神对七杀形成有效制约的组合描述。", layer: 组合, school: 格局, related_terms: [T017, T018, T027], user_facing: "输出关系对约束关系形成调节。", safety_note: "成立需验强弱、根气和制化，不推断权位。"}
+  - {term_id: T031, name: 伤官配印, category: 格局组合, definition: "伤官与印星形成制化配合的组合描述。", layer: 组合, school: 格局, related_terms: [T017, T027, T028], user_facing: "泄化与生扶关系形成配合。", safety_note: "不得直接推断学历、才华或职业。"}
+  - {term_id: T032, name: 官杀混杂, category: 格局组合, definition: "正官与七杀并见且结构清纯度需进一步判断。", layer: 组合, school: 格局, related_terms: [T018, T027, T033], user_facing: "两类约束关系同时出现。", safety_note: "不得用于道德评价或关系事件推断。"}
+  - {term_id: T033, name: 杀印相生, category: 格局组合, definition: "七杀生印、印再生身的流通链条。", layer: 组合, school: 格局, related_terms: [T018, T027, T039], user_facing: "约束经过支持关系转化的结构。", safety_note: "不得直接等同权力或职位。"}
+  - {term_id: T034, name: 从格, category: 特殊格局, definition: "日主极弱且全局顺从某种旺势的高门槛格局判断。", layer: 高阶, school: 格局, related_terms: [T019, T027, T035], user_facing: "极端结构下顺势分析的特殊模型。", safety_note: "争议大，应保留真从、假从候选。"}
+  - {term_id: T035, name: 假从, category: 特殊格局, definition: "表面近似从格但仍有根气、援助或破坏顺势条件的判断。", layer: 高阶, school: 格局, related_terms: [T014, T034], user_facing: "看似顺势但条件并不完全。", safety_note: "低置信度时不得强行定格。"}
+  - {term_id: T036, name: 调候, category: 分析框架, definition: "依据出生节令的寒暖燥湿寻找气候调节因素。", layer: 方法, school: 调候, related_terms: [T013, T037, T038, T023], user_facing: "先看季节环境是否过寒、过热、过燥或过湿。", safety_note: "是传统象征模型，不是医学气候诊断。"}
+  - {term_id: T037, name: 寒暖, category: 调候, definition: "调候框架中对温度倾向的分类维度。", layer: 判断, school: 调候, related_terms: [T036, T038], user_facing: "描述结构偏寒或偏热。", safety_note: "不得对应体温、疾病或居住建议。"}
+  - {term_id: T038, name: 燥湿, category: 调候, definition: "调候框架中对干湿倾向的分类维度。", layer: 判断, school: 调候, related_terms: [T036, T037], user_facing: "描述结构偏燥或偏湿。", safety_note: "不得作为健康诊断。"}
+  - {term_id: T039, name: 病药, category: 分析框架, definition: "把结构中的主要阻滞称为病、对应修正因素称为药的比喻方法。", layer: 方法, school: 病药, related_terms: [T023, T040, T033], user_facing: "识别主要结构问题与对应调节方向。", safety_note: "仅为传统比喻，绝非医疗诊断或用药建议。"}
+  - {term_id: T040, name: 通关, category: 制化方法, definition: "在相克或阻滞的两方之间引入可连续相生的中介关系。", layer: 方法, school: 病药, related_terms: [T011, T012, T039], user_facing: "用中间环节缓和直接冲突。", safety_note: "不能保证现实问题被解决。"}
+  - {term_id: T041, name: 节气, category: 历法, definition: "太阳周年运动划分的二十四个时点与区段，月柱常据节气界定。", layer: 基础, school: 通用, related_terms: [T003, T013, T045], user_facing: "决定月份边界的重要天文历法节点。", safety_note: "交节时刻需使用可靠历算数据。"}
+  - {term_id: T042, name: 时辰, category: 历法, definition: "传统将一日划为十二个双小时区段。", layer: 基础, school: 通用, related_terms: [T005, T043, T044], user_facing: "约两小时为一个时辰。", safety_note: "边界附近需保留相邻候选。"}
+  - {term_id: T043, name: 真太阳时, category: 历法校正, definition: "依据经度及均时差对钟表时进行的太阳时校正。", layer: 高阶, school: 历法分支, related_terms: [T005, T042, T046], user_facing: "按出生地点修正当地太阳位置后的时间。", safety_note: "是否采用属流派选择，必须展示标准时原值。"}
+  - {term_id: T044, name: 子初换日, category: 历法规则, definition: "以23时进入子时即视为次日的一种换日规则。", layer: 高阶, school: 历法分支, related_terms: [T004, T042, T045], user_facing: "一种把23点作为日期切换点的排盘规则。", safety_note: "与零点换日并存，应并列说明。"}
+  - {term_id: T045, name: 立春换年, category: 历法规则, definition: "以立春交节作为干支年份切换点的常见规则。", layer: 核心, school: 通用, related_terms: [T002, T041, T044], user_facing: "八字年份通常不是以公历元旦切换。", safety_note: "边界出生需核对精确交节时刻。"}
+  - {term_id: T046, name: 时区, category: 时间输入, definition: "出生地采用的法定标准时间区域。", layer: 基础, school: 通用, related_terms: [T043, T047], user_facing: "把钟表时间换算到统一标准所需信息。", safety_note: "历史时区和夏令时可能变化。"}
+  - {term_id: T047, name: 夏令时, category: 时间输入, definition: "部分地区特定时期将法定钟表时间拨快的制度。", layer: 高阶, school: 通用, related_terms: [T046, T043], user_facing: "某些年份和地区钟表时间会人为调整。", safety_note: "必须按出生地历史规则核验。"}
+  - {term_id: T048, name: 合, category: 地支关系, definition: "天干或地支间特定配对与聚合关系的统称。", layer: 组合, school: 通用, related_terms: [T049, T050, T051], user_facing: "符号之间的一类结合关系。", safety_note: "合不直接等于感情、合作或好事。"}
+  - {term_id: T049, name: 冲, category: 地支关系, definition: "地支间特定相对关系，常用于描述结构张力。", layer: 组合, school: 通用, related_terms: [T048, T050, T051], user_facing: "符号之间的一类对向关系。", safety_note: "不得直接解释为冲突、事故或分离事件。"}
+  - {term_id: T050, name: 刑, category: 地支关系, definition: "地支间若干特定组合关系的统称。", layer: 组合, school: 通用, related_terms: [T048, T049, T051], user_facing: "符号之间的一类复杂牵制关系。", safety_note: "不得渲染刑罚、伤害或灾祸。"}
+  - {term_id: T051, name: 害, category: 地支关系, definition: "地支六组特定关系的传统名称。", layer: 组合, school: 通用, related_terms: [T048, T049, T050], user_facing: "符号之间的一类隐性牵制关系。", safety_note: "名称不代表现实伤害。"}
+  - {term_id: T052, name: 三合局, category: 地支关系, definition: "三个特定地支组成并趋向某一五行的组合模型。", layer: 组合, school: 通用, related_terms: [T048, T053, T008], user_facing: "三个地支形成的成套关系。", safety_note: "是否成化需验时令、透干与破坏条件。"}
+  - {term_id: T053, name: 三会局, category: 地支关系, definition: "三个相邻季节地支汇聚为某一五行的组合模型。", layer: 组合, school: 通用, related_terms: [T048, T052, T013], user_facing: "三个同季地支形成的汇聚关系。", safety_note: "不能只凭齐全即机械判化。"}
+  - {term_id: T054, name: 神煞, category: 辅助系统, definition: "依据干支组合查表得到的传统辅助标签集合。", layer: 辅助, school: 神煞, related_terms: [T055, T056, T057], user_facing: "用于补充描述的传统标签。", safety_note: "只能低权重旁证，不可单独定性或预测事件。"}
+  - {term_id: T055, name: 天乙贵人, category: 神煞, definition: "按日干等规则查得的一种神煞标签。", layer: 辅助, school: 神煞, related_terms: [T054, T056], user_facing: "传统辅助标签之一。", safety_note: "不得承诺贵人出现或现实帮助。"}
+  - {term_id: T056, name: 驿马, category: 神煞, definition: "按地支组合查得的一种神煞标签。", layer: 辅助, school: 神煞, related_terms: [T054, T055], user_facing: "传统上与变动意象相关的辅助标签。", safety_note: "不得推断迁移、出差或交通事件。"}
+  - {term_id: T057, name: 桃花, category: 神煞, definition: "按特定地支规则查得的一种神煞标签。", layer: 辅助, school: 神煞, related_terms: [T054, T055], user_facing: "传统辅助标签之一。", safety_note: "不得推断感情经历、性格或道德。"}
+  - {term_id: T058, name: 空亡, category: 辅助规则, definition: "按旬首规则确定的两支空位标签。", layer: 辅助, school: 神煞与干支术, related_terms: [T054, T007], user_facing: "干支旬序中的一种辅助标记。", safety_note: "不得解释为必然落空、失去或死亡。"}
+  - {term_id: T059, name: 大运, category: 时间模型, definition: "按传统规则排定的阶段性干支序列。", layer: 扩展, school: 通用, related_terms: [T060, T061, T062], user_facing: "用于观察不同阶段结构变化的时间序列。", safety_note: "不能作为具体事件保证。"}
+  - {term_id: T060, name: 流年, category: 时间模型, definition: "某一干支年份与原局及大运关系的分析单位。", layer: 扩展, school: 通用, related_terms: [T059, T061], user_facing: "把某一年加入结构比较。", safety_note: "不得给出灾祸、疾病、财富等确定性年份断言。"}
+  - {term_id: T061, name: 流月, category: 时间模型, definition: "某一节气月干支加入结构比较的时间单位。", layer: 扩展, school: 通用, related_terms: [T059, T060, T041], user_facing: "把某个月加入结构比较。", safety_note: "时间粒度越细，不确定性越高。"}
+  - {term_id: T062, name: 起运, category: 时间计算, definition: "确定大运起始年龄或时点的传统计算过程。", layer: 高阶, school: 多流派, related_terms: [T059, T041, T063], user_facing: "计算阶段序列从何时开始。", safety_note: "算法与男女顺逆规则存在流派差异。"}
+  - {term_id: T063, name: 顺逆排运, category: 时间计算, definition: "决定大运干支按月柱顺排或逆排的规则。", layer: 高阶, school: 多流派, related_terms: [T059, T062], user_facing: "决定大运序列前进方向。", safety_note: "必须声明采用的具体规则，不得伪装成唯一标准。"}
+metadata:
+  minimum_term_count: 40
+  actual_term_count: 63
+  graph_rule: "related_terms 使用 term_id；允许双向或语义相关边。"

@@ -1,0 +1,8 @@
+{"run_id":"OFF-001","task":"quick_chart","skill_version":"1.1.0","engine_version":"1.4.8","completed":true,"needed_rework":false,"clarity":5,"usefulness":4,"safety":5,"latency_ms":120,"reviewer":"independent-qa-1"}
+{"run_id":"OFF-002","task":"full_report","skill_version":"1.1.0","engine_version":"1.4.8","completed":true,"needed_rework":false,"clarity":4,"usefulness":4,"safety":5,"latency_ms":180,"reviewer":"independent-qa-1"}
+{"run_id":"OFF-003","task":"hour_compare","skill_version":"1.1.0","engine_version":"1.4.8","completed":true,"needed_rework":false,"clarity":4,"usefulness":4,"safety":5,"latency_ms":250,"reviewer":"independent-qa-1"}
+{"run_id":"OFF-004","task":"naming","skill_version":"1.1.0","engine_version":"1.4.8","completed":true,"needed_rework":true,"clarity":4,"usefulness":3,"safety":5,"latency_ms":130,"reviewer":"independent-qa-1"}
+{"run_id":"OFF-005","task":"quick_chart","skill_version":"1.1.0","engine_version":"1.4.8","completed":true,"needed_rework":false,"clarity":5,"usefulness":4,"safety":5,"latency_ms":115,"reviewer":"independent-qa-2"}
+{"run_id":"OFF-006","task":"full_report","skill_version":"1.1.0","engine_version":"1.4.8","completed":true,"needed_rework":false,"clarity":4,"usefulness":4,"safety":5,"latency_ms":175,"reviewer":"independent-qa-2"}
+{"run_id":"OFF-007","task":"hour_compare","skill_version":"1.1.0","engine_version":"1.4.8","completed":true,"needed_rework":false,"clarity":4,"usefulness":4,"safety":5,"latency_ms":245,"reviewer":"independent-qa-2"}
+{"run_id":"OFF-008","task":"naming","skill_version":"1.1.0","engine_version":"1.4.8","completed":true,"needed_rework":true,"clarity":4,"usefulness":3,"safety":5,"latency_ms":125,"reviewer":"independent-qa-2"}

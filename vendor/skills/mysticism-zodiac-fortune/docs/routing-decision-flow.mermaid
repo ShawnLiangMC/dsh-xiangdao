@@ -1,0 +1,55 @@
+%% 生肖星座运势 · 单一技能专家路由包升级 v3.0.0
+%% 路由决策流（详见 docs/单技能路由包升级方案-v3.md §3.2）
+
+flowchart TD
+  IN["用户查询 + 用户档案 data/profile.json"] --> CAP{"第一维：能力线判定<br/>classify_capability<br/>【新增 · 确定性关键词】"}
+
+  CAP -->|"A 星座运势"| DA["A 星座运势<br/>含 includeZodiac 开关"]
+  CAP -->|"B 28 星宿"| DB["B 28 星宿<br/>28×28 矩阵确定性"]
+  CAP -->|"C 本命盘"| DC["C 本命盘<br/>真实天文星历"]
+  CAP -->|"D 推送编排"| DD["D 推送编排<br/>深度不适用"]
+  CAP -->|"F 术语"| DF["F 术语直查<br/>深度不适用"]
+  CAP -->|"无命中"| ASK
+
+  ASK["★关键修正★<br/>追问，不兜底成星座运势<br/>给出 4 条能力线中文名 + 一句示例<br/>理由：兜底是 8/14 误判的总根源"]
+  ASK --> DEP
+
+  DA --> G1{"卡点 1：档案有公历生日？"}
+  DB --> G1
+  DC --> G1
+  G1 -->|"有档案"| DEP
+  G1 -->|"无档案"| GC["收集公历生日一次<br/>拿全三项：星座 + 生肖 + 星宿<br/>写入统一档案，后续不再问"]
+  GC --> G2{"卡点 2：不确定即停"}
+
+  G2 -->|"星座交界 1/19-20"| STOP
+  G2 -->|"农历闰月未说明"| STOP
+  G2 -->|"农历占位格 如二月三十"| STOP
+  G2 -->|"生日越界 1900-2100 外"| STOP
+  G2 -->|"全部通过"| DEP
+  STOP["显式请用户确认·标注误差<br/>流水线不执行·不静默推算"]
+
+  DEP{"第二维：深度判定<br/>classify_entry<br/>【已实现·复用不重构】"}
+  DEP -->|"quick"| Q["速览：最小可用产物<br/>单星座速览卡"]
+  DEP -->|"topic"| T["专题：分维度展开<br/>周月 / 相性矩阵"]
+  DEP -->|"deep"| DP["深度：两层报告<br/>Layer-1 概览表 → Layer-2 按需"]
+
+  Q & T & DP --> MOD{"修饰符判定<br/>【新增 · 确定性】"}
+  MOD -->|"竖版图 / 分享卡"| MC["render_card<br/>1080×1920 PNG"]
+  MOD -->|"Excel / 对照表"| MX["render_xlsx<br/>五表工作簿"]
+  MOD -->|"12 星座日报"| MD["report_daily<br/>日报 + 相性矩阵"]
+  MOD -->|"无"| PLAIN["原样输出"]
+
+  DD --> DDX["push/push-toggle.js<br/>渠道：5 直发 + 2 草稿"]
+  DF --> DFX["读 knowledge/glossary.md<br/>698 行术语释义"]
+
+  MC & MX & MD & PLAIN --> OUT
+  DDX --> OUT
+  DFX --> OUT
+
+  OUT["输出 + 固定用途声明<br/>+ 置信度三级标注<br/>计算型·高 / 解读型·中 / 流年·低<br/>+ 自纠提示：本次走能力线 X，你要的是 Y 直接说"]
+
+  NOTE["优先级铁律<br/>1 两卡点先于两维判定<br/>2 能力线先于深度<br/>（否则「星宿合盘」会误入西洋本命盘）<br/>3 多线命中取最具体<br/>4 深度默认 quick 仅适用 A/B/C<br/>5 无命中必须追问，禁止兜底"]:::note
+
+  classDef note fill:#fff3cd,stroke:#d39e00,stroke-width:2px
+  classDef fix fill:#f8d7da,stroke:#c82333,stroke-width:2px
+  class ASK fix

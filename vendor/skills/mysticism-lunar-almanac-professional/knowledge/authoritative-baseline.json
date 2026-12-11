@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "purpose": "工程一致性基准，不构成国家标准符合性认证",
+  "timezone": "Asia/Shanghai",
+  "sources": [
+    {"id":"samr-gbt33661","tier":"A","url":"https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=E107EA4DE9725EDF819F33C60A44B296"},
+    {"id":"hko-solar-terms","tier":"A","url":"https://www.hko.gov.hk/sc/gts/astronomy/Solar_Term.htm"},
+    {"id":"xinhua-leap-month-2025","tier":"B","url":"https://www.farmer.com.cn/2025/07/24/wap_99993220.html"}
+  ],
+  "date_cases": [
+    {"date":"2025-01-29","expected":{"lunarMonth":"正","lunarDay":"初一"},"label":"2025春节","tier":"B"},
+    {"date":"2025-07-25","expected":{"lunarMonth":"闰六","lunarDay":"初一"},"label":"2025闰六月初一","tier":"B"},
+    {"date":"2025-08-22","expected":{"lunarMonth":"闰六","lunarDay":"廿九"},"label":"2025闰六月末日","tier":"B"},
+    {"date":"2025-08-23","expected":{"lunarMonth":"七","lunarDay":"初一"},"label":"2025七月初一","tier":"B"},
+    {"date":"2026-02-17","expected":{"lunarMonth":"正","lunarDay":"初一","ganzhiYear":"丙午"},"label":"2026春节","tier":"B"}
+  ],
+  "solar_terms_2026": [
+    ["小寒","2026-01-05 16:23"],["大寒","2026-01-20 09:45"],["立春","2026-02-04 04:02"],["雨水","2026-02-18 23:52"],["惊蛰","2026-03-05 21:59"],["春分","2026-03-20 22:46"],["清明","2026-04-05 02:40"],["谷雨","2026-04-20 09:39"],["立夏","2026-05-05 19:49"],["小满","2026-05-21 08:37"],["芒种","2026-06-05 23:48"],["夏至","2026-06-21 16:25"],["小暑","2026-07-07 09:57"],["大暑","2026-07-23 03:13"],["立秋","2026-08-07 19:43"],["处暑","2026-08-23 10:19"],["白露","2026-09-07 22:41"],["秋分","2026-09-23 08:05"],["寒露","2026-10-08 14:29"],["霜降","2026-10-23 17:38"],["立冬","2026-11-07 17:52"],["小雪","2026-11-22 15:23"],["大雪","2026-12-07 10:53"],["冬至","2026-12-22 04:50"]
+  ],
+  "day_boundary_cases": [
+    {"datetime":"2026-02-16T22:59:00+08:00","market_folk_date":"2026-02-16","bazi_date":"2026-02-16"},
+    {"datetime":"2026-02-16T23:00:00+08:00","market_folk_date":"2026-02-16","bazi_date":"2026-02-17"},
+    {"datetime":"2026-02-17T00:00:00+08:00","market_folk_date":"2026-02-17","bazi_date":"2026-02-17"}
+  ],
+  "rich_field_purpose": "富字段工程一致性基准：校验主内核提取层输出的宜忌条数、冲煞、值神黄黑道、建除十二神、二十八宿、吉神凶煞条数与佛道节日条数。口径为建除通书简化口径，不构成国标认证。",
+  "rich_field_caliber": "建除通书简化口径",
+  "rich_field_cases": [
+    {"date":"2025-01-29","ganzhiDay":"戊戌","yiCount":5,"jiCount":6,"chong":"龙","sha":"北","tianShenType":"黄道","zhiXing":"收","xiu":"参","xiuLuck":"吉","jiShenCount":2,"xiongShaCount":3,"fotoZhaiCount":3,"taoFestivalCount":1,"taiShenPresent":true,"pengZuPresent":true},
+    {"date":"2025-07-25","ganzhiDay":"乙未","yiCount":11,"jiCount":10,"chong":"牛","sha":"西","tianShenType":"黑道","zhiXing":"建","xiu":"亢","xiuLuck":"凶","jiShenCount":3,"xiongShaCount":4,"fotoZhaiCount":2,"taoFestivalCount":0,"taiShenPresent":true,"pengZuPresent":true},
+    {"date":"2025-08-22","ganzhiDay":"癸亥","yiCount":5,"jiCount":10,"chong":"蛇","sha":"西","tianShenType":"黑道","zhiXing":"平","xiu":"亢","xiuLuck":"凶","jiShenCount":4,"xiongShaCount":7,"fotoZhaiCount":2,"taoFestivalCount":0,"taiShenPresent":true,"pengZuPresent":true},
+    {"date":"2025-08-23","ganzhiDay":"甲子","yiCount":24,"jiCount":5,"chong":"马","sha":"南","tianShenType":"黄道","zhiXing":"定","xiu":"氐","xiuLuck":"凶","jiShenCount":8,"xiongShaCount":1,"fotoZhaiCount":2,"taoFestivalCount":0,"taiShenPresent":true,"pengZuPresent":true},
+    {"date":"2026-02-17","ganzhiDay":"壬戌","yiCount":10,"jiCount":2,"chong":"龙","sha":"北","tianShenType":"黄道","zhiXing":"成","xiu":"室","xiuLuck":"吉","jiShenCount":7,"xiongShaCount":4,"fotoZhaiCount":3,"taoFestivalCount":1,"taiShenPresent":true,"pengZuPresent":true},
+    {"date":"2026-10-13","ganzhiDay":"庚申","yiCount":19,"jiCount":2,"chong":"虎","sha":"南","tianShenType":"黄道","zhiXing":"开","xiu":"翼","xiuLuck":"凶","jiShenCount":11,"xiongShaCount":4,"fotoZhaiCount":1,"taoFestivalCount":2,"taiShenPresent":true,"pengZuPresent":true},
+    {"date":"2026-06-21","ganzhiDay":"丙寅","yiCount":15,"jiCount":5,"chong":"猴","sha":"北","tianShenType":"黑道","zhiXing":"成","xiu":"星","xiuLuck":"凶","jiShenCount":10,"xiongShaCount":3,"fotoZhaiCount":1,"taoFestivalCount":2,"taiShenPresent":true,"pengZuPresent":true},
+    {"date":"2026-12-22","ganzhiDay":"庚午","yiCount":4,"jiCount":2,"chong":"鼠","sha":"北","tianShenType":"黄道","zhiXing":"破","xiu":"室","xiuLuck":"吉","jiShenCount":6,"xiongShaCount":8,"fotoZhaiCount":2,"taoFestivalCount":3,"taiShenPresent":true,"pengZuPresent":true},
+    {"date":"2026-03-05","ganzhiDay":"戊寅","yiCount":28,"jiCount":4,"chong":"猴","sha":"北","tianShenType":"黄道","zhiXing":"闭","xiu":"角","xiuLuck":"吉","jiShenCount":6,"xiongShaCount":3,"fotoZhaiCount":1,"taoFestivalCount":0,"taiShenPresent":true,"pengZuPresent":true},
+    {"date":"2026-09-23","ganzhiDay":"庚子","yiCount":5,"jiCount":4,"chong":"马","sha":"南","tianShenType":"黄道","zhiXing":"平","xiu":"箕","xiuLuck":"吉","jiShenCount":7,"xiongShaCount":7,"fotoZhaiCount":0,"taoFestivalCount":1,"taiShenPresent":true,"pengZuPresent":true}
+  ],
+  "hour_engine_cases": [
+    {"date":"2026-02-17","ganzhiDay":"壬戌","stem":"壬","baseSpirit":"金匮","yellowPathHours":["子","丑","卯","午","申","酉"],"note":"壬日金匮起子时"},
+    {"date":"2026-10-13","ganzhiDay":"庚申","stem":"庚","baseSpirit":"明堂","yellowPathHours":["子","卯","辰","午","酉","亥"],"note":"庚日明堂起子时"},
+    {"date":"2026-03-05","ganzhiDay":"戊寅","stem":"戊","baseSpirit":"天德","yellowPathHours":["子","寅","巳","未","申","亥"],"note":"戊日天德起子时"},
+    {"date":"2025-08-23","ganzhiDay":"甲子","stem":"甲","baseSpirit":"青龙","yellowPathHours":["子","丑","辰","巳","未","戌"],"note":"甲日青龙起子时"}
+  ]
+}

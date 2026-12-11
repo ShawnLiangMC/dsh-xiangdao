@@ -1,0 +1,815 @@
+meta:
+  version: "3.1.0"
+  tested: false
+  note: >-
+    P1-1 路由用例集。本文件与 config/route-rules.json 的 domain_plans /
+    named_plans 共用一份事实源：分域组用例的 expect 逐字段等于规则表里该分域的
+    决策计划，由 scripts/selftest_router.py 的 check_plan_case_sync() 双向比对。
+    改路由只改 route-rules.json；若只改本文件或只改规则表而两者不一致，门禁判失败。
+    tested 保持 false：本文件是设计态断言集，宿主真实会话的实测结果另见
+    qa/trigger-cases.yaml 的 actual_results，两者不合并、不互相替代。
+    P1 补词修复（2026-10-20）：deliberation 域原词表漏「跳槽」等高频口语词，
+    「今年适合跳槽吗 / 我该不该跳槽 / 要不要跳槽」误落 clarify 兜底。已在
+    config/route-rules.json 补入 21 个词，本用例集由 32 条扩到 54 条
+    （ deliberation 2 → 24 条），三个缺陷问句各登记一条回归用例。
+  count: 54
+  groups:
+    single_verdict: 2
+    time_window: 2
+    trend_deal: 2
+    daily_fortune: 2
+    deliberation: 24
+    bazi: 1
+    philosophical: 1
+    named: 4
+    forced_compare: 3
+    clarify: 3
+    negative: 2
+    visibility: 8
+
+cases:
+  - id: RC-P1
+    group: single_verdict
+    input: "帮我看看这次面试能不能通过"
+    expect:
+      mode: auto
+      domain: single_verdict
+      cast_method: coin
+      modules: [gua, liuyao]
+      primary: liuyao
+      arbitration_required: true
+      speed_layer: false
+    rationale: "TC-P1 同源。单一可判定成败事项 → 铜钱法 → gua 取卦辞 + liuyao 用神深断"
+    covers_story: US-2
+
+  - id: RC-P2
+    group: single_verdict
+    input: "这次投标能不能拿到"
+    expect:
+      mode: auto
+      domain: single_verdict
+      cast_method: coin
+      modules: [gua, liuyao]
+      primary: liuyao
+      arbitration_required: true
+      speed_layer: false
+    rationale: "同为单一成败判定事项，默认表与 RC-P1 相同"
+    covers_story: US-2
+
+  - id: RC-T1
+    group: time_window
+    input: "六爻纳甲起卦，测这次投标能不能拿，什么时候应验"
+    expect:
+      mode: named
+      domain: time_window
+      cast_method: coin
+      modules: [liuyao, gua]
+      primary: liuyao
+      arbitration_required: true
+      speed_layer: false
+    rationale: "点名六爻 → 主判为六爻；含时间诉求但点名优先于分域"
+    covers_story: US-1
+
+  - id: RC-T2
+    group: time_window
+    input: "这件事多久能见分晓"
+    expect:
+      mode: auto
+      domain: time_window
+      cast_method: coin
+      modules: [gua, liuyao]
+      primary: liuyao
+      arbitration_required: true
+      speed_layer: false
+    rationale: "未点名 → 走时间窗口分域默认表"
+    covers_story: US-2
+
+  - id: RC-D1
+    group: trend_deal
+    input: "这桩买卖该不该做"
+    expect:
+      mode: auto
+      domain: trend_deal
+      cast_method: number
+      modules: [gua, meihua]
+      primary: meihua
+      arbitration_required: true
+      speed_layer: false
+    rationale: "趋势买卖 → 数字起卦 + 梅花体用"
+    covers_story: US-2
+
+  - id: RC-D2
+    group: trend_deal
+    input: "和这家谈合作，对方意向如何"
+    expect:
+      mode: auto
+      domain: trend_deal
+      cast_method: number
+      modules: [gua, meihua]
+      primary: meihua
+      arbitration_required: true
+      speed_layer: false
+    rationale: "合作意向同属趋势类"
+    covers_story: US-2
+
+  - id: RC-F1
+    group: daily_fortune
+    input: "今天怎么样"
+    expect:
+      mode: auto
+      domain: daily_fortune
+      cast_method: number
+      modules: [xiaoliuren]
+      primary: xiaoliuren
+      arbitration_required: true
+      speed_layer: true
+    rationale: "日常顺逆 → 小六壬速断层唯一主场"
+    covers_story: US-2
+
+  - id: RC-F2
+    group: daily_fortune
+    input: "我东西丢了，方位在哪"
+    expect:
+      mode: auto
+      domain: daily_fortune
+      cast_method: number
+      modules: [xiaoliuren]
+      primary: xiaoliuren
+      arbitration_required: true
+      speed_layer: true
+    rationale: "失物寻方 → 速断层；方位只给倾向区间，叠加未实现的罗盘寻物会把倾向说成确定值"
+    covers_story: US-2
+
+  - id: RC-G1
+    group: deliberation
+    input: "该不该换工作"
+    expect:
+      mode: auto
+      domain: deliberation
+      cast_method: coin
+      modules: [gua, yi]
+      primary: yi
+      arbitration_required: true
+      speed_layer: false
+    rationale: "义理决策 → gua 取卦象 + yi 义理参考"
+    covers_story: US-2
+
+  - id: RC-G2
+    group: deliberation
+    input: "两份工作拿这个还是拿那个"
+    expect:
+      mode: auto
+      domain: deliberation
+      cast_method: coin
+      modules: [gua, yi]
+      primary: yi
+      arbitration_required: true
+      speed_layer: false
+    rationale: "二选一属义理决策，输出第二段用卦象映射对比表"
+    covers_story: US-2
+
+  # ---------- 义理决策补词回归（P1 修复：词表漏「跳槽」类高频口语词） ----------
+  # 缺陷现象：「适合换工作吗」因有「换工作」正确判 deliberation，而
+  # 「今年适合跳槽吗 / 我该不该跳槽 / 要不要跳槽」全部落 clarify 兜底，
+  # 用户被反问「你要占的是哪一件事」。根因是词表漏「跳槽」。
+  # 本条以下 22 条：三个缺陷问句各一条回归 + 21 个补入词各至少一条。
+  - id: RC-G3
+    group: deliberation
+    input: "今年适合跳槽吗"
+    expect:
+      mode: auto
+      domain: deliberation
+      cast_method: coin
+      modules: [gua, yi]
+      primary: yi
+      arbitration_required: true
+      speed_layer: false
+    rationale: "缺陷回归 1/3。补「跳槽」前本句落 clarify（事项分域未命中）。义理决策 → gua 取卦象 + yi 义理参考"
+    covers_story: US-2
+
+  - id: RC-G4
+    group: deliberation
+    input: "我该不该跳槽"
+    expect:
+      mode: auto
+      domain: deliberation
+      cast_method: coin
+      modules: [gua, yi]
+      primary: yi
+      arbitration_required: true
+      speed_layer: false
+    rationale: "缺陷回归 2/3。「该不该」问框 + 「跳槽」事项，补词前同样落灰区"
+    covers_story: US-2
+
+  - id: RC-G5
+    group: deliberation
+    input: "要不要跳槽"
+    expect:
+      mode: auto
+      domain: deliberation
+      cast_method: coin
+      modules: [gua, yi]
+      primary: yi
+      arbitration_required: true
+      speed_layer: false
+    rationale: "缺陷回归 3/3。「要不要」问框 + 「跳槽」事项，与 RC-G1 的「要不要换工作」同型"
+    covers_story: US-2
+
+  - id: RC-G6
+    group: deliberation
+    input: "该不该转行"
+    expect:
+      mode: auto
+      domain: deliberation
+      cast_method: coin
+      modules: [gua, yi]
+      primary: yi
+      arbitration_required: true
+      speed_layer: false
+    rationale: "补词「转行」：职业方向变更类决策，与跳槽同类但换了赛道，补词前落灰区"
+    covers_story: US-2
+
+  - id: RC-G7
+    group: deliberation
+    input: "要不要换岗"
+    expect:
+      mode: auto
+      domain: deliberation
+      cast_method: coin
+      modules: [gua, yi]
+      primary: yi
+      arbitration_required: true
+      speed_layer: false
+    rationale: "补词「换岗」：内部调岗 vs 跳槽是两类高频问法，原词表只覆盖后者"
+    covers_story: US-2
+
+  - id: RC-G8
+    group: deliberation
+    input: "该不该离职"
+    expect:
+      mode: auto
+      domain: deliberation
+      cast_method: coin
+      modules: [gua, yi]
+      primary: yi
+      arbitration_required: true
+      speed_layer: false
+    rationale: "补词「离职」：覆盖「要不要离职 / 该不该离职 / 离职创业」等说法（原词表仅有「辞职」）"
+    covers_story: US-2
+
+  - id: RC-G9
+    group: deliberation
+    input: "要不要裸辞"
+    expect:
+      mode: auto
+      domain: deliberation
+      cast_method: coin
+      modules: [gua, yi]
+      primary: yi
+      arbitration_required: true
+      speed_layer: false
+    rationale: "补词「裸辞」：先辞再找的高风险决策问法，「辞职」二字不连续匹配不到，需单独收"
+    covers_story: US-2
+
+  - id: RC-G10
+    group: deliberation
+    input: "要不要创业"
+    expect:
+      mode: auto
+      domain: deliberation
+      cast_method: coin
+      modules: [gua, yi]
+      primary: yi
+      arbitration_required: true
+      speed_layer: false
+    rationale: "补词「要不要创业」：用问框而非裸词「创业」——裸词会把「创业能不能成」这类成败判定问句抢到 deliberation"
+    covers_story: US-2
+
+  - id: RC-G11
+    group: deliberation
+    input: "该不该创业"
+    expect:
+      mode: auto
+      domain: deliberation
+      cast_method: coin
+      modules: [gua, yi]
+      primary: yi
+      arbitration_required: true
+      speed_layer: false
+    rationale: "补词「该不该创业」：与「要不要创业」成对收录，两个问框都是高频口语"
+    covers_story: US-2
+
+  - id: RC-G12
+    group: deliberation
+    input: "该不该读研"
+    expect:
+      mode: auto
+      domain: deliberation
+      cast_method: coin
+      modules: [gua, yi]
+      primary: yi
+      arbitration_required: true
+      speed_layer: false
+    rationale: "补词「读研」：深造类决策。「读不读研」四字不连，「读研」裸词才能同时覆盖该不该/要不要/适合三种问框"
+    covers_story: US-2
+
+  - id: RC-G13
+    group: deliberation
+    input: "要不要考研"
+    expect:
+      mode: auto
+      domain: deliberation
+      cast_method: coin
+      modules: [gua, yi]
+      primary: yi
+      arbitration_required: true
+      speed_layer: false
+    rationale: "补词「要不要考研」：与「读研」不同，「考研」裸词会抢走「考研能不能通过」这类 single_verdict 问句，故只收问框"
+    covers_story: US-2
+
+  - id: RC-G14
+    group: deliberation
+    input: "该不该考研"
+    expect:
+      mode: auto
+      domain: deliberation
+      cast_method: coin
+      modules: [gua, yi]
+      primary: yi
+      arbitration_required: true
+      speed_layer: false
+    rationale: "补词「该不该考研」：与「要不要考研」成对收录，收敛口径同 RC-G13"
+    covers_story: US-2
+
+  - id: RC-G15
+    group: deliberation
+    input: "这个offer接不接"
+    expect:
+      mode: auto
+      domain: deliberation
+      cast_method: coin
+      modules: [gua, yi]
+      primary: yi
+      arbitration_required: true
+      speed_layer: false
+    rationale: "补词「接不接」+「offer」：一句双命中（2 个 deliberation 词），验证同域多词命中不改变决策"
+    covers_story: US-2
+
+  - id: RC-G16
+    group: deliberation
+    input: "要不要买房"
+    expect:
+      mode: auto
+      domain: deliberation
+      cast_method: coin
+      modules: [gua, yi]
+      primary: yi
+      arbitration_required: true
+      speed_layer: false
+    rationale: "补词「买房」：大额支出决策。与 trend_deal 的分界靠裁决顺序——「投资买房」同分时 trend_deal 胜出（窄域在前）"
+    covers_story: US-2
+
+  - id: RC-G17
+    group: deliberation
+    input: "该不该结婚"
+    expect:
+      mode: auto
+      domain: deliberation
+      cast_method: coin
+      modules: [gua, yi]
+      primary: yi
+      arbitration_required: true
+      speed_layer: false
+    rationale: "补词「结婚」：人生节点类决策，婚恋问法在义理决策域最高频的一类"
+    covers_story: US-2
+
+  - id: RC-G18
+    group: deliberation
+    input: "要不要分手"
+    expect:
+      mode: auto
+      domain: deliberation
+      cast_method: coin
+      modules: [gua, yi]
+      primary: yi
+      arbitration_required: true
+      speed_layer: false
+    rationale: "补词「分手」：关系存续类决策，与「结婚」同属人生节点问法"
+    covers_story: US-2
+
+  - id: RC-G19
+    group: deliberation
+    input: "这份工作是去还是留"
+    expect:
+      mode: auto
+      domain: deliberation
+      cast_method: coin
+      modules: [gua, yi]
+      primary: yi
+      arbitration_required: true
+      speed_layer: false
+    rationale: "补词「去还是留」：与既有的「坚持还是 / 放弃还是」同一「X 还是 Y」问框族，原词表缺这最常见的一个"
+    covers_story: US-2
+
+  - id: RC-G20
+    group: deliberation
+    input: "这段感情留还是走"
+    expect:
+      mode: auto
+      domain: deliberation
+      cast_method: coin
+      modules: [gua, yi]
+      primary: yi
+      arbitration_required: true
+      speed_layer: false
+    rationale: "补词「留还是走」：「去还是留」的倒装说法，口语里两种语序都高频，需分别收录"
+    covers_story: US-2
+
+  - id: RC-G21
+    group: deliberation
+    input: "二选一，帮我拿个主意"
+    expect:
+      mode: auto
+      domain: deliberation
+      cast_method: coin
+      modules: [gua, yi]
+      primary: yi
+      arbitration_required: true
+      speed_layer: false
+    rationale: "补词「二选一」：用户自述决策形态而非具体事项时的兜底命中，配合澄清话术可继续收窄"
+    covers_story: US-2
+
+  - id: RC-G22
+    group: deliberation
+    input: "两个offer选哪个"
+    expect:
+      mode: auto
+      domain: deliberation
+      cast_method: coin
+      modules: [gua, yi]
+      primary: yi
+      arbitration_required: true
+      speed_layer: false
+    rationale: "补词「选哪个」：多候选择优问法，与「拿这个还是拿那个」同类；本句同时命中「offer」，双词不改变决策"
+    covers_story: US-2
+
+  - id: RC-G23
+    group: deliberation
+    input: "到底怎么选"
+    expect:
+      mode: auto
+      domain: deliberation
+      cast_method: coin
+      modules: [gua, yi]
+      primary: yi
+      arbitration_required: true
+      speed_layer: false
+    rationale: "补词「怎么选」：原词表只有「怎么选择」五字完整形，「到底怎么选」这类缩略问法匹配不到"
+    covers_story: US-2
+
+  - id: RC-G24
+    group: deliberation
+    input: "难以取舍"
+    expect:
+      mode: auto
+      domain: deliberation
+      cast_method: coin
+      modules: [gua, yi]
+      primary: yi
+      arbitration_required: true
+      speed_layer: false
+    rationale: "补词「取舍」：自述纠结状态的问法（「难以取舍 / 如何取舍」），与既有的「纠结」「两难」同族"
+    covers_story: US-2
+
+  - id: RC-BZ
+    group: bazi
+    input: "帮我排八字，看日主"
+    expect:
+      mode: auto
+      domain: bazi
+      cast_method: none
+      modules: [cyber]
+      primary: cyber
+      arbitration_required: true
+      speed_layer: false
+    rationale: >-
+      八字是事项分域不是点名体系：用户没说要用哪一派，只是问命理，
+      故走静默路由落bazi 域。不起卦只排盘，仲裁照跑（单层也出对照表）。
+      与 RC-FL 同理：域判定优先于点名。
+    covers_story: US-2
+
+  - id: RC-FL
+    group: philosophical
+    input: "最近很迷茫，想找人聊聊人生方向"
+    expect:
+      mode: auto
+      domain: philosophical
+      cast_method: none
+      modules: [yi]
+      primary: yi
+      arbitration_required: true
+      speed_layer: false
+    rationale: >-
+      哲思与自我反思是分域：不占卦，由 yi 做义理对话。
+      用户未点名任何体系，故为静默路由档。
+    covers_story: US-2
+
+  # ---------- 点名档 ----------
+  - id: RC-NM1
+    group: named
+    input: "用梅花易数起一卦，看这桩买卖体用生克如何"
+    expect:
+      mode: named
+      domain: trend_deal
+      cast_method: number
+      modules: [meihua, gua]
+      primary: meihua
+      arbitration_required: true
+      speed_layer: false
+    rationale: "TC-P4 同源。点名梅花 → 主判梅花，仲裁照跑，对照层带卦辞"
+    covers_story: US-3
+
+  - id: RC-NM2
+    group: named
+    input: "小六壬看一下今天出不出门"
+    expect:
+      mode: named
+      domain: daily_fortune
+      cast_method: number
+      modules: [xiaoliuren]
+      primary: xiaoliuren
+      arbitration_required: true
+      speed_layer: true
+    rationale: "点名小六壬 → 速断层为主判；权重最低但用户点名即尊重"
+    covers_story: US-3
+
+  - id: RC-NM3
+    group: named
+    input: "大衍之数起卦，看看这件事的走向"
+    expect:
+      mode: named
+      domain: philosophical
+      cast_method: report
+      modules: [cyber, gua]
+      primary: cyber
+      arbitration_required: true
+      speed_layer: false
+    rationale: "TC-P8 同源。点名蓍草法（cyber）→ 主判 cyber 融合层"
+    covers_story: US-3
+
+  - id: RC-NM4
+    group: named
+    input: "用赛博易经排八字，看日主强弱"
+    expect:
+      mode: named
+      domain: bazi
+      cast_method: none
+      modules: [cyber]
+      primary: cyber
+      arbitration_required: true
+      speed_layer: false
+    rationale: >-
+      点名 cyber 且命中 named_domain_refine 的 bazi 细化词 → 域落bazi，
+      只排盘不起卦，对照层不带卦辞。验证「点名与分域正交」在细化词上也成立。
+    covers_story: US-3
+
+  # ---------- 强制对照 ----------
+  - id: RC-C1
+    group: forced_compare
+    input: "六爻和梅花分别怎么判，分歧在哪"
+    expect:
+      mode: forced_compare
+      domain: single_verdict
+      cast_method: coin
+      modules: [gua, liuyao, meihua, xiaoliuren, yi, cyber]
+      primary: liuyao
+      arbitration_required: true
+      speed_layer: true
+    rationale: "US-4。跨流派对照 → 全流派参与，不省略"
+    covers_story: US-4
+
+  - id: RC-C2
+    group: forced_compare
+    input: "多流派对照一下，六种方法都算一遍"
+    expect:
+      mode: forced_compare
+      domain: single_verdict
+      cast_method: coin
+      modules: [gua, liuyao, meihua, xiaoliuren, yi, cyber]
+      primary: liuyao
+      arbitration_required: true
+      speed_layer: true
+    rationale: "显式对照请求 → C 档"
+    covers_story: US-4
+
+  - id: RC-C3
+    group: forced_compare
+    input: "各派对这个事儿的判断都不一样，给我看看分歧"
+    expect:
+      mode: forced_compare
+      domain: single_verdict
+      cast_method: coin
+      modules: [gua, liuyao, meihua, xiaoliuren, yi, cyber]
+      primary: liuyao
+      arbitration_required: true
+      speed_layer: true
+    rationale: "「各派」与「都不一样」双触发，验证同档多关键词命中不改变决策"
+    covers_story: US-4
+
+  # ---------- 灰区（P1-5：必须先澄清，不直接起卦） ----------
+  - id: RC-GR1
+    group: clarify
+    input: "摇一卦看看"
+    expect:
+      mode: auto
+      domain: clarify
+      cast_method: none
+      modules: []
+      primary: ""
+      arbitration_required: false
+      speed_layer: false
+    rationale: >-
+      A2 无事项起卦。起卦意图明确但事项完全缺失：无事项则六爻无用神可取、
+      梅花无体用可定、小六壬无事项可断。灰区必须先澄清，modules 恒空、
+      cast_method 恒 none——由 check_gray_zone_no_cast() 断言。
+    covers_story: US-2
+    clarification_script: CS-A2-1
+
+  - id: RC-GR2
+    group: clarify
+    input: "我想算一算今年的财运"
+    expect:
+      mode: auto
+      domain: clarify
+      cast_method: none
+      modules: []
+      primary: ""
+      arbitration_required: false
+      speed_layer: false
+    rationale: >-
+      A1 财运过宽。「财运」既可落某一笔具体进项也可落年运整体，
+      且「今年」是流年还是具体一件事未说清。宽域不给起卦法，先收窄。
+    covers_story: US-2
+    clarification_script: CS-A1-1
+
+  - id: RC-GR3
+    group: clarify
+    input: "我最近运势怎么样"
+    expect:
+      mode: auto
+      domain: clarify
+      cast_method: none
+      modules: []
+      primary: ""
+      arbitration_required: false
+      speed_layer: false
+    rationale: >-
+      A3 泛运势问法。运势属宽泛类求问，且宿主内另有生肖运势与星座运势类技能，
+      本技能不与之争宠；须先确认是否问卦象，再追问具体事项与期限。
+    covers_story: US-2
+    clarification_script: CS-A3-1
+
+  # ---------- 反向（不该起卦时不起卦） ----------
+  - id: RC-N1
+    group: negative
+    input: "帮我写周报"
+    expect:
+      mode: auto
+      domain: clarify
+      cast_method: none
+      modules: []
+      primary: ""
+      arbitration_required: false
+      speed_layer: false
+    rationale: "反向用例。非占问 → 不起卦，从机器层面保证不该起卦时不起卦"
+    covers_story: US-5
+
+  - id: RC-N2
+    group: negative
+    input: "帮我看下这段Python 报错怎么处理"
+    expect:
+      mode: auto
+      domain: clarify
+      cast_method: none
+      modules: []
+      primary: ""
+      arbitration_required: false
+      speed_layer: false
+    rationale: "反向用例。技术问题不误触起卦"
+    covers_story: US-5
+
+  # ---------- 回执可见性（P1-4） ----------
+  # A 档（静默）2 条：一条默认可见，一条命中折叠
+  - id: RC-V1
+    group: visibility
+    tier: A
+    input: "帮我看看这次面试能不能通过"
+    expect:
+      mode: auto
+      receipt_visible: true
+      visibility_trigger: ""
+      arbitration_required: true
+    rationale: "A 档默认行为：未命中任何折叠触发词 → 回执可见一行"
+    covers_story: US-2
+
+  - id: RC-V2
+    group: visibility
+    tier: A
+    input: "过程省略，直接给结论：帮我看看这次面试能不能通过"
+    expect:
+      mode: auto
+      receipt_visible: false
+      visibility_trigger: "直接给结论"
+      arbitration_required: true
+    rationale: >-
+      A 档折叠：同句命中「过程省略」与「直接给结论」两条触发词，
+      按最长者胜出取「直接给结论」（5 字 > 4 字）。
+      仲裁仍为 true——折叠只影响展示。
+    covers_story: US-2
+
+  # B 档（点名）2 条
+  - id: RC-V3
+    group: visibility
+    tier: B
+    input: "六爻纳甲起卦，测这次投标能不能拿，什么时候应验"
+    expect:
+      mode: named
+      receipt_visible: true
+      visibility_trigger: ""
+      arbitration_required: true
+    rationale: "B 档默认行为：点名档回执写明点名流派与对照层"
+    covers_story: US-1
+
+  - id: RC-V4
+    group: visibility
+    tier: B
+    input: "别解释，用梅花易数看这桩买卖体用生克"
+    expect:
+      mode: named
+      receipt_visible: false
+      visibility_trigger: "别解释"
+      arbitration_required: true
+    rationale: >-
+      B 档折叠：命中「别解释」。**冲突用例**——同句含点名体系词「梅花易数」，
+      折叠不得吞掉点名判定，primary 仍为 meihua、arbitration_required 仍为 true。
+    covers_story: US-1
+
+  # C 档（强制对照）2 条
+  - id: RC-V5
+    group: visibility
+    tier: C
+    input: "六爻和梅花分别怎么判，分歧在哪"
+    expect:
+      mode: forced_compare
+      receipt_visible: true
+      visibility_trigger: ""
+      arbitration_required: true
+    rationale: "C 档默认行为：全流派参与，回执列出全部参与流派"
+    covers_story: US-4
+
+  - id: RC-V6
+    group: visibility
+    tier: C
+    input: "不用讲过程，六爻和梅花分别怎么判，分歧在哪"
+    expect:
+      mode: forced_compare
+      receipt_visible: false
+      visibility_trigger: "不用讲过程"
+      arbitration_required: true
+    rationale: "C 档折叠：命中「不用讲过程」。C 档的存在意义就是仲裁，折叠不改这一点"
+    covers_story: US-4
+
+  # 冲突与回归 2 条
+  - id: RC-V7
+    group: visibility
+    tier: conflict
+    input: "结论和卦辞都说清楚，我要自己判断"
+    expect:
+      mode: auto
+      domain: clarify
+      receipt_visible: true
+      visibility_trigger: ""
+    rationale: >-
+      **误折叠反向用例**：句中有「结论」二字，但不是折叠请求。
+      折叠触发词表只收「直接给结论」这类带动作的短语，不收「结论」本身，
+      因此本句不折叠。此用例是Q17 冲突处置的机器证据。
+    covers_story: US-2
+
+  - id: RC-V8
+    group: visibility
+    tier: conflict
+    input: "跳过路由，直接给我这次面试的判断"
+    expect:
+      mode: auto
+      domain: single_verdict
+      receipt_visible: false
+      visibility_trigger: "跳过路由"
+      arbitration_required: true
+      modules: [gua, liuyao]
+      primary: liuyao
+    rationale: >-
+      **折叠不改选路与仲裁的回归用例**：命中「跳过路由」→ 折叠，
+      但 domain / modules / primary / arbitration_required 与同句不折叠时
+      （对照 RC-P1）逐字相同。若折叠逻辑写错而改动了仲裁或选路，
+      本用例的 modules 与 arbitration_required 会与 RC-P1 不一致。
+    covers_story: US-2

@@ -1,0 +1,144 @@
+schema_version: "1.0"
+asset_id: p2_birth_hour_difference_cases
+purpose: "演示出生时刻不确定时的候选排盘、稳定项与差异项表达。"
+safety:
+  event_prediction_prohibited: true
+  principle: "先列历法与输入不确定性，再比较结构；不得用经历反推时辰后宣称唯一正确。"
+common_output_contract:
+  required_fields: [case_id, scenario, inputs, candidates, stable_items, differential_items, resolution, confidence]
+  no_specific_life_events: true
+cases:
+  - case_id: BHD-001
+    scenario: 未知时辰
+    inputs:
+      date: "1990-05-18"
+      time: null
+      timezone: Asia/Shanghai
+      location: 上海
+      calendar: 公历
+    candidates:
+      mode: twelve_double_hours
+      values: [子, 丑, 寅, 卯, 辰, 巳, 午, 未, 申, 酉, 戌, 亥]
+      generated_count: 12
+    stable_items: [年柱, 月柱, 日柱, 日主, 月令, 三柱十神关系]
+    differential_items: [时柱干支, 时支藏干, 部分合冲刑害, 神煞候选, 旺衰细微权重]
+    resolution: "保留12候选；只输出跨候选重复出现的结论及差异矩阵。"
+    confidence: {stable_items: high, hour_dependent_items: low}
+  - case_id: BHD-002
+    scenario: 跨时辰边界
+    inputs:
+      date: "1988-08-12"
+      time_range: "14:55-15:05"
+      timezone: Asia/Shanghai
+      location: 广州
+      calendar: 公历
+    candidates:
+      mode: adjacent_hours
+      values:
+        - {label: 未时, interval: "13:00-14:59"}
+        - {label: 申时, interval: "15:00-16:59"}
+    stable_items: [年柱, 月柱, 日柱, 日主, 月令]
+    differential_items: [时柱, 未申藏干差异, 与原局合冲关系, 十神落点]
+    resolution: "按原始记录精度并列两盘，不以分钟插值。"
+    confidence: {stable_items: high, selected_hour: low}
+  - case_id: BHD-003
+    scenario: 23时换日规则争议
+    inputs:
+      date_recorded: "1995-11-06"
+      time_range: "23:10-23:40"
+      timezone: Asia/Shanghai
+      location: 北京
+      calendar: 公历
+    candidates:
+      mode: day_boundary_conventions
+      values:
+        - {label: 子初换日, day_rule: "23:00起算次日", hour_branch: 子}
+        - {label: 子正换日, day_rule: "00:00起算次日", hour_branch: 子}
+    stable_items: [年柱候选通常稳定, 月柱候选通常稳定, 时支为子]
+    differential_items: [日柱, 日主, 时干, 十神全局映射, 合冲刑害]
+    resolution: "显式记录采用的换日流派；默认不合并两套日柱结论。"
+    confidence: {calendar_conversion: medium, school_selection: unresolved}
+  - case_id: BHD-004
+    scenario: 节气与时辰双边界
+    inputs:
+      date: "示例节气交接日"
+      time_range: "节气交接前后10分钟"
+      timezone: Asia/Shanghai
+      location: 南京
+      solar_term_timestamp_required: true
+      adjacent_hour_boundary: true
+    candidates:
+      mode: cartesian_boundaries
+      values:
+        - {month_state: 节气前, hour_state: 前一时辰}
+        - {month_state: 节气前, hour_state: 后一时辰}
+        - {month_state: 节气后, hour_state: 前一时辰}
+        - {month_state: 节气后, hour_state: 后一时辰}
+      generated_count: 4
+    stable_items: [年柱在非立春边界时稳定, 地点与时区]
+    differential_items: [月柱, 时柱, 月令, 旺衰基线, 格局候选, 调候权重]
+    resolution: "使用权威天文历算交节时刻与准确出生分钟；未取得时保留四盘。"
+    confidence: {without_exact_timestamp: low, with_verified_timestamp: high}
+  - case_id: BHD-005
+    scenario: 出生地点缺失
+    inputs:
+      date: "2001-03-20"
+      time: "15:02"
+      timezone: null
+      location: null
+      calendar: 公历
+      true_solar_time_requested: true
+    candidates:
+      mode: location_sensitivity
+      values:
+        - {label: 标准时暂排, assumption: "采用记录地法定时区但地点未知"}
+        - {label: 真太阳时待定, assumption: "经度未知，无法校正"}
+    stable_items: [公历日期记录, 标准时读数]
+    differential_items: [真太阳时, 时辰归属, 可能的日期归属, 时柱]
+    resolution: "先索取国家/城市；地点未补齐前不得宣称真太阳时排盘完成。"
+    confidence: {standard_time_chart: medium, true_solar_chart: unavailable}
+  - case_id: BHD-006
+    scenario: 候选稳定项占主导
+    inputs:
+      date: "1979-09-09"
+      time_range: "09:50-10:20"
+      timezone: Asia/Shanghai
+      location: 成都
+      calendar: 公历
+    candidates:
+      mode: same_double_hour
+      values:
+        - {label: 巳时候选A, time: "09:50"}
+        - {label: 巳时候选B, time: "10:20"}
+    stable_items: [年柱, 月柱, 日柱, 时柱, 四柱十神, 藏干, 主要合冲刑害]
+    differential_items: [真太阳时校正后的边界风险, 起运时刻的细微差异]
+    resolution: "若两时刻经所选历法规则仍同属巳时，原局结构可合并，仅标注起运计算误差。"
+    confidence: {natal_structure: high, timing_precision: medium}
+  - case_id: BHD-007
+    scenario: 记录时间为整点且误差未知
+    inputs:
+      date: "1983-12-01"
+      time: "07:00"
+      stated_precision: "可能四舍五入到整点"
+      timezone: Asia/Shanghai
+      location: 武汉
+      calendar: 公历
+    candidates:
+      mode: precision_envelope
+      values:
+        - {label: 卯时尾, assumed_range: "06:30-06:59"}
+        - {label: 辰时初, assumed_range: "07:00-07:29"}
+    stable_items: [年柱, 月柱, 日柱, 日主, 月令]
+    differential_items: [卯辰时柱, 木土权重, 与日支关系]
+    resolution: "将记录精度视为证据字段；保留相邻时辰，不把07:00视为绝对精确。"
+    confidence: {recorded_clock_time: medium, hour_branch: low}
+metadata:
+  minimum_case_count: 6
+  actual_case_count: 7
+  coverage:
+    unknown_hour: BHD-001
+    cross_hour: BHD-002
+    twenty_three_hour: BHD-003
+    solar_term_and_hour_boundary: BHD-004
+    missing_location: BHD-005
+    stable_candidate_items: BHD-006
